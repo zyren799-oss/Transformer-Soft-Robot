@@ -1,0 +1,50 @@
+{
+  "model": "plain_mlp",
+  "description": "four-layer fully connected baseline; not a paper reproduction",
+  "model_config": {
+    "input_tokens": 11,
+    "input_features": 7,
+    "flattened_input_dim": 77,
+    "hidden_width": 858,
+    "hidden_layers": 4,
+    "output_tokens": 10,
+    "dropout": 0.1
+  },
+  "parameter_count": 2306337,
+  "target_transformer_parameters": 2305734,
+  "parameter_difference": 603,
+  "parameter_difference_fraction": 0.00026152192750768304,
+  "data": {
+    "csv": "/home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/data/simulation/static_1mm_voxel_filtered.csv",
+    "split": "/home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/models/compact_0930_d192_l6_ff576/split_indices.npz",
+    "rows": 99392,
+    "train": 69574,
+    "validation": 14909,
+    "test": 14909,
+    "simulation_only_training": true
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0008,
+    "weight_decay": 1e-05,
+    "schedule": "linear warmup then cosine decay",
+    "warmup_epochs": 10,
+    "eta_min_ratio": 0.05,
+    "batch_size": 512,
+    "eval_batch_size": 4096,
+    "maximum_epochs": 300,
+    "early_stopping_patience": 40,
+    "gradient_clip_norm": 5.0,
+    "dropout": 0.1,
+    "smooth_l1_beta": 0.01,
+    "position_loss_weight": 1.0,
+    "orientation_loss_weight": 1.0,
+    "amp": false,
+    "checkpoint_rule": "minimum validation loss",
+    "best_epoch": 285,
+    "epochs_completed": 300,
+    "initial_validation_loss": 1.598916918039322,
+    "best_validation_loss": 0.0397023968398571,
+    "training_seconds": 112.39994464101619
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "protocol": {
+    "comparison": "paired token ablation",
+    "training": "both models directly trained on the same unfiltered 100k simulation dataset",
+    "architecture": "matched 6-layer d192 h8 ff576 Transformer",
+    "split_seed": 42,
+    "bootstrap_repetitions": 20000,
+    "difference_definition": "next-angle token minus zero-feature token; negative favors next-angle",
+    "forward_samples": 14909,
+    "physical_cases": 35,
+    "simulation_cases": 128
+  },
+  "forward": {
+    "difference_definition": "next-angle token minus zero-feature token; negative favors next-angle",
+    "paired_samples": 14909,
+    "bootstrap_repetitions": 20000,
+    "coordinate_rmse_difference_mm": 0.052697788844359716,
+    "coordinate_rmse_difference_95ci_mm": [
+      0.045560147153272904,
+      0.05987132932075888
+    ]
+  },
+  "physical_shape": {
+    "difference_definition": "next-angle token minus zero-feature token; negative favors next-angle",
+    "paired_cases": 35,
+    "bootstrap_repetitions": 20000,
+    "mean_error_difference_mm": 0.14946581566750772,
+    "mean_error_difference_95ci_mm": [
+      -0.08967882368901858,
+      0.37551722869974535
+    ],
+    "p90_error_difference_mm": 0.8730778908113876,
+    "p90_error_difference_95ci_mm": [
+      0.10469758651044328,
+      1.3978974472826855
+    ],
+    "fraction_of_cases_with_lower_variant_mean_error": 0.2857142857142857
+  },
+  "simulation_shape": {
+    "difference_definition": "next-angle token minus zero-feature token; negative favors next-angle",
+    "paired_cases": 128,
+    "bootstrap_repetitions": 20000,
+    "mean_error_difference_mm": 0.05150853379352917,
+    "mean_error_difference_95ci_mm": [
+      -0.07197220452977593,
+      0.18332286325120647
+    ],
+    "p90_error_difference_mm": 0.7099604210487698,
+    "p90_error_difference_95ci_mm": [
+      -0.01848940928953932,
+      1.30590610590577
+    ],
+    "fraction_of_cases_with_lower_variant_mean_error": 0.5703125
+  },
+  "physical_direction_deg": {
+    "mean_difference": -1.299960481747985,
+    "mean_difference_95ci": [
+      -1.578764286168984,
+      -1.0250564659346961
+    ],
+    "p90_difference": -2.0348529815673824,
+    "p90_difference_95ci": [
+      -3.0803327083587644,
+      -0.9827793121337889
+    ],
+    "fraction_with_lower_variant_value": 0.9142857142857143
+  },
+  "simulation_direction_deg": {
+    "mean_difference": -0.7785755783115746,
+    "mean_difference_95ci": [
+      -1.20299172393934,
+      -0.4196558437808563
+    ],
+    "p90_difference": -2.1866544201970073,
+    "p90_difference_95ci": [
+      -4.521753534674644,
+      -0.5424683369696132
+    ],
+    "fraction_with_lower_variant_value": 0.484375
+  }
+}

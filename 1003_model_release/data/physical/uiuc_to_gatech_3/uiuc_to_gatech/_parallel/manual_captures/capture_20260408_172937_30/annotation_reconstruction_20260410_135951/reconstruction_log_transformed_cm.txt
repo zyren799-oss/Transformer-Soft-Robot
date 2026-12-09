@@ -1,0 +1,19 @@
+Source: /Users/fft/Downloads/visual_detection_system - Copy/New folder/0408_parallel/manual_captures/capture_20260408_172937_30/annotation_reconstruction_20260410_135951/reconstruction_log.txt
+Transform: p_rot = s * (R @ p_mm)
+Relative coord: p_rel = p_rot - p_rot_first
+s = 0.1
+R = [[0.0, 0.0, -1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]]
+Unit: cm
+
+[Transformed Relative 3D Points] count=11
+  Point 00: [0.000000, 0.000000, 0.000000]
+  Point 01: [0.522000, -0.118000, 2.521000]
+  Point 02: [1.705000, -0.139000, 4.907000]
+  Point 03: [3.586000, -0.187000, 6.790000]
+  Point 04: [6.039000, -0.133000, 7.994000]
+  Point 05: [8.680000, -0.053000, 8.392000]
+  Point 06: [11.303000, 0.048000, 7.920000]
+  Point 07: [13.560000, 0.146000, 6.495000]
+  Point 08: [15.262000, 0.388000, 4.436000]
+  Point 09: [16.205000, 0.710000, 1.902000]
+  Point 10: [16.368000, 1.062000, -0.552000]

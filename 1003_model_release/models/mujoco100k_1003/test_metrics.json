@@ -1,0 +1,108 @@
+{
+  "model": "compact 0930 Transformer (fine_tune_from_explicit_checkpoint)",
+  "model_config": {
+    "in_dim": 7,
+    "seq_len": 11,
+    "out_shape": [
+      10,
+      3
+    ],
+    "predict_orientation": true,
+    "readout_token": "last",
+    "orientation_out_dim": 3,
+    "d_model": 192,
+    "nhead": 8,
+    "num_layers": 6,
+    "ff_dim": 576,
+    "dropout": 0.1,
+    "chain_koopman": false,
+    "chain_koopman_dim": 64,
+    "chain_koopman_weight": 0.0,
+    "orientation_loss_weight": 1.0,
+    "token_mode": "legacy",
+    "token_feature_0": "constant_zero"
+  },
+  "parameter_count": 2305734,
+  "reference_0930_parameter_count": 6382406,
+  "retained_parameter_fraction": 0.3612640750212381,
+  "parameter_reduction_fraction": 0.6387359249787619,
+  "data": {
+    "csv": "/home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/data/mujoco/static_100k_nominal.csv",
+    "simulation_only_training": true,
+    "teacher_or_distillation_used": false,
+    "rows": 100000,
+    "train": 70302,
+    "validation": 14849,
+    "test": 14849,
+    "split_seed": 42,
+    "split_strategy": "reference_validation_test_plus_extras_in_train",
+    "reference_split_npz": "/home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/models/mujoco100k_1003_filtered/split_indices.npz",
+    "extra_training_rows": 1008
+  },
+  "training": {
+    "best_epoch": 95,
+    "epochs_completed": 100,
+    "best_validation_loss": 0.007215876830741763,
+    "training_seconds": 861.6848749630153,
+    "amp": false,
+    "initialization_source": "/home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/models/mujoco100k_1003_filtered/compact_0930_transformer.pt",
+    "direct_initial_state_load": true,
+    "reused_initial_scalers": true,
+    "initial_state_sha256": "550b728c452dd230cf175d9da48ae32a5c831018b76d08d56d19bce920c09c73",
+    "initial_validation_loss": 0.010127426590770483
+  },
+  "test": {
+    "coordinate_rmse_mm": 0.4935985803604126,
+    "coordinate_mae_mm": 0.3355639800429344,
+    "euclidean_all_disks_mm": {
+      "mean": 0.6746110333900461,
+      "median": 0.531843900680542,
+      "p90": 1.291007959842682,
+      "p95": 1.682187235355377,
+      "max": 15.591535568237305
+    },
+    "per_disk_mean_mm": [
+      0.5499792695045471,
+      0.36901339888572693,
+      0.2882559299468994,
+      0.37692347168922424,
+      0.5039358139038086,
+      0.6360778212547302,
+      0.7806593775749207,
+      0.8990756869316101,
+      1.0475085973739624,
+      1.2946844100952148
+    ],
+    "per_disk_p90_mm": [
+      0.6491084218025207,
+      0.5213221907615662,
+      0.4821441769599915,
+      0.6456812977790832,
+      0.8504412651062013,
+      1.0648919343948366,
+      1.324903631210327,
+      1.5529548645019533,
+      1.8865006446838388,
+      2.3258623123168958
+    ],
+    "per_disk_max_mm": [
+      1.1792521476745605,
+      1.1656970977783203,
+      1.9763541221618652,
+      2.3661813735961914,
+      2.6358139514923096,
+      4.523445129394531,
+      5.547493934631348,
+      5.85715389251709,
+      9.7462739944458,
+      15.591535568237305
+    ],
+    "orientation_error_deg": {
+      "mean": 0.41178566976241215,
+      "median": 0.318367063999176,
+      "p90": 0.8177141666412359,
+      "p95": 1.0685548305511472,
+      "max": 4.356220245361328
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "protocol": "Frozen one-step prediction; previous and target poses from held-out MuJoCo scans",
+  "dataset": "C:\\Users\\Tencent Intern\\Desktop\\transformer_shape_state_estimation_project_20261006\\transformer_shape_state_estimation_project_20261006\\output\\nominal_small30_no_angles\\mujoco\\data\\scans.npz",
+  "pairs": 100,
+  "scans": 20,
+  "input_features": 32,
+  "copy_previous": {
+    "all_ten": {
+      "mean_mm": 9.265498161315918,
+      "p90_mm": 19.773365020751953
+    },
+    "middle_nine": {
+      "mean_mm": 8.142961502075195,
+      "p90_mm": 16.830158233642578
+    },
+    "tip": {
+      "mean_mm": 19.368328094482422,
+      "p90_mm": 26.884553909301758
+    }
+  },
+  "models": {
+    "pcs_timer": {
+      "checkpoint": "C:\\Users\\Tencent Intern\\Desktop\\transformer_shape_state_estimation_project_20261006\\transformer_shape_state_estimation_project_20261006\\output\\nominal_small30_no_angles\\pcs\\timer\\timer.pt",
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.9812419414520264,
+          "p90_mm": 6.031646728515625
+        },
+        "middle_nine": {
+          "mean_mm": 2.7350988388061523,
+          "p90_mm": 5.491334915161133
+        },
+        "tip": {
+          "mean_mm": 5.196533203125,
+          "p90_mm": 9.144135475158691
+        }
+      },
+      "own_simulator_test": {
+        "all_ten": {
+          "mean_mm": 3.237795352935791,
+          "p90_mm": 6.795160293579102
+        },
+        "middle_nine": {
+          "mean_mm": 2.9305529594421387,
+          "p90_mm": 6.141592979431152
+        },
+        "tip": {
+          "mean_mm": 6.0029802322387695,
+          "p90_mm": 11.2181396484375
+        }
+      }
+    },
+    "pcs_itransformer": {
+      "checkpoint": "C:\\Users\\Tencent Intern\\Desktop\\transformer_shape_state_estimation_project_20261006\\transformer_shape_state_estimation_project_20261006\\output\\nominal_small30_no_angles\\pcs\\itransformer\\itransformer.pt",
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.5368547439575195,
+          "p90_mm": 5.214198112487793
+        },
+        "middle_nine": {
+          "mean_mm": 2.1333045959472656,
+          "p90_mm": 4.096458435058594
+        },
+        "tip": {
+          "mean_mm": 6.168806076049805,
+          "p90_mm": 10.938061714172363
+        }
+      },
+      "own_simulator_test": {
+        "all_ten": {
+          "mean_mm": 2.970529317855835,
+          "p90_mm": 6.239904403686523
+        },
+        "middle_nine": {
+          "mean_mm": 2.4793472290039062,
+          "p90_mm": 4.812385082244873
+        },
+        "tip": {
+          "mean_mm": 7.391164779663086,
+          "p90_mm": 12.610020637512207
+        }
+      }
+    },
+    "six_strain_timer": {
+      "checkpoint": "C:\\Users\\Tencent Intern\\Desktop\\transformer_shape_state_estimation_project_20261006\\transformer_shape_state_estimation_project_20261006\\output\\nominal_small30_no_angles\\six_strain\\timer\\timer.pt",
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.980952262878418,
+          "p90_mm": 6.095006942749023
+        },
+        "middle_nine": {
+          "mean_mm": 2.7391557693481445,
+          "p90_mm": 5.528846740722656
+        },
+        "tip": {
+          "mean_mm": 5.15711784362793,
+          "p90_mm": 9.464261054992676
+        }
+      },
+      "own_simulator_test": {
+        "all_ten": {
+          "mean_mm": 2.9281113147735596,
+          "p90_mm": 6.018894672393799
+        },
+        "middle_nine": {
+          "mean_mm": 2.6749067306518555,
+          "p90_mm": 5.4540886878967285
+        },
+        "tip": {
+          "mean_mm": 5.206953525543213,
+          "p90_mm": 9.300981521606445
+        }
+      }
+    },
+    "six_strain_itransformer": {
+      "checkpoint": "C:\\Users\\Tencent Intern\\Desktop\\transformer_shape_state_estimation_project_20261006\\transformer_shape_state_estimation_project_20261006\\output\\nominal_small30_no_angles\\six_strain\\itransformer\\itransformer.pt",
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.7235302925109863,
+          "p90_mm": 5.615396499633789
+        },
+        "middle_nine": {
+          "mean_mm": 2.297452211380005,
+          "p90_mm": 4.5274481773376465
+        },
+        "tip": {
+          "mean_mm": 6.558231353759766,
+          "p90_mm": 11.649476051330566
+        }
+      },
+      "own_simulator_test": {
+        "all_ten": {
+          "mean_mm": 2.6990044116973877,
+          "p90_mm": 5.597539901733398
+        },
+        "middle_nine": {
+          "mean_mm": 2.26338267326355,
+          "p90_mm": 4.387581825256348
+        },
+        "tip": {
+          "mean_mm": 6.61959981918335,
+          "p90_mm": 11.91771125793457
+        }
+      }
+    },
+    "mujoco_timer": {
+      "checkpoint": "C:\\Users\\Tencent Intern\\Desktop\\transformer_shape_state_estimation_project_20261006\\transformer_shape_state_estimation_project_20261006\\output\\nominal_small30_no_angles\\mujoco\\timer\\timer.pt",
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.9978184700012207,
+          "p90_mm": 6.205799102783203
+        },
+        "middle_nine": {
+          "mean_mm": 2.755958318710327,
+          "p90_mm": 5.5706095695495605
+        },
+        "tip": {
+          "mean_mm": 5.174559116363525,
+          "p90_mm": 9.464759826660156
+        }
+      },
+      "own_simulator_test": {
+        "all_ten": {
+          "mean_mm": 2.9978184700012207,
+          "p90_mm": 6.205799102783203
+        },
+        "middle_nine": {
+          "mean_mm": 2.755958318710327,
+          "p90_mm": 5.5706095695495605
+        },
+        "tip": {
+          "mean_mm": 5.174558162689209,
+          "p90_mm": 9.464759826660156
+        }
+      }
+    },
+    "mujoco_itransformer": {
+      "checkpoint": "C:\\Users\\Tencent Intern\\Desktop\\transformer_shape_state_estimation_project_20261006\\transformer_shape_state_estimation_project_20261006\\output\\nominal_small30_no_angles\\mujoco\\itransformer\\itransformer.pt",
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.6890368461608887,
+          "p90_mm": 5.6102213859558105
+        },
+        "middle_nine": {
+          "mean_mm": 2.259976625442505,
+          "p90_mm": 4.510262966156006
+        },
+        "tip": {
+          "mean_mm": 6.550580024719238,
+          "p90_mm": 11.618802070617676
+        }
+      },
+      "own_simulator_test": {
+        "all_ten": {
+          "mean_mm": 2.6890370845794678,
+          "p90_mm": 5.6102213859558105
+        },
+        "middle_nine": {
+          "mean_mm": 2.259976625442505,
+          "p90_mm": 4.510251045227051
+        },
+        "tip": {
+          "mean_mm": 6.550579071044922,
+          "p90_mm": 11.618802070617676
+        }
+      }
+    }
+  }
+}

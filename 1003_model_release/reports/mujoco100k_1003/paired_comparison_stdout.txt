@@ -1,0 +1,153 @@
+{
+  "protocol": {
+    "comparison": "paired fixed samples/cases",
+    "bootstrap_unit": "complete robot shape",
+    "bootstrap_repetitions": 20000,
+    "forward_samples": 14849,
+    "independent_nominal_mujoco_cases": 128,
+    "physical_cases": 35,
+    "cases_per_D2_D3_condition": 50,
+    "optimizer_retuned_between_models": false
+  },
+  "forward_on_mujoco": {
+    "difference_definition": "MuJoCo-trained 1003 minus original 1003; negative favors MuJoCo training",
+    "paired_samples": 14849,
+    "bootstrap_repetitions": 20000,
+    "coordinate_rmse_difference_mm": -14.968111376943352,
+    "coordinate_rmse_difference_95ci_mm": [
+      -15.155907789548069,
+      -14.779283256044222
+    ]
+  },
+  "nominal_mujoco_state_estimation": {
+    "difference_definition": "MuJoCo-trained 1003 minus original 1003; negative favors MuJoCo training",
+    "paired_cases": 128,
+    "bootstrap_repetitions": 20000,
+    "mean_error_difference_mm": -3.831823236622011,
+    "mean_error_difference_95ci_mm": [
+      -4.330693415235752,
+      -3.373880246968735
+    ],
+    "p90_error_difference_mm": -8.293353279159444,
+    "p90_error_difference_95ci_mm": [
+      -9.353642097380645,
+      -6.999147744867404
+    ],
+    "fraction_of_cases_with_lower_mujoco_trained_mean_error": 1.0
+  },
+  "physical_state_estimation": {
+    "difference_definition": "MuJoCo-trained 1003 minus original 1003; negative favors MuJoCo training",
+    "paired_cases": 35,
+    "bootstrap_repetitions": 20000,
+    "mean_error_difference_mm": 0.5251229693313537,
+    "mean_error_difference_95ci_mm": [
+      0.25082858766938504,
+      0.8026716018286846
+    ],
+    "p90_error_difference_mm": 1.823844652398246,
+    "p90_error_difference_95ci_mm": [
+      1.1802724242391767,
+      2.4609499713923477
+    ],
+    "fraction_of_cases_with_lower_mujoco_trained_mean_error": 0.37142857142857144
+  },
+  "mismatch_state_estimation": {
+    "D2_N0": {
+      "difference_definition": "MuJoCo-trained 1003 minus original 1003; negative favors MuJoCo training",
+      "paired_cases": 50,
+      "bootstrap_repetitions": 20000,
+      "mean_error_difference_mm": -3.6712352516953954,
+      "mean_error_difference_95ci_mm": [
+        -4.475077200704316,
+        -2.928901534131813
+      ],
+      "p90_error_difference_mm": -7.730614799760938,
+      "p90_error_difference_95ci_mm": [
+        -9.966757258705055,
+        -5.878616538678996
+      ],
+      "fraction_of_cases_with_lower_mujoco_trained_mean_error": 1.0
+    },
+    "D2_N1": {
+      "difference_definition": "MuJoCo-trained 1003 minus original 1003; negative favors MuJoCo training",
+      "paired_cases": 50,
+      "bootstrap_repetitions": 20000,
+      "mean_error_difference_mm": -3.6681218485549847,
+      "mean_error_difference_95ci_mm": [
+        -4.462117381118221,
+        -2.9345691151792854
+      ],
+      "p90_error_difference_mm": -7.749043806873397,
+      "p90_error_difference_95ci_mm": [
+        -9.804620752089901,
+        -5.886938368562756
+      ],
+      "fraction_of_cases_with_lower_mujoco_trained_mean_error": 1.0
+    },
+    "D2_N2": {
+      "difference_definition": "MuJoCo-trained 1003 minus original 1003; negative favors MuJoCo training",
+      "paired_cases": 50,
+      "bootstrap_repetitions": 20000,
+      "mean_error_difference_mm": -3.628745510135455,
+      "mean_error_difference_95ci_mm": [
+        -4.432213542961238,
+        -2.9006584354810174
+      ],
+      "p90_error_difference_mm": -7.742635421479729,
+      "p90_error_difference_95ci_mm": [
+        -9.55276000515728,
+        -5.90533304770158
+      ],
+      "fraction_of_cases_with_lower_mujoco_trained_mean_error": 1.0
+    },
+    "D3_N0": {
+      "difference_definition": "MuJoCo-trained 1003 minus original 1003; negative favors MuJoCo training",
+      "paired_cases": 50,
+      "bootstrap_repetitions": 20000,
+      "mean_error_difference_mm": -3.504849969662388,
+      "mean_error_difference_95ci_mm": [
+        -4.34899104308532,
+        -2.7320731287793913
+      ],
+      "p90_error_difference_mm": -7.139770816683384,
+      "p90_error_difference_95ci_mm": [
+        -9.078641894070762,
+        -5.305761691316183
+      ],
+      "fraction_of_cases_with_lower_mujoco_trained_mean_error": 1.0
+    },
+    "D3_N1": {
+      "difference_definition": "MuJoCo-trained 1003 minus original 1003; negative favors MuJoCo training",
+      "paired_cases": 50,
+      "bootstrap_repetitions": 20000,
+      "mean_error_difference_mm": -3.4972414880123863,
+      "mean_error_difference_95ci_mm": [
+        -4.346399368793997,
+        -2.7170056083966854
+      ],
+      "p90_error_difference_mm": -7.167208259625706,
+      "p90_error_difference_95ci_mm": [
+        -9.116157177149327,
+        -5.4905955087180285
+      ],
+      "fraction_of_cases_with_lower_mujoco_trained_mean_error": 1.0
+    },
+    "D3_N2": {
+      "difference_definition": "MuJoCo-trained 1003 minus original 1003; negative favors MuJoCo training",
+      "paired_cases": 50,
+      "bootstrap_repetitions": 20000,
+      "mean_error_difference_mm": -3.483023293828399,
+      "mean_error_difference_95ci_mm": [
+        -4.332995951987565,
+        -2.7144643748470934
+      ],
+      "p90_error_difference_mm": -7.158984270094559,
+      "p90_error_difference_95ci_mm": [
+        -9.063637206437045,
+        -5.490262630969708
+      ],
+      "fraction_of_cases_with_lower_mujoco_trained_mean_error": 1.0
+    }
+  }
+}
+Saved /home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/reports/mujoco100k_1003/paired_comparison_vs_original_1003.json

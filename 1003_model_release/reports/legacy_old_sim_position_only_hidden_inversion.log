@@ -1,0 +1,11 @@
+select offset_0p01: all P90=1.1033 mm, tip P90=0.6017 mm, max=8.3161 mm
+select offset_0p02: all P90=1.1635 mm, tip P90=0.1850 mm, max=10.7183 mm
+select offset_0p05: all P90=1.1558 mm, tip P90=0.1574 mm, max=10.8569 mm
+select offset_0p10: all P90=1.1471 mm, tip P90=0.1550 mm, max=10.9789 mm
+select offset_0p20: all P90=1.1410 mm, tip P90=0.1536 mm, max=11.4821 mm
+select offset_0p50: all P90=1.6499 mm, tip P90=0.1531 mm, max=13.2169 mm
+select offset_1p00: all P90=3.7048 mm, tip P90=0.1519 mm, max=20.8744 mm
+Selected on simulation validation: offset_0p01
+Frozen test all disks: mean 0.7585 -> 0.5211 mm, P90 1.6654 -> 1.0565 mm, max 16.3895 -> 5.5242 mm
+Frozen test tip: mean 1.8063 -> 0.2779 mm, P90 3.1961 -> 0.5930 mm, max 16.3895 -> 5.5242 mm
+Report: /home/robot/PhysGaussian/cosserat_robot_model_project/reports/legacy_old_sim_position_only_hidden_inversion.json

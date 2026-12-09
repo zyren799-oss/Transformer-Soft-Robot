@@ -1,0 +1,91 @@
+\relax 
+\citation{burgner2015medical,russo2023overview}
+\citation{dash2026actuation}
+\citation{webster2010constant}
+\citation{rucker2011statics}
+\citation{till2019realtime}
+\citation{dash2026actuation}
+\citation{bensch2024pinn}
+\citation{sincak2024sensing}
+\citation{wang2024fbg}
+\citation{sefati2021fbg,ha2023shape}
+\citation{peng2024imu}
+\citation{spielberg2021sensor}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Reconfigurable tendon-driven platform. Left: reserved physical photograph. Right: disk rotation changes the routed tendon and its local moment arm.}}{1}{}\protected@file@percent }
+\newlabel{fig:platform}{{1}{1}}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {II-A}Modeling of Reconfigurable Tendon-Driven Robots}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {II-B}Continuum Robot Shape Estimation}{1}{}\protected@file@percent }
+\citation{guo2023imuvision}
+\citation{ferguson2024unified}
+\citation{chin2020machine,wang2021survey}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Overall framework. The commanded tendon pull and disk rotations are encoded as ordered disk tokens. A frozen Transformer produces an initial shape and terminal direction. Given measured terminal position and direction, gradients update only a bounded correction after encoder layer\nobreakspace  {}2; the remaining frozen layers decode the refined disk centers and direction.}}{2}{}\protected@file@percent }
+\newlabel{fig:method}{{2}{2}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {III-A}Transformer-Based Surrogate Modeling}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {III-A.1}Problem Formulation and Overview}{2}{}\protected@file@percent }
+\newlabel{eq:forward_map}{{1}{2}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Voxel-filtered PCS training workspace. Projections of terminal positions after retaining one sample per occupied 1\nobreakspace  {}mm cube show the simulated coverage used to train the surrogate.}}{2}{}\protected@file@percent }
+\newlabel{fig:workspace}{{3}{2}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {III-A.2}Training Data Generation}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {III-A.3}Disk Tokenization}{2}{}\protected@file@percent }
+\newlabel{eq:token}{{2}{2}}
+\citation{vaswani2017attention}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {III-A.4}Network Architecture}{3}{}\protected@file@percent }
+\newlabel{eq:embedding}{{3}{3}}
+\newlabel{eq:attention}{{4}{3}}
+\newlabel{eq:position_head}{{5}{3}}
+\newlabel{eq:orientation_head}{{6}{3}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {III-A.5}Training Objective and Reconstruction Constraints}{3}{}\protected@file@percent }
+\newlabel{eq:forward_loss}{{7}{3}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {III-B}Tip-Based Shape Estimation}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {III-B.1}Estimation Variables}{3}{}\protected@file@percent }
+\newlabel{eq:hidden_map}{{8}{3}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {III-B.2}Gradient-Based Feature Inversion}{3}{}\protected@file@percent }
+\newlabel{eq:tip_loss}{{9}{3}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Surrogate accuracy on held-out PCS data (left) and single-sample evaluation time (right). Both position quantities are coordinate RMSE.}}{4}{}\protected@file@percent }
+\newlabel{fig:surrogate}{{4}{4}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {IV-A}Surrogate Modeling Performance}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Independent-simulation mean, P95, and maximum position errors for every disk before and after terminal-pose feature inversion ($N=2048$).}}{4}{}\protected@file@percent }
+\newlabel{fig:simulation}{{5}{4}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {IV-B}Shape Estimation in Simulation}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Representative independent-simulation shapes. C++ disk centers are used for scoring, whereas feature inversion receives only their terminal position and direction. Coordinates are in centimeters.}}{5}{}\protected@file@percent }
+\newlabel{fig:simulation_examples}{{6}{5}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Pooled Disk-Position Errors}}{5}{}\protected@file@percent }
+\newlabel{tab:error_summary}{{I}{5}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {IV-C}Experimental Validation}{5}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Reserved experimental-setup panel. The final image should show the manipulator, calibrated cameras, and terminal-pose measurement.}}{5}{}\protected@file@percent }
+\newlabel{fig:setup}{{7}{5}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Physical Test Configurations}}{5}{}\protected@file@percent }
+\newlabel{tab:physical_configs}{{II}{5}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion}{5}{}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{burgner2015medical}{1}
+\bibcite{russo2023overview}{2}
+\bibcite{dash2026actuation}{3}
+\bibcite{webster2010constant}{4}
+\bibcite{rucker2011statics}{5}
+\bibcite{till2019realtime}{6}
+\bibcite{bensch2024pinn}{7}
+\bibcite{sincak2024sensing}{8}
+\bibcite{wang2024fbg}{9}
+\bibcite{sefati2021fbg}{10}
+\bibcite{ha2023shape}{11}
+\bibcite{peng2024imu}{12}
+\bibcite{spielberg2021sensor}{13}
+\bibcite{guo2023imuvision}{14}
+\bibcite{ferguson2024unified}{15}
+\bibcite{chin2020machine}{16}
+\bibcite{wang2021survey}{17}
+\bibcite{vaswani2017attention}{18}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Physical mean, P95, and maximum position errors for every disk across 35 captures, evaluated in the fixed base frame.}}{6}{}\protected@file@percent }
+\newlabel{fig:real_errors}{{8}{6}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Empirical cumulative distribution of all 350 physical disk-position errors. The detail view marks the 5.4\nobreakspace  {}mm target and the 91.4\% refined success rate.}}{6}{}\protected@file@percent }
+\newlabel{fig:real_cdf}{{9}{6}}
+\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Four physical examples comparing stereo ground truth, direct Transformer prediction, and terminal-pose-refined shape. Coordinates are in centimeters.}}{6}{}\protected@file@percent }
+\newlabel{fig:examples}{{10}{6}}
+\gdef \@abspage@last{6}

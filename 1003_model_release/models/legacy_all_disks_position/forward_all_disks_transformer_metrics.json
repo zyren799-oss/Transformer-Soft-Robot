@@ -1,0 +1,55 @@
+{
+  "csv_path": "C:\\Users\\ffft\\Desktop\\undergraduation program\\PCS & Cosserat 2\\Data_random_Lact_rotations_100000_1\\all_samples_20260314_045400_uniform_voxel_1mm_first_20260314_235048.csv",
+  "num_rows": 99392,
+  "train_size": 69574,
+  "val_size": 14909,
+  "test_size": 14909,
+  "device": "cuda",
+  "epochs": 300,
+  "batch_size": 256,
+  "d_model": 320,
+  "nhead": 8,
+  "num_layers": 6,
+  "ff_dim": 960,
+  "dropout": 0.1,
+  "learning_rate": 0.0008,
+  "warmup_epochs": 10,
+  "cosine_epochs": 290,
+  "best_val_loss": 0.0037410902530270614,
+  "all_disks_rmse_cm": 0.06304740160703659,
+  "all_disks_mae_cm": 0.03762935847043991,
+  "axis_rmse_cm": {
+    "x": 0.06240912526845932,
+    "y": 0.05533863976597786,
+    "z": 0.07047487050294876
+  },
+  "axis_mae_cm": {
+    "x": 0.04000838100910187,
+    "y": 0.03266222029924393,
+    "z": 0.040217284113168716
+  },
+  "disk_rmse_cm": {
+    "Rot_Disk1": 0.011872544884681702,
+    "Rot_Disk2": 0.025539768859744072,
+    "Rot_Disk3": 0.015192264690995216,
+    "Rot_Disk4": 0.023367349058389664,
+    "Rot_Disk5": 0.03265128284692764,
+    "Rot_Disk6": 0.046879008412361145,
+    "Rot_Disk7": 0.06003688648343086,
+    "Rot_Disk8": 0.07651524990797043,
+    "Rot_Disk9": 0.0966140627861023,
+    "Rot_Disk10": 0.1269749402999878
+  },
+  "disk_mae_cm": {
+    "Rot_Disk1": 0.009203032590448856,
+    "Rot_Disk2": 0.02168065868318081,
+    "Rot_Disk3": 0.01128957699984312,
+    "Rot_Disk4": 0.01657465472817421,
+    "Rot_Disk5": 0.023723367601633072,
+    "Rot_Disk6": 0.03507789596915245,
+    "Rot_Disk7": 0.04404018446803093,
+    "Rot_Disk8": 0.055785808712244034,
+    "Rot_Disk9": 0.06911280751228333,
+    "Rot_Disk10": 0.08980559557676315
+  }
+}

@@ -1,0 +1,308 @@
+\documentclass[letterpaper,10pt,conference]{ieeeconf}
+
+\IEEEoverridecommandlockouts
+\overrideIEEEmargins
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{balance}
+
+\graphicspath{{figures/}}
+\definecolor{placeholdergray}{RGB}{105,112,120}
+
+\newcommand{\photoplaceholder}[2]{%
+  \fbox{\begin{minipage}[c][#1][c]{0.90\linewidth}
+  \centering\color{placeholdergray}\footnotesize
+  #2\\[0.4ex]
+  \texttt{Replace with \string\includegraphics}
+  \end{minipage}}%
+}
+
+\title{\LARGE \bf
+Transformer-Based Shape State Estimation for Continuum\\
+Manipulators from Sparse Tip Observations
+}
+
+% Anonymous review version. Restore the author block only for the camera-ready paper.
+\author{Anonymous Authors}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+Active rotation of the spacer disks in a tendon-driven continuum manipulator changes the tendon route and produces a strongly coupled actuation-to-shape map. We present a simulation-trained framework for estimating the complete discrete robot shape from commanded tendon displacement, ten disk rotations, and one measured terminal pose. A 2.31-million-parameter Transformer first predicts ten disk centers and the terminal direction. At deployment, the physical estimate is refined by optimizing only its $11\times192$ input hidden state; measured controls and all network weights remain fixed. The forward model is trained on 100,000 simulated shapes without physical labels. On the held-out simulator set, it obtains 0.77~mm coordinate RMSE and is about $407\times$ faster than the MATLAB reference solver. In an independent MuJoCo model, refinement gives 4.46~mm mean and 9.39~mm P90 disk-position error. On 35 physical configurations, it gives 3.56~mm mean, 6.36~mm P90, and 10.85~mm maximum error, outperforming a parameter-matched MLP and a gradient-corrected physical-model baseline.
+\end{abstract}
+
+\section{Introduction}
+Continuum robots replace rigid serial links with compliant backbones, enabling dexterous motion in confined and unstructured environments. Their slender geometry is attractive for minimally invasive intervention, inspection, and manipulation around obstacles \cite{burgner2015medical,russo2023overview}. Reliable use, however, requires the entire backbone shape rather than the end pose alone. Shape estimation remains difficult because deformation is distributed, mechanics vary with loading and assembly, and distinct body curves can terminate at similar poses.
+
+The platform considered here has a 270~mm compliant backbone, a tendon, and ten actively rotating spacer disks. Disk rotation changes the tendon route and local moment arm, allowing shapes unavailable to a fixed-routing robot \cite{dash2026actuation}. The same reconfiguration also makes the mapping from tendon pull and disk angles to shape highly nonlinear. Fig.~\ref{fig:platform} reserves the physical photograph and summarizes the routing principle used throughout this work.
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[c]{0.46\columnwidth}
+    \centering
+    % Replace this box with a tightly cropped photograph of the complete robot.
+    \photoplaceholder{0.75in}{Robot photograph}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.50\columnwidth}
+    \centering
+    \includegraphics[width=\linewidth]{platform_schematic.pdf}
+  \end{minipage}
+  \caption{Reconfigurable tendon-driven platform. Left: reserved physical photograph. Right: disk rotation changes the routed tendon and its local moment arm.}
+  \label{fig:platform}
+\end{figure}
+
+This work makes three contributions. First, it constructs a compact ordered-disk Transformer surrogate that predicts both the complete discretized shape and terminal direction from reconfigurable tendon actuation. Second, it formulates sparse-pose shape estimation as gradient-based inversion of the hidden state immediately before self-attention, leaving the physical inputs and trained weights unchanged. Third, it compares the Transformer with a parameter-matched residual MLP and a differentiable physical-state baseline in both independent MuJoCo simulation and whole-body physical measurements.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{method_overview.pdf}
+  \caption{Overall framework. The commanded tendon pull and disk rotations are encoded as ordered disk tokens. A frozen Transformer produces an initial shape and terminal direction. Given measured terminal position and direction, gradients update only a bounded correction to the $11\times192$ state before self-attention; all six frozen layers decode the refined disk centers and direction.}
+  \label{fig:method}
+\end{figure*}
+
+\section{Related Work}
+\subsection{Modeling of Reconfigurable Tendon-Driven Robots}
+Piecewise-constant-curvature models provide compact kinematics when each section bends uniformly \cite{webster2010constant}. Cosserat-rod formulations represent distributed bending, torsion, shear, extension, tendon loading, and contact with higher fidelity \cite{rucker2011statics}. Real-time implementations reduce integration cost \cite{till2019realtime}, but repeated equilibrium solves can still be expensive for large-scale sampling and optimization. The reconfigurable mechanism studied here adds an ordered routing variable: each spacer disk rotates about the backbone, so tendon pull alone no longer determines the internal moment distribution.
+
+Our prior work introduced a PCS model for this mechanism and validated its simulated shapes against the robot \cite{dash2026actuation}. That model divides the backbone into constant-strain sections and updates tendon geometry from the commanded disk angles. In the present work, the historical chain-rule implementation serves only as the source of simulated training targets. A neural surrogate replaces repeated MATLAB equilibrium solves after training, while an independently assembled MuJoCo elastic-link model tests sensitivity to changed discretization and dynamics. This separation is important because low held-out error on one simulator does not by itself imply accurate hardware prediction. Physics-informed surrogates offer another route to faster rod solutions \cite{bensch2024pinn}, but they likewise depend on model assumptions and parameter coverage.
+
+\subsection{Continuum Robot Shape Estimation}
+Shape sensing methods differ in both sensing location and reconstruction prior \cite{sincak2024sensing}. Embedded fiber Bragg grating (FBG) arrays infer curvature from wavelength shifts \cite{wang2024fbg}; learned calibration can map uncalibrated spectra directly to three-dimensional shape \cite{sefati2021fbg,ha2023shape}. Distributed inertial sensors provide a lower-cost option and can be fused under piecewise geometric assumptions \cite{peng2024imu}, although wiring, drift, and acceleration disturbances remain concerns. More generally, sparse embedded measurements observe only selected deformation modes, motivating task-aware sensor placement \cite{spielberg2021sensor}.
+
+External cameras and electromagnetic trackers avoid embedding sensors but require workspace access, calibration, and line of sight. Camera--IMU systems can fit a continuous curve from terminal position and attitude \cite{guo2023imuvision}. Physics-based estimators combine such sparse data with a geometric or mechanical prior, for example by optimizing a Cosserat state and external load over continuous arclength \cite{ferguson2024unified}. Direct learned estimators instead provide fast inference but depend on representative training coverage \cite{chin2020machine,wang2021survey}. We combine these ideas: a learned actuation-conditioned manifold supplies the prior, while a measured terminal pose corrects an internal feature state. Stereo-reconstructed disk centers are used only as evaluation ground truth.
+
+\section{Methods}
+Fig.~\ref{fig:method} shows the two-stage method. The forward surrogate produces a complete initial shape from commanded actuation. At deployment, terminal position and direction define a differentiable objective whose gradient modifies the post-token-projection state $H^0$, before the first self-attention layer. No physical whole-shape label is used for training or refinement.
+
+\subsection{Transformer-Based Surrogate Modeling}
+\subsubsection{Problem Formulation and Overview}
+Let $L_{\mathrm{act}}$ be tendon displacement and $\alpha_i$ be the rotation of disk $i$. The input and output are
+\begin{equation}
+ u=[L_{\mathrm{act}},\alpha_1,\ldots,\alpha_{10}],\quad
+ f_\theta(u)=(P,d),
+ \label{eq:forward_map}
+\end{equation}
+where $P=[p_1,\ldots,p_{10}]^{\mathsf T}\in\mathbb{R}^{10\times3}$ contains the downstream disk centers in the base frame and $d\in\mathbb{S}^2$ is the terminal unit direction. A three-component unit vector is used instead of Euler angles so that the orientation target is continuous over the sampled workspace and directly comparable by an inner product.
+
+\subsubsection{Training Data Generation and Coverage}
+The training data were generated using the PCS model introduced in
+Sec.~II-A~\cite{dash2026actuation}. A total of 100,000 converged quasi-static
+configurations were simulated. For each configuration, the tendon displacement
+was sampled from
+\begin{equation}
+    L_{\mathrm{act}} \sim \mathcal{U}(0,40\ \mathrm{mm}),
+    \label{eq:training_pull_range}
+\end{equation}
+and the rotations of the ten movable disks were sampled independently as
+\begin{equation}
+    \alpha_j \sim \mathcal{U}(-180^\circ,180^\circ),
+    \qquad j=1,\ldots,10.
+    \label{eq:training_angle_range}
+\end{equation}
+The base disk remained fixed. For every sampled actuation command, the PCS
+solver returned the positions of the ten downstream disk centers and the axial
+direction of the terminal disk. These quantities served as the position and
+direction labels for surrogate training. All 100,000 configurations were
+retained. Fig.~\ref{fig:workspace} shows the resulting workspace coverage by
+grouping the disk centers according to their location along the backbone. No
+physical measurement was used for model fitting or checkpoint selection.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{report1/workspace_disks_grouped_100k.pdf}
+  \caption{Workspace coverage of the 100,000 simulated configurations. Disk centers are grouped by their location along the backbone and projected onto the two vertical planes. The vertical coordinate points downward in the suspended-robot frame.}
+  \label{fig:workspace}
+\end{figure}
+
+\subsubsection{Disk Tokenization}
+A sequence of eleven tokens represents the fixed base disk and the ten actuated disks in physical order. For token index $j\in\{0,\ldots,10\}$, define $\theta_0=0$ and $\theta_j=\alpha_j$ for $j\geq1$. The exact seven-channel input is
+\begin{equation}
+ z_j=\left[0,L_{\mathrm{act}},\sin\theta_j,\cos\theta_j,
+       \frac{\theta_j-\theta_{j-1}}{180},\frac{j}{10},\mathbf{1}_{j=0}\right],
+ \label{eq:token}
+\end{equation}
+where the first channel is a reserved token-type field retained by the implementation. The shared pull provides the global load magnitude; $\sin\theta_j$ and $\cos\theta_j$ remove the wraparound at $\pm180^\circ$; the relative angle describes the local change in tendon routing; and $j/10$ plus the final binary channel identify arclength order and the fixed base. The base therefore participates in attention as a reference but is never predicted as a movable point. Each channel is standardized with statistics fitted only on the training split.
+
+\subsubsection{Network Architecture}
+\textit{Embedding layer:} Stacking the tokens gives $Z\in\mathbb{R}^{11\times7}$. A learned affine map followed by layer normalization lifts every token to width $d=192$; a learned positional vector is then added at each disk index:
+\begin{equation}
+ H^0=\operatorname{LN}(ZW_e+b_e)+E_{\mathrm{pos}},\qquad
+ H^0\in\mathbb{R}^{11\times192}.
+ \label{eq:embedding}
+\end{equation}
+The explicit index in~\eqref{eq:token} supplies a monotonic arclength coordinate, whereas $E_{\mathrm{pos}}$ learns a disk-specific embedding. Keeping both was useful because identical local angles can occur at different locations but have different downstream effects.
+
+\textit{Self-attention encoder:} Six identical Transformer encoder blocks process $H^0$ \cite{vaswani2017attention}. Block $\ell$ uses eight attention heads, each of width $d_h=24$. For head $r$,
+\begin{equation}
+ A_r^\ell=\operatorname{softmax}\!\left(
+ \frac{Q_r^\ell(K_r^\ell)^{\mathsf T}}{\sqrt{24}}\right)V_r^\ell,
+ \quad Q_r^\ell=H^{\ell-1}W_{Q,r}^\ell,
+ \label{eq:attention}
+\end{equation}
+with analogous projections for $K_r^\ell$ and $V_r^\ell$. The concatenated heads are projected back to width 192, added through a residual connection, and normalized. A second residual branch applies
+$192\!\rightarrow\!576\!\rightarrow\!192$ linear layers with GELU activation. Dropout is 0.1 in both branches. No causal or locality mask is used: every output token may attend to the base, all upstream rotations, and all downstream rotations. This is important here because rotating one disk changes the tendon route and hence the loading of multiple backbone sections, so the mapping is not purely local or autoregressive.
+
+\textit{Position and orientation heads:} Let $H^6=[h_0^6,\ldots,h_{10}^6]$. The same position decoder is applied independently to tokens $1$ through $10$:
+\begin{equation}
+ q_j=W_{p,2}\operatorname{Drop}\!\left(
+ \operatorname{GELU}(W_{p,1}\operatorname{LN}(h_j^6)+b_{p,1})\right)+b_{p,2},
+ \label{eq:position_head}
+\end{equation}
+where $W_{p,1}$ maps $192\rightarrow192$ and $W_{p,2}$ maps $192\rightarrow3$. The base-token output is discarded, and $q_j$ is de-standardized to the absolute center $\hat p_j$ in the fixed base frame. Weight sharing makes the decoder identical at every disk while attention gives each $h_j^6$ a different global context.
+
+The orientation decoder has the same layer sequence but independent parameters. It reads only $h_{10}^6$, because that token represents the terminal disk after global attention. Its three outputs are de-standardized and projected to the unit sphere,
+\begin{equation}
+ \tilde d=s_d\odot g_d(h_{10}^6)+m_d,\qquad
+ \hat d=\tilde d/\|\tilde d\|_2.
+ \label{eq:orientation_head}
+\end{equation}
+Thus one forward pass produces ten absolute positions and one terminal direction, not ten independent point regressions. The compact model contains 2.306 million parameters, 63.9\% fewer than the earlier 320-wide design, and is trained from scratch without distillation.
+
+\subsubsection{Training Objective and Reconstruction Constraints}
+Positions and directions are standardized during optimization. Denote standardized targets with an overbar and let $\rho$ be SmoothL1 with unit transition. For a batch of $B$ simulated shapes, the implemented objective is
+\begin{align}
+ \mathcal L_{\mathrm{fwd}}={}&\frac{1}{30B}\sum_{n,j,k}
+ \rho(\hat{\bar p}_{n,j,k}-\bar p_{n,j,k}) \nonumber\\
+ &+\lambda_d\frac{1}{3B}\sum_{n,k}
+ \rho(\hat{\bar d}_{n,k}-\bar d_{n,k}),
+ \label{eq:forward_loss}
+\end{align}
+with $\lambda_d=1$. The first term supervises all 30 position coordinates, so an incorrect internal curve is penalized even if its endpoint is correct. The second term forces the terminal token to retain orientation information in addition to position. At inference, predictions are de-standardized and the direction is normalized as in~\eqref{eq:orientation_head}. AdamW uses batches of 256, an initial learning rate of $8\times10^{-4}$, ten warmup epochs, cosine decay, and at most 300 epochs; the minimum-validation-loss checkpoint is retained. No physical sample enters training or checkpoint selection.
+
+\subsection{Tip-Based Shape Estimation}
+\subsubsection{Estimation Variables}
+At deployment, the known values are $u$, measured terminal position $p^*$, and measured terminal direction $d^*$; the ten-point shape is unknown. The token projection is evaluated once to produce the nominal actuation-conditioned state
+\begin{equation}
+ H^0=E_\theta(u)\in\mathbb{R}^{11\times192},\qquad
+ (\hat P,\hat d)=D_\theta(H^0+\Delta H),
+ \label{eq:hidden_map}
+\end{equation}
+where $D_\theta$ contains all six encoder blocks, the position head, de-standardization, the orientation head, and unit normalization. The correction $\Delta H\in\mathbb{R}^{11\times192}$ has one 192-vector per token. It is the only optimized variable: $u$, all standardization statistics, positional embeddings, and all 2.306 million network parameters remain fixed.
+
+Optimizing after token projection, rather than at the raw controls, avoids estimating a different actuation command. Keeping all six attention blocks after the corrected state lets a terminal residual propagate through the entire learned disk interaction model. Conversely, optimizing $P$ directly would permit arbitrary point motion outside the learned shape manifold. The exposed $H^0$ is therefore a compact, actuation-conditioned coordinate system for correcting shape without changing the reported physical input.
+
+\subsubsection{Gradient-Based Feature Inversion}
+First, the token projection is evaluated once and detached, and $D_\theta(H^0)$ gives the nominal shape $P_0$. An unconstrained variable $Z$ is initialized to zero and mapped elementwise to $\Delta H=c\tanh Z$, which bounds every feature correction by $c$. The objective is
+\begin{align}
+ \mathcal L_{\mathrm{est}}={}&
+ \frac{\|\hat p_{10}-p^*\|_2^2}{\sigma_p^2}
+ +\frac{2(1-\hat d^{\mathsf T}d^*)}{\sigma_d^2}
+ +\lambda_h\left\|\frac{\Delta H}{c}\right\|_F^2 \nonumber\\
+ &+\lambda_s\left\|\frac{D_1\Delta H}{c}\right\|_F^2
+ +\lambda_y\|\hat P-P_0\|_F^2,
+ \label{eq:tip_loss}
+\end{align}
+where $D_1\Delta H$ contains differences between adjacent token corrections, $\sigma_p=1$~mm, and $\sigma_d=2\sin(3^\circ/2)$. The position term uses only Disk~10. The orientation term is the squared chordal distance between unit directions, since $\|\hat d-d^*\|_2^2=2(1-\hat d^{\mathsf T}d^*)$. The feature penalty limits departure from the simulated manifold, the adjacent-token penalty discourages isolated changes at one disk, and the output prior penalizes unnecessary motion of all decoded centers. These priors are required because five independent terminal-pose constraints cannot uniquely identify 30 position coordinates.
+
+At each iteration, $H^0+\Delta H$ passes through all six blocks. Gradients from $\hat p_{10}$ and $\hat d$ first enter their separate heads and then pass through full self-attention to every corrected token; intermediate disk labels are never part of the computational graph. Adam takes 300 steps at learning rate 0.05 with gradient clipping at 10. We use $c=0.20$, $\lambda_h=\lambda_s=0.10$, and $\lambda_y=0.02$, fixed before physical errors are examined. The best iterate is stored separately for each sample and decoded into ten centers and one direction. Dropout remains disabled during inversion.
+
+\section{Results}
+\subsection{Surrogate Modeling Performance}
+The surrogate is evaluated on the 14,909 shapes held out by the seed-42 split. A four-block residual MLP uses the same disk-token inputs, position and orientation targets, and training split. Its 2.303 million parameters differ from the Transformer's count by only 0.13\%, controlling for model capacity and residual depth~\cite{he2016deep} while isolating attention-based interaction between ordered disk tokens~\cite{vaswani2017attention}.
+
+As shown in Fig.~\ref{fig:surrogate}, the MLP and Transformer obtain all-disk coordinate RMSEs of 2.30 and 0.77~mm, respectively. Thus, the Transformer reduces RMSE by 66.3\% at essentially the same parameter count. Its pooled Euclidean mean and P90 errors are 1.00 and 1.97~mm, compared with 2.51 and 5.93~mm for the MLP.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{report1/forward_surrogate_comparison.pdf}
+  \caption{Forward-model comparison on the same held-out simulation set. (a) Coordinate RMSE. (b) Batch-one latency on a logarithmic scale. (c) Per-disk Euclidean mean (solid) and P90 (dashed) errors.}
+  \label{fig:surrogate}
+\end{figure}
+
+Neural latency is measured in PyTorch/CUDA on an NVIDIA RTX~4060 with batch size one, after 200 warm-up passes; we report the median of five 1,000-pass repetitions. The MLP and Transformer require 0.220 and 0.545~ms, respectively. MATLAB R2025b requires a median 221.90~ms for the same physical-model solve over 20 fixed held-out controls. The Transformer is therefore about $407\times$ faster while decoding all ten disk centers and the terminal direction in one pass.
+
+\subsection{Shape Estimation in Simulation}
+Estimator robustness is tested on an independently assembled MuJoCo model of the same 270~mm backbone. Each 27~mm segment contains four elastic sublinks, giving 40 two-axis elastic joint stations. Their series compliance equals the beam-theory value $L/EI$. One continuous spatial tendon passes through eleven routing sites; the ten commanded angles rotate these sites about the local backbone, rather than prescribing joint angles. Tendon stiffness, disk mass, routing radius, backbone radius, and Young's modulus match the training model. We draw 128 controls from the fixed held-out input split, stratified by pull before simulation. All equilibria converge without reaching the joint limits.
+
+The three estimators receive the same actuation, terminal position, and terminal direction. Transformer and MLP optimize their exposed $H^0$ with the same 300-step configuration. The physics baseline first evaluates the MATLAB chain-rule prior, then optimizes a bounded $10\times3$ curvature/torsion correction for 500 steps. No method sees an intermediate disk during refinement. As Fig.~\ref{fig:simulation} shows, the Transformer reaches 4.46~mm mean and 9.39~mm P90 error, improving on the matched MLP's 4.68 and 10.60~mm. The physics baseline has the lowest mean and P90, 3.62 and 8.14~mm, but its 42.03~mm maximum exceeds the Transformer's 31.34~mm. Its complete prior-plus-gradient computation also takes 267.6~ms per case, compared with 22.7~ms for the Transformer.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{report1/simulation_state_estimation_comparison.pdf}
+  \caption{State estimation in independent MuJoCo simulation ($N=128$). The optimizers observe only terminal position and direction; all disk centers are used for scoring.}
+  \label{fig:simulation}
+\end{figure}
+
+Fig.~\ref{fig:simulation_examples} visualizes four test shapes spanning the direct-prediction error distribution. Refinement does not interpolate individual disks toward their labels; it sees only the terminal pose. Nevertheless, the decoded internal chain moves toward the independent-simulator shape, illustrating how an endpoint residual propagates through the frozen attention layers.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{report1/simulation_shape_examples.pdf}
+  \caption{Four independent-simulation examples selected at fixed Transformer-error quantiles. The black curves are MuJoCo reference shapes. Coordinates are in centimeters.}
+  \label{fig:simulation_examples}
+\end{figure}
+
+\begin{table}[t]
+\caption{State-Estimation Comparison}
+\label{tab:error_summary}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Method & Mean & P90 & Max. & Time \\
+ & & \multicolumn{3}{c}{(mm)} & (ms) \\
+\midrule
+MuJoCo & Transformer & 4.46 & 9.39 & \textbf{31.34} & 22.7 \\
+($N=128$) & MLP & 4.68 & 10.60 & 36.97 & \textbf{4.8} \\
+ & Physics & \textbf{3.62} & \textbf{8.14} & 42.03 & 267.6 \\
+\midrule
+Physical & Transformer & \textbf{3.56} & \textbf{6.36} & 10.85 & 39.7 \\
+($N=35$) & MLP & 4.13 & 6.67 & \textbf{9.21} & \textbf{14.2} \\
+ & Physics & 5.23 & 10.33 & 15.08 & 285.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Experimental Validation}
+The physical robot uses the same nominal backbone length and rotating-disk arrangement. Synchronized RGB cameras observe the red disks. Images are converted to HSV space, two red hue intervals are merged, and morphological opening and closing suppress isolated pixels and fill disk regions. Candidate centers are ordered from the known base using inter-disk distance and direction-change constraints. Calibrated image points are triangulated by direct linear transform and averaged across valid camera pairs. This yields ten reference centers in a fixed base frame. The measured terminal center and frame provide $(p^*,d^*)$ to the estimator; no sample-wise rigid registration is applied before scoring.
+
+\begin{figure}[t]
+  \centering
+  % Replace this box with the final photograph of robot, cameras, and tip sensor.
+  \photoplaceholder{0.88in}{Experimental setup photograph}
+  \caption{Reserved experimental-setup panel. The final image should show the manipulator, calibrated cameras, and terminal-pose measurement.}
+  \label{fig:setup}
+\end{figure}
+
+The dataset contains 35 usable static captures in six routing groups. Five groups use the nonzero disk sets $\{D_3^-,D_6^+,D_8^-\}$, $\{D_5^+,D_6^+\}$, $\{D_6^+\}$, $\{D_6^+,D_9^-\}$, and $\{D_7^-,D_8^-,D_9^-\}$, where $\pm$ denotes $\pm90^\circ$; the sixth keeps the disks nominally parallel. Tendon displacement increases in 5~mm steps from 5 to 30~mm (5 to 25~mm for the parallel group). During feature inversion, centers $p_{1:9}$ are hidden and the terminal pose alone is exposed. The full stereo shape is revealed only for final evaluation.
+
+For sample $n$ and disk $j$, position error is $e_{n,j}=\|\hat p_{n,j}-p_{n,j}\|_2$. The pooled mean is the arithmetic mean of all 350 disk errors, P90 is the smallest value not exceeded by 90\% of them, and the maximum is the largest. Per-disk statistics in Fig.~\ref{fig:real_errors} use the same definitions across the 35 captures. The practical target is 5.4~mm, or 2\% of backbone length.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{report1/physical_state_estimation_comparison.pdf}
+  \caption{State estimation on 35 physical captures. Runtime includes all gradient steps and, for the physical baseline, the MATLAB prior solve.}
+  \label{fig:real_errors}
+\end{figure}
+
+On physical data, the Transformer obtains the best pooled mean and P90 errors, 3.56 and 6.36~mm, compared with 4.13 and 6.67~mm for the MLP and 5.23 and 10.33~mm for the physical-state baseline. Its maximum is 10.85~mm; the MLP's lower 9.21~mm maximum does not offset its worse central statistics. The nine unobserved disks have 3.92~mm mean and 6.47~mm P90 error, confirming that the result is not produced solely by fitting the terminal disk. The Transformer also gives the lowest learned-model terminal-direction error, 2.75$^\circ$ mean versus 6.18$^\circ$ for the MLP. The physical baseline fits the observed direction nearly exactly, but its internal-shape error remains largest, illustrating the non-uniqueness of shape from one terminal pose.
+
+Fig.~\ref{fig:examples} shows four representative reconstructions. The nominal surrogate captures the dominant bending direction, while $H^0$ inversion uses the measured terminal pose to correct the hidden disk centers. A 35-sample Transformer batch of 300 optimization steps takes 1.39~s on the RTX~4060, or 39.7~ms per sample when amortized across the batch.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{report1/physical_shape_examples.pdf}
+  \caption{Four physical examples comparing stereo reference shapes with the three terminal-pose estimators. Coordinates are in centimeters.}
+  \label{fig:examples}
+\end{figure}
+
+\section{Conclusion}
+This study is limited to quasi-static, unloaded configurations and 35 physical samples. A single terminal pose cannot uniquely determine an arbitrary continuous curve, so performance still depends on the simulator-trained shape prior; the MuJoCo experiment shows the remaining sensitivity to changed physics. Iterative inversion is also slower than one forward pass. Future work will include dynamic actuation histories, contact and payloads, randomized material and tendon parameters, uncertainty-aware terminal sensing, and amortization of the iterative correction into a real-time estimator.
+
+In summary, the 2.306-million-parameter ordered-disk Transformer replaces the MATLAB generator at about $407\times$ its single-sample speed while predicting both shape and terminal direction. Optimizing the pre-attention $H^0$ state uses measured terminal position and direction to correct simulator-to-hardware bias without changing actuation or network weights. It outperforms the parameter-matched MLP in forward accuracy and in both state-estimation domains, and it outperforms the physical-state baseline on physical mean and P90 error. On the physical set, it achieves 3.56~mm mean, 6.36~mm P90, and 10.85~mm maximum disk error. These results support simulation-trained, sparse-pose whole-body estimation for actively reconfigurable continuum robots.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

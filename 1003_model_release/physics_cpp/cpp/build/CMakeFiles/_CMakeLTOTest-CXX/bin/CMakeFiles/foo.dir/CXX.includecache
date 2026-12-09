@@ -1,0 +1,10 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/robot/PhysGaussian/cosserat_forward_kinematics/cpp/build/CMakeFiles/_CMakeLTOTest-CXX/src/foo.cpp
+

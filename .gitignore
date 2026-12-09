@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+output/
+Method1/**/*.pt
+Method1/**/*.npz
+Method2/**/*.pt
+Method2/**/*.npz
+simulation_datasets/**/*.npz
+energy_elastic_pcs/data/
+energy_elastic_pcs/random_offset_*/
+experiments/ablations/continuous/*.csv
+experiment_0429/0429/*
+!experiment_0429/0429/expData_newfolder.m
+!experiment_0429/0429/interactive_3d_visualization_0429.m

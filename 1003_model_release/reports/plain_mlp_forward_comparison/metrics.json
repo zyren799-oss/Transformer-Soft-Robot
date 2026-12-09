@@ -1,0 +1,234 @@
+{
+  "protocol": {
+    "purpose": "capacity-matched Transformer versus direct fully connected baseline; not a strict isolation of attention",
+    "dataset": "/home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/data/simulation/static_100k_complete.csv",
+    "split": "/home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/models/report1_mlp_2305k/split_indices.npz",
+    "held_out_test_samples": 14909,
+    "test_sample_ids_fixed_across_models": true,
+    "model_selection_uses_test_set": false,
+    "device": "cuda",
+    "precision": "float32",
+    "prediction_batch_size": 4096,
+    "timing_batch_size": 1,
+    "timing_warmup": 200,
+    "timing_iterations_per_repeat": 1000,
+    "timing_repeats": 5
+  },
+  "hardware": {
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.5.1+cu121"
+  },
+  "models": {
+    "transformer": {
+      "parameter_count": 2305734,
+      "metrics": {
+        "coordinate_rmse_mm": 0.6560214937307309,
+        "coordinate_mae_mm": 0.41716060795963744,
+        "all_disk_euclidean_error_mm": {
+          "mean": 0.8373557003781336,
+          "median": 0.6290731928552853,
+          "p90": 1.6647846398515267,
+          "p95": 2.2447227952407878,
+          "max": 20.718391558819228
+        },
+        "per_disk_mean_euclidean_error_mm": [
+          0.30413905762548166,
+          0.6869518504765453,
+          0.3631003738717949,
+          0.505827179377124,
+          0.653733680712314,
+          0.7725845867102054,
+          0.9228165964750801,
+          1.102155280863823,
+          1.3466498514808196,
+          1.7155985461881693
+        ],
+        "per_disk_p90_euclidean_error_mm": [
+          0.4225382121764692,
+          0.8567519530221905,
+          0.6098369854885651,
+          0.8786493418302992,
+          1.14218861907729,
+          1.3781748386995971,
+          1.660173739013469,
+          2.018202761548667,
+          2.5100365247808427,
+          3.2020060334565046
+        ],
+        "terminal_position_error_mm": {
+          "mean": 1.7155985461881669,
+          "median": 1.3830604921280851,
+          "p90": 3.2020060334565046,
+          "p95": 4.0639358371241485,
+          "max": 20.718391558819228
+        },
+        "terminal_direction_error_deg": {
+          "mean": 0.6134152467778142,
+          "median": 0.4598101260539504,
+          "p90": 1.2297205238690971,
+          "p95": 1.6057514263892916,
+          "max": 11.64832009051163
+        }
+      },
+      "timing": {
+        "warmup_iterations": 200,
+        "timed_iterations_per_repeat": 1000,
+        "repeats": 5,
+        "repeat_latency_ms": [
+          0.5885234439920168,
+          0.5874559599906206,
+          0.5875172920059413,
+          1.048762419988634,
+          0.653551833005622
+        ],
+        "median_batch_latency_ms": 0.5885234439920168,
+        "mean_batch_latency_ms": 0.693162189796567,
+        "samples_per_second_from_median": 1699.1676545914536,
+        "batch_size": 1,
+        "precision": "float32",
+        "scope": "model forward only; normalized input resident on device"
+      }
+    },
+    "residual_mlp": {
+      "parameter_count": 2302657,
+      "metrics": {
+        "coordinate_rmse_mm": 2.2975062372340753,
+        "coordinate_mae_mm": 1.2550429703081343,
+        "all_disk_euclidean_error_mm": {
+          "mean": 2.5120538943072255,
+          "median": 1.5068620735210285,
+          "p90": 5.932179790477303,
+          "p95": 8.257484598571416,
+          "max": 57.49363811435047
+        },
+        "per_disk_mean_euclidean_error_mm": [
+          0.19633455128707494,
+          0.5251480669869065,
+          0.9420087185048044,
+          1.4241342489840167,
+          2.0076361227830266,
+          2.6173185656388207,
+          3.2742563711203694,
+          3.9687363641768387,
+          4.640327702470789,
+          5.524638231119578
+        ],
+        "per_disk_p90_euclidean_error_mm": [
+          0.33647108235903334,
+          0.9535220609106925,
+          1.7790983531851385,
+          2.7438022969619222,
+          3.952831724260799,
+          5.210234323729101,
+          6.614984730726595,
+          7.951180877698162,
+          9.378670709500163,
+          11.174242263127232
+        ],
+        "terminal_position_error_mm": {
+          "mean": 5.524638231119577,
+          "median": 4.162105489136934,
+          "p90": 11.174242263127232,
+          "p95": 14.50914455219701,
+          "max": 57.49363811435047
+        },
+        "terminal_direction_error_deg": {
+          "mean": 2.579379812193432,
+          "median": 1.8878239533784305,
+          "p90": 5.350004001457513,
+          "p95": 6.988044785223955,
+          "max": 45.94319448765421
+        }
+      },
+      "timing": {
+        "warmup_iterations": 200,
+        "timed_iterations_per_repeat": 1000,
+        "repeats": 5,
+        "repeat_latency_ms": [
+          0.22441465500742197,
+          0.22463089600205421,
+          0.22304741400876082,
+          0.22374225099338219,
+          0.22350211400771514
+        ],
+        "median_batch_latency_ms": 0.22374225099338219,
+        "mean_batch_latency_ms": 0.22386746600386687,
+        "samples_per_second_from_median": 4469.428530195568,
+        "batch_size": 1,
+        "precision": "float32",
+        "scope": "model forward only; normalized input resident on device"
+      }
+    },
+    "plain_mlp": {
+      "parameter_count": 2306337,
+      "metrics": {
+        "coordinate_rmse_mm": 1.779765900202601,
+        "coordinate_mae_mm": 0.9726214701076736,
+        "all_disk_euclidean_error_mm": {
+          "mean": 1.9485340990090854,
+          "median": 1.2910125455926411,
+          "p90": 4.161515394845016,
+          "p95": 5.8371659046124025,
+          "max": 63.474835552918336
+        },
+        "per_disk_mean_euclidean_error_mm": [
+          0.2471456397502231,
+          0.5493982329374293,
+          0.8704772994298028,
+          1.2400180525529558,
+          1.6078547560370458,
+          2.04158194226317,
+          2.4252957367897854,
+          2.967134024981992,
+          3.3795836491574764,
+          4.156851656190943
+        ],
+        "per_disk_p90_euclidean_error_mm": [
+          0.435104613446005,
+          0.996967726625419,
+          1.5564649045822923,
+          2.285413235807302,
+          2.9503592075830065,
+          3.791314671049368,
+          4.6042896433577765,
+          5.543633171904726,
+          6.429242409676611,
+          7.970749293496086
+        ],
+        "terminal_position_error_mm": {
+          "mean": 4.156851656190952,
+          "median": 3.076278654004926,
+          "p90": 7.970749293496086,
+          "p95": 10.843603291780784,
+          "max": 63.474835552918336
+        },
+        "terminal_direction_error_deg": {
+          "mean": 1.7601050461740697,
+          "median": 1.128644117857017,
+          "p90": 3.6608459149153356,
+          "p95": 5.295545323025812,
+          "max": 40.72758542604548
+        }
+      },
+      "timing": {
+        "warmup_iterations": 200,
+        "timed_iterations_per_repeat": 1000,
+        "repeats": 5,
+        "repeat_latency_ms": [
+          0.06830976100172848,
+          0.0686490680091083,
+          0.06807024902082048,
+          0.06793355598347262,
+          0.06787825698847882
+        ],
+        "median_batch_latency_ms": 0.06807024902082048,
+        "mean_batch_latency_ms": 0.06816817820072174,
+        "samples_per_second_from_median": 14690.705769184602,
+        "batch_size": 1,
+        "precision": "float32",
+        "scope": "model forward only; normalized input resident on device"
+      }
+    }
+  }
+}

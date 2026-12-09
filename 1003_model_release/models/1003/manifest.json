@@ -1,0 +1,23 @@
+{
+  "public_name": "1003 model",
+  "figure_label": "Transformer",
+  "parameter_count": 2305734,
+  "training_mode": "filtered-best initialization followed by complete-data fine-tuning",
+  "simulation_only_training": true,
+  "training_samples": 70182,
+  "validation_samples": 14909,
+  "test_samples": 14909,
+  "restored_training_rows": 608,
+  "best_epoch": 90,
+  "epochs_completed": 100,
+  "initial_validation_loss": 0.014484200160950422,
+  "best_validation_loss": 0.011209899792447686,
+  "training_seconds": 607.8907761969895,
+  "initial_state_sha256": "b5f4820b96a6ac4c38089d60ea2b0fa890c4445bceea8fe047a34d96e788e80c",
+  "training_dataset": "data/simulation/static_100k_complete.csv",
+  "filtered_training_dataset": "data/simulation/static_1mm_voxel_filtered.csv",
+  "initializer_checkpoint": "models/compact_0930_d192_l6_ff576/compact_0930_transformer.pt",
+  "checkpoint": "models/1003/1003_transformer.pt",
+  "source_checkpoint": "models/compact_0930_d192_l6_ff576_unfiltered_from_filtered_best/compact_0930_transformer.pt",
+  "checkpoint_sha256": "850b4045d887ce6945a3e47270f8f2bfda8ff9f190f38a5492e05dc958531a7c"
+}

@@ -1,0 +1,90 @@
+{
+  "model": "parameter-matched MLP baseline",
+  "model_config": {
+    "in_dim": 7,
+    "seq_len": 11,
+    "token_dim": 192,
+    "trunk_dim": 480,
+    "bottleneck_dim": 328,
+    "num_blocks": 4,
+    "output_tokens": 10,
+    "dropout": 0.1
+  },
+  "parameter_count": 2302657,
+  "target_parameter_count": 2305734,
+  "reference_0930_parameter_count": 6382406,
+  "parameter_difference_fraction": -0.0013344991226221239,
+  "data": {
+    "csv": "/home/robot/undergraduation program/PCS & Cosserat 2/Data_random_Lact_rotations_100000_1/all_samples_20260314_045400.csv",
+    "simulation_only_training": true,
+    "rows": 100000,
+    "train": 70182,
+    "validation": 14909,
+    "test": 14909,
+    "split_seed": 42,
+    "split_strategy": "reference_validation_test_plus_extras_in_train",
+    "reference_split_npz": "/home/robot/PhysGaussian/cosserat_robot_model_project/models/compact_0930_d192_l6_ff576/split_indices.npz",
+    "extra_training_rows": 608
+  },
+  "training": {
+    "best_epoch": 291,
+    "epochs_completed": 300,
+    "best_validation_loss": 0.05755490530282259,
+    "training_seconds": 228.14721950599778,
+    "amp": false
+  },
+  "test": {
+    "coordinate_rmse_mm": 2.297506183385849,
+    "coordinate_mae_mm": 1.255042850971222,
+    "euclidean_all_disks_mm": {
+      "mean": 2.5120536209164115,
+      "median": 1.5068561434745789,
+      "p90": 5.932188081741334,
+      "p95": 8.257477998733515,
+      "max": 57.49366760253906
+    },
+    "per_disk_mean_mm": [
+      0.19633473455905914,
+      0.5251467227935791,
+      0.9420086145401001,
+      1.4241341352462769,
+      2.0076406002044678,
+      2.6173126697540283,
+      3.2742602825164795,
+      3.968731164932251,
+      4.64031457901001,
+      5.52463960647583
+    ],
+    "per_disk_p90_mm": [
+      0.33647058010101333,
+      0.953526318073273,
+      1.779099273681641,
+      2.743797016143799,
+      3.9528250694274902,
+      5.210214996337892,
+      6.614974880218506,
+      7.951190090179444,
+      9.378672027587891,
+      11.17431621551514
+    ],
+    "per_disk_max_mm": [
+      1.5737717151641846,
+      5.277237892150879,
+      10.413908958435059,
+      15.255188941955566,
+      17.399276733398438,
+      25.409090042114258,
+      35.60901641845703,
+      41.241764068603516,
+      47.969505310058594,
+      57.49366760253906
+    ],
+    "orientation_error_deg": {
+      "mean": 2.5792776425502453,
+      "median": 1.8876150846481323,
+      "p90": 5.3499992370605485,
+      "p95": 6.988017463684079,
+      "max": 45.94319534301758
+    }
+  }
+}

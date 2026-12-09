@@ -1,0 +1,42 @@
+{
+  "simulator": "MuJoCo 3.14.0",
+  "simulation_dt_s": 0.0005,
+  "saved_frame_dt_s": 0.01,
+  "trajectory_count": 36,
+  "frame_count": 25836,
+  "units": {
+    "positions": "mm",
+    "disk_angles": "deg",
+    "time": "s"
+  },
+  "frame": "robot base origin; +Z down",
+  "routings_in_model_convention": {
+    "parallel": {},
+    "d6": {
+      "6": -90
+    },
+    "d6_d9": {
+      "6": -90,
+      "9": 90
+    }
+  },
+  "physical_parameters": {
+    "num_segments": 10,
+    "segment_length_m": 0.027,
+    "sublinks_per_segment": 4,
+    "sublink_length_m": 0.00675,
+    "young_modulus_pa": 80000000000.0,
+    "backbone_radius_m": 0.0006,
+    "poisson_ratio": 0.3,
+    "segment_bending_stiffness_nm_per_rad": 0.30159289474462003,
+    "joint_bending_stiffness_nm_per_rad": 1.2063715789784801,
+    "tendon_routing_radius_m": 0.008,
+    "tendon_young_modulus_pa": 1500000000.0,
+    "tendon_diameter_m": 0.00045,
+    "tendon_position_servo_kp_n_per_m": 883.5729338221291,
+    "moving_disk_mass_kg": 0.002,
+    "reference_tendon_length_m": 0.27
+  },
+  "disk_numbering": "Disk1 is fixed base, Disk2..Disk10 are hidden labels, Disk11 is tip.",
+  "split": "Pilot set, not split. Use whole trajectories, not shuffled frames, when splitting."
+}

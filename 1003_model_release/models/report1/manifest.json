@@ -1,0 +1,13 @@
+{
+  "public_name": "Report 1",
+  "figure_label": "Transformer",
+  "parameter_count": 2305734,
+  "training_samples": 70182,
+  "validation_samples": 14909,
+  "test_samples": 14909,
+  "simulation_only_training": true,
+  "teacher_or_distillation_used": false,
+  "training_dataset": "/home/robot/undergraduation program/PCS & Cosserat 2/Data_random_Lact_rotations_100000_1/all_samples_20260314_045400.csv",
+  "checkpoint": "/home/robot/PhysGaussian/cosserat_robot_model_project/models/report1/report1_transformer.pt",
+  "source_checkpoint": "/home/robot/PhysGaussian/cosserat_robot_model_project/models/compact_0930_d192_l6_ff576_unfiltered/compact_0930_transformer.pt"
+}

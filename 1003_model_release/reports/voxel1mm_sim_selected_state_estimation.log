@@ -1,0 +1,14 @@
+/home/robot/miniconda3/envs/sam2/lib/python3.10/site-packages/torch/nn/modules/transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+select offset_0p05: max_ratio=0.7201, new_sim=1.089 mm, old_sim=24.210 mm
+select offset_0p10: max_ratio=0.7193, new_sim=1.088 mm, old_sim=17.204 mm
+select offset_0p15: max_ratio=0.7203, new_sim=1.089 mm, old_sim=12.930 mm
+select offset_0p20: max_ratio=0.7230, new_sim=1.093 mm, old_sim=11.385 mm
+select conservative: max_ratio=0.7296, new_sim=1.103 mm, old_sim=10.974 mm
+select balanced: max_ratio=0.9784, new_sim=1.479 mm, old_sim=11.229 mm
+select loose: max_ratio=1.9850, new_sim=3.001 mm, old_sim=11.490 mm
+Selected on simulation only: conservative
+New-physics synthetic test: direct P90=1.549 mm, inverse P90=1.135 mm, max=12.272 mm, <=5.4mm=0.999
+UIUC/Gatech real final test: direct P90=23.545 mm, inverse P90=6.483 mm, max=8.386 mm, <=5.4mm=0.825
+0429 real final test: direct P90=63.846 mm, inverse P90=16.106 mm, max=50.548 mm, <=5.4mm=0.483
+Report: /home/robot/PhysGaussian/cosserat_robot_model_project/reports/voxel1mm_sim_selected_state_estimation.json

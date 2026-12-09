@@ -1,0 +1,87 @@
+Initialization: source=/home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/models/mujoco100k_1003_filtered/compact_0930_transformer.pt; direct_load=True; sha256=550b728c452dd230cf175d9da48ae32a5c831018b76d08d56d19bce920c09c73
+========== Compact 0930 Transformer (fine_tune_from_explicit_checkpoint) =========
+CSV: data/mujoco/static_100k_nominal.csv
+Samples train/val/test: 70302/14849/14849
+Split strategy: reference_validation_test_plus_extras_in_train; extra training rows: 1008
+Device: cuda; AMP: False
+Architecture: d=192, heads=8, layers=6, ff=576
+Token mode: legacy
+Parameters: 2,305,734; reference: 6,382,406; retained=36.13%
+Teacher/distillation: none
+epoch=000 val=0.010127 (loaded initialization; protected as first best candidate)
+epoch=001 train=0.067395 val=0.010954 lr=0.00003999 elapsed=0.2min
+epoch=005 train=0.067257 val=0.010540 lr=0.00003982 elapsed=0.7min
+epoch=010 train=0.067271 val=0.010948 lr=0.00003927 elapsed=1.4min
+epoch=015 train=0.067143 val=0.011240 lr=0.00003837 elapsed=2.1min
+epoch=020 train=0.067023 val=0.009662 lr=0.00003714 elapsed=2.8min
+epoch=025 train=0.066838 val=0.012906 lr=0.00003561 elapsed=3.6min
+epoch=030 train=0.066728 val=0.009706 lr=0.00003382 elapsed=4.3min
+epoch=035 train=0.066772 val=0.009669 lr=0.00003181 elapsed=5.0min
+epoch=040 train=0.066837 val=0.009386 lr=0.00002964 elapsed=5.7min
+epoch=045 train=0.066631 val=0.010465 lr=0.00002735 elapsed=6.4min
+epoch=050 train=0.066310 val=0.008924 lr=0.00002500 elapsed=7.1min
+epoch=055 train=0.066364 val=0.009432 lr=0.00002265 elapsed=7.8min
+epoch=060 train=0.066183 val=0.008628 lr=0.00002036 elapsed=8.5min
+epoch=065 train=0.066032 val=0.008824 lr=0.00001819 elapsed=9.1min
+epoch=070 train=0.066051 val=0.008125 lr=0.00001618 elapsed=9.9min
+epoch=075 train=0.065852 val=0.007977 lr=0.00001439 elapsed=10.6min
+epoch=080 train=0.065855 val=0.007337 lr=0.00001286 elapsed=11.3min
+epoch=085 train=0.065883 val=0.007815 lr=0.00001163 elapsed=12.0min
+epoch=090 train=0.065622 val=0.008642 lr=0.00001073 elapsed=12.7min
+epoch=095 train=0.065741 val=0.007216 lr=0.00001018 elapsed=13.5min
+epoch=100 train=0.065586 val=0.007521 lr=0.00001000 elapsed=14.4min
+{
+  "coordinate_rmse_mm": 0.4935985803604126,
+  "coordinate_mae_mm": 0.3355639800429344,
+  "euclidean_all_disks_mm": {
+    "mean": 0.6746110333900461,
+    "median": 0.531843900680542,
+    "p90": 1.291007959842682,
+    "p95": 1.682187235355377,
+    "max": 15.591535568237305
+  },
+  "per_disk_mean_mm": [
+    0.5499792695045471,
+    0.36901339888572693,
+    0.2882559299468994,
+    0.37692347168922424,
+    0.5039358139038086,
+    0.6360778212547302,
+    0.7806593775749207,
+    0.8990756869316101,
+    1.0475085973739624,
+    1.2946844100952148
+  ],
+  "per_disk_p90_mm": [
+    0.6491084218025207,
+    0.5213221907615662,
+    0.4821441769599915,
+    0.6456812977790832,
+    0.8504412651062013,
+    1.0648919343948366,
+    1.324903631210327,
+    1.5529548645019533,
+    1.8865006446838388,
+    2.3258623123168958
+  ],
+  "per_disk_max_mm": [
+    1.1792521476745605,
+    1.1656970977783203,
+    1.9763541221618652,
+    2.3661813735961914,
+    2.6358139514923096,
+    4.523445129394531,
+    5.547493934631348,
+    5.85715389251709,
+    9.7462739944458,
+    15.591535568237305
+  ],
+  "orientation_error_deg": {
+    "mean": 0.41178566976241215,
+    "median": 0.318367063999176,
+    "p90": 0.8177141666412359,
+    "p95": 1.0685548305511472,
+    "max": 4.356220245361328
+  }
+}
+saved=models/mujoco100k_1003/compact_0930_transformer.pt

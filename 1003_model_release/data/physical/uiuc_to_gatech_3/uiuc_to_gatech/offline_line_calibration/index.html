@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双目直线 · 离线标定</title>
+<style>
+:root{font:15px system-ui,-apple-system,sans-serif;color:#17243b;background:#f3f6fb}*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1800px;margin:auto}h1{font-size:26px;margin:0 0 8px}h2{font-size:18px;margin:0}p{line-height:1.65}.muted{color:#63718a}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.tag{background:#e1f3ea;color:#126744;border-radius:30px;padding:8px 16px}.panel{background:white;border:1px solid #dbe2ee;border-radius:14px;padding:18px;margin-bottom:18px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}select{flex:1;min-width:280px;padding:10px;border:1px solid #bcc9df;border-radius:8px;background:white}button{font:inherit;cursor:pointer;background:#edf2fa;border:1px solid #d5deed;padding:9px 14px;border-radius:8px;color:#24334e}button.primary{background:#2563eb;color:white;border-color:#2563eb}button:disabled{opacity:.4;cursor:default}.views{display:grid;grid-template-columns:1fr 1fr;gap:16px}.view{min-width:0}.view header{margin-bottom:10px}.viewport{height:min(53vw,510px);min-height:300px;background:#111827;border-radius:10px;overflow:hidden;position:relative}canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}.hint{font-size:13px;line-height:1.6;color:#63718a}#message{white-space:pre-wrap;padding:12px 14px;border-radius:8px;background:#eef4ff;min-height:44px;margin:14px 0}#message.error{background:#fff0f0;color:#b42318}.progress{height:7px;background:#e7edf7;border-radius:8px;margin:14px 0}.progress span{display:block;height:100%;background:#2563eb;border-radius:8px;transition:width .2s}#cards{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.card{padding:14px;background:#f3f6fb;border-radius:10px;min-width:150px}.card b{display:block;font-size:22px;margin-top:8px}#plot{min-height:100px}#output{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:13px}a{color:#2563eb}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:8px;border-bottom:1px solid #e7edf7}@media(max-width:850px){.views{grid-template-columns:1fr}body{padding:12px}.viewport{height:420px}}
+</style>
+<header><div><h1>机械臂末端朝向 · 重复标定</h1><div class="muted">选择一组图片，在两个视图标注同一条物理直线。</div></div><span class="tag">本机运行 · 完全离线</span></header>
+<section class="panel"><div class="row"><button id="newBatch">从零开始新的 15 组批次</button><label>聚类最大夹角 <input id="threshold" type="number" min="0.01" max="89.99" step="0.5" value="8" style="width:70px"> °</label><button id="applyThreshold">应用阈值并重算</button></div><p id="batchProgress">单组模式</p><div id="batchGroups" class="row"></div><p class="hint">15 组对应 MATLAB expData(1:15)：三种 90° 配置各 5 组，不含 parallel。所有组标完后再复核并补入 MATLAB，当前不会修改原文件。</p></section>
+<section class="panel"><div class="row"><label for="group">图片组</label><select id="group"></select><button id="start" class="primary">开始新一组</button></div><p class="hint">批次模式：每幅图恰好点 2 点，均按「1 主体侧 → 2 末梢侧」标注机械臂末端朝向。允许短间距实验。两图端点无需一一对应，但顺序必须一致。每组独立重复 6 次。</p><div class="row"><h2 id="progressText">请选择图片组</h2><span id="activeGroup" class="muted"></span></div><div class="progress"><span id="progressBar" style="width:0"></span></div></section>
+<section class="views">
+<div class="panel view"><header><h2 id="label0">视图 0</h2><span id="count0">0 点</span></header><div class="viewport"><canvas id="canvas0"></canvas></div><div class="row" style="margin-top:10px"><button data-undo="0">撤销一点</button><button data-clear="0">清空本图</button><button data-fit="0">适应窗口</button></div></div>
+<div class="panel view"><header><h2 id="label1">视图 1</h2><span id="count1">0 点</span></header><div class="viewport"><canvas id="canvas1"></canvas></div><div class="row" style="margin-top:10px"><button data-undo="1">撤销一点</button><button data-clear="1">清空本图</button><button data-fit="1">适应窗口</button></div></div>
+</section>
+<section class="panel"><div class="hint">左键点击：添加点 · 滚轮：以鼠标为中心缩放 · 右键或 Shift + 拖动：平移 · 点的坐标始终保存为原图像素。标注的是已有内外参下的空间直线，不会重新估计相机参数。</div><div id="message">请选择一组图片并开始。</div><div class="row"><button id="preview">预览本轮三维直线</button><button id="commit" class="primary">确认本轮，进入下一轮</button><button id="clearBoth">重画本轮</button><button id="undoTrial">撤回上一轮</button><button id="nextGroup" class="primary" hidden>下一组 / 未完成组</button><a id="report" href="/report" target="_blank" hidden>打开完整离线报告 ↗</a></div><p class="hint">每次确认都会保存。批次进度自动保存；下次双击启动脚本会继续最近批次，也可使用 <code>--resume-batch 路径/batch.json</code> 恢复；刷新网页保留已提交轮次，未提交点选不会保存。</p><div id="output"></div></section>
+<section class="panel"><h2>三维重建与方向一致性</h2><p class="hint">三维图可拖动旋转、滚轮缩放。坐标系：Camera 2，X 向右 / Y 向下 / Z 向前，单位 mm。右图把方向移到同一原点便于比较。</p><div id="clusterInfo" style="white-space:pre-wrap;line-height:1.8;background:#eef7ef;padding:16px;border-radius:10px" hidden></div><div id="cards"></div><div id="plot"></div><div id="trials"></div><p class="hint">末端朝向使用有向夹角 acos(d₁·d₂)，范围 0–180°，反向点选会改变朝向。默认簇内任意两方向夹角不超过 8°，至少 4/6 次形成主簇才给出筛选后平均方向；阈值可调。统计卡片和柱状图展示筛选前结果，绿色线表示聚类后平均。单组旧模式仍采用无向夹角。样本方差分母为 n−1；RMS 是相对均值方向的角扩散。没有真实参考方向时，这些数值代表重复性，不能解释为绝对准确度。两点拟合残差接近零是必然结果。</p></section>
+<script src="/plotly.js"></script>
+<script>
+let state = null, busy = false;
+const $ = id => document.getElementById(id);
+function message(text, error = false) { $('message').textContent = text; $('message').className = error ? 'error' : ''; }
+async function api(path, payload) {
+  const response = await fetch(path, payload === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const body = await response.json(); if (!response.ok) throw new Error(body.error || response.statusText); return body;
+}
+function targetCount(){return state?.session?.target_count || state?.batch?.target_count || 6;}
+function finished() { return !!state?.session && state.session.trials.length >= targetCount(); }
+function editable() { return !!state?.session && !finished() && !busy; }
+function buttons() {
+  const ready = editable() && views.every(v => v.points.length >= 2 && v.loaded);
+  $('commit').disabled = $('preview').disabled = !ready;
+  $('start').disabled = $('newBatch').disabled = busy;
+  $('applyThreshold').disabled = busy || !state?.batch;
+  $('nextGroup').hidden = !state?.batch || !finished();
+  $('nextGroup').disabled = busy || !state?.batch?.progress.some(e=>e.count<(state.batch.target_count||10));
+  $('undoTrial').disabled = !editable() || !state.session.trials.length;
+  $('clearBoth').disabled = !editable();
+  document.querySelectorAll('[data-undo],[data-clear]').forEach(b => b.disabled = !editable());
+}
+class ImageView {
+  constructor(slot) {
+    this.slot = slot; this.canvas = $('canvas'+slot); this.ctx = this.canvas.getContext('2d');
+    this.points = []; this.image = new Image(); this.loaded = false; this.scale = 1; this.x = 0; this.y = 0;
+    this.canvas.oncontextmenu = e => e.preventDefault();
+    this.canvas.onpointerdown = e => { if (!this.loaded) return; this.canvas.setPointerCapture(e.pointerId); this.drag = {x:e.offsetX,y:e.offsetY,ox:this.x,oy:this.y,pan:e.button!==0||e.shiftKey,moved:false}; };
+    this.canvas.onpointermove = e => { if (!this.drag) return; const dx=e.offsetX-this.drag.x,dy=e.offsetY-this.drag.y; if(Math.hypot(dx,dy)>4)this.drag.moved=true; if(this.drag.pan){this.x=this.drag.ox+dx;this.y=this.drag.oy+dy;this.draw();} };
+    this.canvas.onpointerup = e => { if(!this.drag)return; if(!this.drag.pan&&!this.drag.moved&&editable()) { const x=(e.offsetX-this.x)/this.scale,y=(e.offsetY-this.y)/this.scale; if(x>=0&&y>=0&&x<this.image.naturalWidth&&y<this.image.naturalHeight){if(this.points.length >= (state?.session?.directed ? 2 : 30))message(state?.session?.directed ? '每幅图只需两个点：1 主体侧 → 2 末梢侧。修改请先撤销一点。' : '每幅图最多 30 个点。',true);else{this.points.push([x,y]);this.draw();buttons();}} } this.drag=null; };
+    this.canvas.onpointercancel = () => {this.drag=null;};
+    this.canvas.addEventListener('wheel', e => { e.preventDefault(); if(!this.loaded)return; const factor=Math.exp(-e.deltaY*.0015), next=Math.min(15,Math.max(.08,this.scale*factor));this.x=e.offsetX-(e.offsetX-this.x)*next/this.scale;this.y=e.offsetY-(e.offsetY-this.y)*next/this.scale;this.scale=next;this.draw(); },{passive:false});
+    new ResizeObserver(() => {const rect=this.canvas.getBoundingClientRect();const ratio=devicePixelRatio||1;this.canvas.width=Math.round(rect.width*ratio);this.canvas.height=Math.round(rect.height*ratio);this.ctx.setTransform(ratio,0,0,ratio,0,0);this.fit();}).observe(this.canvas);
+  }
+  async load() { this.loaded=false;this.points=[];this.draw();await new Promise((resolve,reject)=>{this.image.onload=resolve;this.image.onerror=()=>reject(new Error('图片加载失败'));this.image.src='/image?slot='+this.slot+'&t='+Date.now();}); this.loaded=true;this.fit(); }
+  fit(){if(!this.loaded)return;const rect=this.canvas.getBoundingClientRect();this.scale=Math.min(rect.width/this.image.naturalWidth,rect.height/this.image.naturalHeight);this.x=(rect.width-this.image.naturalWidth*this.scale)/2;this.y=(rect.height-this.image.naturalHeight*this.scale)/2;this.draw();}
+  draw(){const c=this.ctx,w=this.canvas.clientWidth,h=this.canvas.clientHeight;c.clearRect(0,0,w,h);if(this.loaded)c.drawImage(this.image,this.x,this.y,this.image.naturalWidth*this.scale,this.image.naturalHeight*this.scale);
+    // Raw distorted-image points are connected only as a picking guide; fitting uses undistorted coordinates on the server.
+    if(this.points.length>1){c.beginPath();this.points.forEach((p,i)=>{const x=this.x+p[0]*this.scale,y=this.y+p[1]*this.scale;i?c.lineTo(x,y):c.moveTo(x,y);});c.strokeStyle='#00ffb3';c.lineWidth=2;c.stroke();}
+    this.points.forEach((p,i)=>{const x=this.x+p[0]*this.scale,y=this.y+p[1]*this.scale;c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fillStyle='#00ffb3';c.fill();c.strokeStyle='#17243b';c.lineWidth=2;c.stroke();c.font='bold 14px system-ui';c.strokeText(String(i+1),x+9,y-9);c.fillStyle='white';c.fillText(String(i+1),x+9,y-9);});$('count'+this.slot).textContent=this.points.length+' 点';}
+}
+const views=[new ImageView(0),new ImageView(1)];
+async function showState(next, loadImages=false) {
+  state=next;const session=state.session,n=session?.trials.length||0;
+  $('group').replaceChildren();state.groups.forEach(g=>{const option=document.createElement('option');option.value=g;const entry=state.batch?.entries.find(e=>e.group===g);option.textContent=(entry?`[expData(${entry.matlab_index})] `:'')+g;$('group').append(option);});
+  $('start').textContent=state.batch?'打开所选组':'开始新一组';
+  $('batchGroups').replaceChildren();
+  if(state.batch){
+    const b=state.batch;$('threshold').value=b.threshold_deg;
+    $('batchProgress').textContent=`新批次 · 已标完 ${b.completed_groups}/15 组 · 已保存 ${b.total_trials}/${15*(b.target_count||10)} 次 · 聚类通过 ${b.accepted_groups}/15 组`+(b.ready_for_matlab_review?' · 全部完成，等待 MATLAB 写入复核':'');
+    b.progress.forEach(e=>{const button=document.createElement('button');button.textContent=`${e.matlab_index}: ${e.count}/${b.target_count||10}${e.status==='needs_review'?' 待复核':e.status==='accepted'?' ✓':''}`;button.style.borderColor=e.group===session?.group?'#2563eb':'#d5deed';button.onclick=()=>openGroup(e.group);$('batchGroups').append(button);});
+  } else $('batchProgress').textContent='单组模式';
+  const cl=state.cluster;$('clusterInfo').hidden=!cl;
+  if(cl){const f=cl.filtered_statistics;$('clusterInfo').textContent=cl.status==='collecting'?`本组完成 ${targetCount()} 次后进行聚类；当前记录全部保留。`:
+    `聚类阈值 ${cl.threshold_deg}° · 各簇轮次 ${cl.clusters.map(c=>'['+c.join(', ')+']').join(' ')}\n`+
+    (f?`保留 ${cl.kept_trials.join(', ')}；排除 ${cl.excluded_trials.join(', ')||'无'}\nCamera 2 平均朝向：${f.mean_direction.map(v=>v.toFixed(6)).join(', ')}\n机械臂坐标平均朝向：${cl.mean_direction_manipulator?.map(v=>v.toFixed(6)).join(', ')}\n筛选后标准差 ${f.angle_std_deg.toFixed(5)}°；方差 ${f.angle_sample_variance_deg2.toFixed(5)} deg²；RMS ${f.angle_rms_deg.toFixed(5)}°`:
+    `没有至少 ${Math.floor(n/2)+1}/${n} 次形成主簇，未生成最终平均方向。可调整阈值重新计算，或复核标注。`);}
+
+  if(session){$('group').value=session.group;$('activeGroup').textContent=session.group;$('progressText').textContent=n>=targetCount()?`已完成 ${n} / ${targetCount()} 次`:`正在标定第 ${n+1} / ${targetCount()} 次 · 已保存 ${n} 次`;$('progressBar').style.width=Math.min(100,n/targetCount()*100)+'%';$('output').textContent='保存目录：'+state.output;session.images.forEach((image,i)=>$('label'+i).textContent=`视图 ${i} · 物理 Camera ${image.camera_id}`);if(loadImages)await Promise.all(views.map(v=>v.load()));}
+  $('report').hidden=n<targetCount();
+  const s=state.statistics;$('cards').replaceChildren();
+  if(s){[['平均夹角',s.angle_mean_deg,'°'],['样本标准差',s.angle_std_deg,'°'],['样本方差',s.angle_sample_variance_deg2,'deg²'],['RMS 角偏差',s.angle_rms_deg,'°'],['最大两两夹角',s.pairwise_max_deg,'°']].forEach(([label,value,unit])=>{const card=document.createElement('div');card.className='card';card.textContent=label;const b=document.createElement('b');b.textContent=value===null?'未定义':value.toFixed(5)+' '+unit;card.append(b);$('cards').append(card);});}
+  if(n){const plot=await api('/api/plot');await Plotly.react('plot',plot.data,plot.layout,{responsive:true,displaylogo:false});$('trials').innerHTML='<table><thead><tr><th>轮次</th><th>单位方向 [dx, dy, dz]</th><th>与均值夹角</th><th>平面夹角</th></tr></thead><tbody>'+session.trials.map((t,i)=>`<tr><td>${i+1}</td><td>${t.result.direction.map(x=>x.toFixed(6)).join(', ')}</td><td>${s?.angles_to_mean_deg?s.angles_to_mean_deg[i].toFixed(6)+'°':'—'}</td><td>${t.result.plane_angle_deg.toFixed(3)}°${state.cluster?.excluded_trials.includes(i+1)?' · 排除':''}</td></tr>`).join('')+'</tbody>';}else{Plotly.purge('plot');$('trials').replaceChildren();}
+  buttons();
+}
+async function action(fn){if(busy)return;busy=true;buttons();try{await fn();}catch(error){message(error.message,true);}finally{busy=false;buttons();}}
+function clear(){views.forEach(v=>{v.points=[];v.draw();});buttons();}
+async function openGroup(group){return action(async()=>{if(views.some(v=>v.points.length)&&!confirm('切换将放弃本轮未提交点选；已提交记录保留。'))return;await showState(await api('/api/start',{group}),true);message(finished()?'此组已标完，可查看聚类结果或继续下一组。':'请按主体侧 → 末梢侧顺序点选两个点。');});}
+$('start').onclick=()=>openGroup($('group').value);
+$('newBatch').onclick=()=>action(async()=>{if(!confirm('从零开始新的 15 组 × 6 次批次？旧批次保留，当前未提交点选将清空。'))return;await showState(await api('/api/batch/new',{threshold_deg:Number($('threshold').value)}),true);message('新批次已建立：第 1 组，第 1 次。');});
+$('applyThreshold').onclick=()=>action(async()=>{await showState(await api('/api/batch/threshold',{threshold_deg:Number($('threshold').value)}));message('聚类已按新阈值重新计算；原始标注均保留。');});
+$('nextGroup').onclick=()=>{const entries=state.batch.progress;const index=entries.findIndex(e=>e.group===state.session.group);const ordered=[...entries.slice(index+1),...entries.slice(0,index+1)];const next=ordered.find(e=>e.count<(state.batch.target_count||10));if(next)openGroup(next.group);};
+$('preview').onclick=()=>action(async()=>{const p=await api('/api/preview',{points:views.map(v=>v.points)});await Plotly.react('plot',p.plot.data,p.plot.layout,{responsive:true,displaylogo:false});message(`本轮预览（尚未保存）\n单位方向：${p.result.direction.map(x=>x.toFixed(6)).join(', ')}\n反投影平面夹角：${p.result.plane_angle_deg.toFixed(3)}°\n去畸变拟合 RMS：${p.result.fit_rms_px.map(x=>x.toFixed(3)).join(' / ')} px\n${p.result.warnings.join('\n')}`);});
+$('commit').onclick=()=>action(async()=>{const next=await api('/api/commit',{points:views.map(v=>v.points),trial_index:state.session.trials.length,group:state.session.group});clear();await showState(next);const last=state.session.trials.at(-1).result;message((finished()?(state.batch?'本组标定已完成，聚类结果已保存。查看结果后点击「下一组 / 未完成组」。':'本组标定已完成。完整离线报告、JSON 和 CSV 已生成。'):`已保存第 ${state.session.trials.length} 次。请重新独立点选下一轮。`)+(last.warnings.length?'\n'+last.warnings.join('\n'):''));});
+$('clearBoth').onclick=clear;
+$('undoTrial').onclick=()=>action(async()=>{if(!confirm('撤回上一轮已提交的标定，并重新标注这一轮？'))return;await showState(await api('/api/undo',{}));clear();message('上一轮已撤回，请重新点选。');});
+document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{const v=views[+b.dataset.undo];v.points.pop();v.draw();buttons();});
+document.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{const v=views[+b.dataset.clear];v.points=[];v.draw();buttons();});
+document.querySelectorAll('[data-fit]').forEach(b=>b.onclick=()=>views[+b.dataset.fit].fit());
+window.addEventListener('beforeunload',e=>{if(views.some(v=>v.points.length)){e.preventDefault();e.returnValue='';}});
+action(async()=>{await showState(await api('/api/state'),true);if(state.session)message(finished()?'此会话已完成，可查看报告或开始新会话。':'已载入会话，请开始本轮点选。');});
+</script>
+</html>

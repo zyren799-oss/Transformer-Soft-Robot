@@ -1,0 +1,53 @@
+{
+  "timestamp": 1775847005.5190008,
+  "camera_id": 3,
+  "image_path": "C:\\Users\\msl_3\\Desktop\\validation\\visual_detection_system\\logs\\0408_567_90\\manual_captures\\capture_20260408_173542\\cam0_input_camera3.jpg",
+  "points": [
+    [
+      1024,
+      170
+    ],
+    [
+      1018,
+      253
+    ],
+    [
+      995,
+      332
+    ],
+    [
+      959,
+      405
+    ],
+    [
+      915,
+      472
+    ],
+    [
+      866,
+      536
+    ],
+    [
+      823,
+      600
+    ],
+    [
+      775,
+      661
+    ],
+    [
+      714,
+      716
+    ],
+    [
+      634,
+      758
+    ],
+    [
+      548,
+      790
+    ]
+  ],
+  "point_count": 11,
+  "valid": true
+}

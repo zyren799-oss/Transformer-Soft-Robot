@@ -1,0 +1,3 @@
+0429 all disks: mean 14.488 -> 13.049 mm, P90 34.951 -> 31.933 mm, max 83.343 -> 78.658 mm
+0429 tip: mean 35.290 -> 31.031 mm, P90 60.289 -> 55.688 mm, max 83.343 -> 78.658 mm
+Report: /home/robot/PhysGaussian/cosserat_robot_model_project/reports/legacy_position_only_0429_frozen.json

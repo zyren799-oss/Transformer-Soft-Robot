@@ -1,0 +1,80 @@
+{
+  "protocol": {
+    "comparison": "paired fixed samples/cases",
+    "bootstrap_repetitions": 20000,
+    "difference_definition": "8-layer minus 6-layer",
+    "forward_samples": 14909,
+    "physical_cases": 35,
+    "simulation_cases": 128,
+    "six_layer_parameters": 2305734,
+    "eight_layer_parameters": 3047622
+  },
+  "forward": {
+    "difference_definition": "8-layer minus 6-layer; negative favors 8-layer",
+    "paired_samples": 14909,
+    "bootstrap_repetitions": 20000,
+    "coordinate_rmse_difference_mm": -0.0631582439689572,
+    "coordinate_rmse_difference_95ci_mm": [
+      -0.06949791448197712,
+      -0.05679271081862341
+    ]
+  },
+  "physical_shape": {
+    "difference_definition": "8-layer minus 6-layer; negative favors 8-layer",
+    "paired_cases": 35,
+    "bootstrap_repetitions": 20000,
+    "mean_error_difference_mm": 0.9016880490680123,
+    "mean_error_difference_95ci_mm": [
+      0.6243903341751872,
+      1.1894894723102207
+    ],
+    "p90_error_difference_mm": 2.0251309400984105,
+    "p90_error_difference_95ci_mm": [
+      1.622325738354002,
+      2.426917248057885
+    ],
+    "fraction_of_cases_with_lower_8layer_mean_error": 0.11428571428571428
+  },
+  "simulation_shape": {
+    "difference_definition": "8-layer minus 6-layer; negative favors 8-layer",
+    "paired_cases": 128,
+    "bootstrap_repetitions": 20000,
+    "mean_error_difference_mm": -0.09291863159784214,
+    "mean_error_difference_95ci_mm": [
+      -0.19829179973691327,
+      0.011806982218895663
+    ],
+    "p90_error_difference_mm": -0.19123783226191904,
+    "p90_error_difference_95ci_mm": [
+      -0.7213220755276755,
+      0.7987161997463601
+    ],
+    "fraction_of_cases_with_lower_8layer_mean_error": 0.546875
+  },
+  "physical_direction_deg": {
+    "mean_difference": -0.3577646873359166,
+    "mean_difference_95ci": [
+      -0.6823836421088448,
+      -0.1035473784777735
+    ],
+    "p90_difference": -0.5516187667846699,
+    "p90_difference_95ci": [
+      -3.3434290885925293,
+      0.4174380302429199
+    ],
+    "fraction_with_lower_8layer_value": 0.7142857142857143
+  },
+  "simulation_direction_deg": {
+    "mean_difference": -0.439672043765313,
+    "mean_difference_95ci": [
+      -0.7418281228980049,
+      -0.20910202169397968
+    ],
+    "p90_difference": -1.270075812935829,
+    "p90_difference_95ci": [
+      -1.9071195125579816,
+      -0.4269776199758051
+    ],
+    "fraction_with_lower_8layer_value": 0.4609375
+  }
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "matlab_index": 1,
+    "group": "_123_90/manual_captures/capture_20260408_175956_10",
+    "direction_status": "available",
+    "centerline_file": "expData_01/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_01/tip_direction_attempt_01.json",
+      "expData_01/tip_direction_attempt_02.json"
+    ]
+  },
+  {
+    "matlab_index": 2,
+    "group": "_123_90/manual_captures/capture_20260408_180043_15",
+    "direction_status": "withheld_pending_review",
+    "centerline_file": "expData_02/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_02/tip_direction_attempt_01.json",
+      "expData_02/tip_direction_attempt_02.json",
+      "expData_02/tip_direction_attempt_03.json"
+    ]
+  },
+  {
+    "matlab_index": 3,
+    "group": "_123_90/manual_captures/capture_20260408_180129_20",
+    "direction_status": "available",
+    "centerline_file": "expData_03/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_03/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 4,
+    "group": "_123_90/manual_captures/capture_20260408_180215_25",
+    "direction_status": "available",
+    "centerline_file": "expData_04/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_04/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 5,
+    "group": "_123_90/manual_captures/capture_20260408_180311_30",
+    "direction_status": "available",
+    "centerline_file": "expData_05/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_05/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 6,
+    "group": "_567_90/manual_captures/capture_20260408_173457_10",
+    "direction_status": "available",
+    "centerline_file": "expData_06/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_06/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 7,
+    "group": "_567_90/manual_captures/capture_20260408_173542_15",
+    "direction_status": "withheld_pending_review",
+    "centerline_file": "expData_07/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_07/tip_direction_attempt_01.json",
+      "expData_07/tip_direction_attempt_02.json"
+    ]
+  },
+  {
+    "matlab_index": 8,
+    "group": "_567_90/manual_captures/capture_20260408_173702_20",
+    "direction_status": "available",
+    "centerline_file": "expData_08/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_08/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 9,
+    "group": "_567_90/manual_captures/capture_20260408_173759_25",
+    "direction_status": "available",
+    "centerline_file": "expData_09/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_09/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 10,
+    "group": "_567_90/manual_captures/capture_20260408_173849_30",
+    "direction_status": "available",
+    "centerline_file": "expData_10/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_10/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 11,
+    "group": "_91011_90/manual_captures/capture_20260408_174745_10",
+    "direction_status": "available",
+    "centerline_file": "expData_11/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_11/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 12,
+    "group": "_91011_90/manual_captures/capture_20260408_174831_15",
+    "direction_status": "withheld_pending_review",
+    "centerline_file": "expData_12/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_12/tip_direction_attempt_01.json",
+      "expData_12/tip_direction_attempt_02.json"
+    ]
+  },
+  {
+    "matlab_index": 13,
+    "group": "_91011_90/manual_captures/capture_20260408_174913_20",
+    "direction_status": "available",
+    "centerline_file": "expData_13/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_13/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 14,
+    "group": "_91011_90/manual_captures/capture_20260408_175005_25",
+    "direction_status": "available",
+    "centerline_file": "expData_14/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_14/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 15,
+    "group": "_91011_90/manual_captures/capture_20260408_175058_30",
+    "direction_status": "available",
+    "centerline_file": "expData_15/centerline_annotations.json",
+    "tip_direction_files": [
+      "expData_15/tip_direction_attempt_01.json"
+    ]
+  },
+  {
+    "matlab_index": 16,
+    "group": "_parallel/manual_captures/capture_20260408_172703_10",
+    "direction_status": "not_measured",
+    "centerline_file": "expData_16/centerline_annotations.json",
+    "tip_direction_files": []
+  },
+  {
+    "matlab_index": 17,
+    "group": "_parallel/manual_captures/capture_20260408_172703_15",
+    "direction_status": "not_measured",
+    "centerline_file": "expData_17/centerline_annotations.json",
+    "tip_direction_files": []
+  },
+  {
+    "matlab_index": 18,
+    "group": "_parallel/manual_captures/capture_20260408_172749_20",
+    "direction_status": "not_measured",
+    "centerline_file": "expData_18/centerline_annotations.json",
+    "tip_direction_files": []
+  },
+  {
+    "matlab_index": 19,
+    "group": "_parallel/manual_captures/capture_20260408_172850_25",
+    "direction_status": "not_measured",
+    "centerline_file": "expData_19/centerline_annotations.json",
+    "tip_direction_files": []
+  },
+  {
+    "matlab_index": 20,
+    "group": "_parallel/manual_captures/capture_20260408_172937_30",
+    "direction_status": "not_measured",
+    "centerline_file": "expData_20/centerline_annotations.json",
+    "tip_direction_files": []
+  }
+]

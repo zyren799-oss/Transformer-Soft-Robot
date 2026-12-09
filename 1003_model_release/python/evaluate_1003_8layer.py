@@ -39,8 +39,8 @@ def main() -> None:
     mujoco.main()
 
     print("[3/3] State estimation on 35 fixed physical captures", flush=True)
-    archived_physical = PROJECT_ROOT / "data/physical/0429"
-    archived_orientation = PROJECT_ROOT / "data/physical/0429_orientation_utils.py"
+    archived_physical = PROJECT_ROOT.parent / "experiment_0429/0429"
+    archived_orientation = PROJECT_ROOT.parent / "experiment_0429/0429_orientation_utils.py"
     if archived_physical.exists() and archived_orientation.exists():
         physical.DEFAULT_DATA_ROOT = archived_physical
         physical.DEFAULT_ORIENTATION_UTILS = archived_orientation

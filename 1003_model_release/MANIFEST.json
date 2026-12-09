@@ -1,0 +1,117 @@
+{
+  "name": "1003 model release",
+  "created": "2026-10-03",
+  "parameter_count": 2305734,
+  "architecture": {
+    "tokens": 11,
+    "input_features_per_token": 7,
+    "d_model": 192,
+    "attention_heads": 8,
+    "encoder_layers": 6,
+    "feed_forward_width": 576,
+    "dropout": 0.1,
+    "position_output": [10, 3],
+    "direction_output": 3
+  },
+  "training": {
+    "source": "simulation only",
+    "complete_rows": 100000,
+    "train_rows": 70182,
+    "validation_rows": 14909,
+    "test_rows": 14909,
+    "restored_training_rows": 608,
+    "epochs": 100,
+    "best_epoch": 90,
+    "initial_validation_loss": 0.014484200160950422,
+    "best_validation_loss": 0.011209899792447686,
+    "seconds": 607.8907761969895
+  },
+  "ablations": {
+    "eight_layer_encoder": {
+      "role": "depth ablation; does not replace the six-layer main model",
+      "parameter_count": 3047622,
+      "architecture_change": "encoder_layers: 6 -> 8; all other architecture dimensions fixed",
+      "training": {
+        "filtered_stage_epochs": 300,
+        "complete_stage_epochs": 100,
+        "complete_stage_best_epoch": 92,
+        "complete_stage_best_validation_loss": 0.00988346105441451,
+        "simulation_only": true
+      },
+      "results": {
+        "forward_coordinate_rmse_mm": 0.5928632244467735,
+        "physical_shape_mean_mm": 4.158186427312238,
+        "physical_shape_p90_mm": 7.556716346740723,
+        "mujoco_shape_mean_mm": 4.382082720335544,
+        "mujoco_shape_p90_mm": 9.428711880974884
+      },
+      "files": {
+        "checkpoint": "models/1003_8layer/1003_8layer_transformer.pt",
+        "filtered_stage": "models/1003_8layer_filtered",
+        "reports": "reports/1003_8layer",
+        "paired_comparison": "reports/1003_8layer_paired_comparison.json",
+        "documentation": "docs/1003_8L_EXPERIMENTS.md",
+        "figures": "paper/robosoft2027_shape_estimation/figures/1003_8layer_comparison"
+      },
+      "sha256": {
+        "checkpoint": "cd143cc7874ae8be5a6f0520702ec8b74f25c5a5e962fc7ba96c30df465dbb59",
+        "filtered_checkpoint": "e4c2b2e1b78679b0f65826598ccf1fc494dfe9ec74baa00496ea03fd2942b5b7",
+        "paired_comparison": "69edc7561aa73e669aff4b877c16dc49b66cdc36dc431e237a1c6525a8297489"
+      }
+    },
+    "next_angle_delta_token": {
+      "role": "token ablation; does not replace the six-layer main model",
+      "parameter_count": 2305734,
+      "architecture_change": "token feature 0: constant zero -> (theta[j+1]-theta[j])/180, terminal zero",
+      "training": {
+        "dataset": "complete unfiltered 100k simulation set",
+        "initialization": "from scratch",
+        "epochs": 300,
+        "best_epoch": 299,
+        "best_validation_loss": 0.015964504797011614,
+        "seconds": 1841.7480783550127,
+        "simulation_only": true
+      },
+      "results": {
+        "forward_coordinate_rmse_mm": 0.8259710669517517,
+        "physical_shape_mean_mm": 3.7115682341584137,
+        "physical_shape_p90_mm": 7.231267738342287,
+        "physical_direction_mean_deg": 1.4470634812755243,
+        "mujoco_shape_mean_mm": 4.5158223732355784,
+        "mujoco_shape_p90_mm": 10.095742463734288,
+        "mujoco_direction_mean_deg": 0.3354333799070446
+      },
+      "files": {
+        "checkpoint": "models/1003_next_angle_delta_unfiltered_direct/1003_next_angle_delta_transformer.pt",
+        "reports": "reports/1003_next_angle_delta_unfiltered_direct",
+        "comparison_to_1003": "reports/1003_next_angle_delta_paired_comparison.json",
+        "controlled_token_ablation": "reports/1003_next_angle_delta_direct_token_ablation.json",
+        "documentation": "docs/1003_NEXT_ANGLE_DELTA_EXPERIMENTS.md",
+        "figures": "paper/robosoft2027_shape_estimation/figures/1003_next_angle_delta"
+      },
+      "sha256": {
+        "checkpoint": "0f003546bd8909506fb2fcbf43900c09b95bbe42101db00b0f945c77bc89c562",
+        "comparison_to_1003": "3bdd4765db2dd7f1e4661fc148395cc22a96a121f055a7469dbf92720c40d865",
+        "controlled_token_ablation": "e7ad3f2749c9f2316838e53a88881e188e3731b7178e3748b89201ed0f50da79"
+      }
+    }
+  },
+  "files": {
+    "checkpoint": "models/1003/1003_transformer.pt",
+    "full_training_run": "models/compact_0930_d192_l6_ff576_unfiltered_from_filtered_best",
+    "filtered_initializer": "models/compact_0930_d192_l6_ff576",
+    "complete_dataset": "data/simulation/static_100k_complete.csv",
+    "filtered_dataset": "data/simulation/static_1mm_voxel_filtered.csv",
+    "physical_validation": "data/physical/0429",
+    "mujoco_validation": "data/mujoco/report1_mujoco_validation.npz",
+    "reports": "reports/unfiltered_from_filtered_best",
+    "figures": "paper/robosoft2027_shape_estimation/figures/1003",
+    "main_figure_pdf": "paper/robosoft2027_shape_estimation/figures/1003/1003_main_figures.pdf"
+  },
+  "sha256": {
+    "checkpoint": "850b4045d887ce6945a3e47270f8f2bfda8ff9f190f38a5492e05dc958531a7c",
+    "filtered_initializer_checkpoint": "bc69ccae75a0fb357d70d9a30c4fb5ecba575427030f785d395c3e4df4229c9e",
+    "complete_dataset": "6ee0d43dfdcca1ba4754fa555db595ee6627b54e3abde80b8742785dd5a90b6a",
+    "filtered_dataset": "4b4ad45bf6707730858c1bcd6af9084b7e654be9248b5141131675ef276da3c4"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "protocol": {
+    "architecture_parameters": 2305734,
+    "paired_forward_test_samples": 14909,
+    "paired_mujoco_cases": 128,
+    "paired_physical_cases": 35,
+    "training_data_only": "simulation",
+    "state_optimizer_retuned_per_run": false,
+    "bootstrap_unit": "complete robot shape/case"
+  },
+  "runs": {
+    "filtered_seed42": {
+      "forward": {
+        "coordinate_rmse_mm": 0.7639830559492111,
+        "all_disk_mean_mm": 0.9730678771222502,
+        "all_disk_p90_mm": 1.9902013301849366,
+        "orientation_mean_deg": 0.7666609880997126
+      },
+      "simulation": {
+        "mean_mm": 4.441763086708378,
+        "p90_mm": 9.691584810284882,
+        "max_mm": 30.900474884258678,
+        "orientation_mean_deg": 0.9951583099755226,
+        "runtime_ms_per_case": 22.400641585932135
+      },
+      "physical": {
+        "mean_mm": 3.2266795971776756,
+        "p90_mm": 5.465601491928101,
+        "max_mm": 10.440759658813477,
+        "orientation_mean_deg": 2.3822638410010506,
+        "runtime_ms_per_case": 39.005882685679744
+      }
+    },
+    "unfiltered_seed42": {
+      "forward": {
+        "coordinate_rmse_mm": 0.7732732594013214,
+        "all_disk_mean_mm": 1.0034079699409386,
+        "all_disk_p90_mm": 1.9684417963027965,
+        "orientation_mean_deg": 0.797603964507135
+      },
+      "simulation": {
+        "mean_mm": 4.46431383944205,
+        "p90_mm": 9.385782042685518,
+        "max_mm": 31.34258501388933,
+        "orientation_mean_deg": 1.1140089582186192,
+        "runtime_ms_per_case": 22.680141023442957
+      },
+      "physical": {
+        "mean_mm": 3.562102432208402,
+        "p90_mm": 6.3581897735595705,
+        "max_mm": 10.84988021850586,
+        "orientation_mean_deg": 2.7470239630235094,
+        "runtime_ms_per_case": 39.6895992856506
+      }
+    },
+    "unfiltered_seed43": {
+      "forward": {
+        "coordinate_rmse_mm": 0.8999647945165634,
+        "all_disk_mean_mm": 1.2052443630529235,
+        "all_disk_p90_mm": 2.298434972763062,
+        "orientation_mean_deg": 0.8618940293462332
+      },
+      "simulation": {
+        "mean_mm": 4.334019997573874,
+        "p90_mm": 9.176769892734745,
+        "max_mm": 30.0949895984931,
+        "orientation_mean_deg": 0.20367429524776526,
+        "runtime_ms_per_case": 22.561727609399895
+      },
+      "physical": {
+        "mean_mm": 4.156263310079064,
+        "p90_mm": 7.522438907623292,
+        "max_mm": 12.611750602722168,
+        "orientation_mean_deg": 1.2113183804388556,
+        "runtime_ms_per_case": 38.2669102284126
+      }
+    },
+    "filtered_seed43": {
+      "forward": {
+        "coordinate_rmse_mm": 0.8808633685112,
+        "all_disk_mean_mm": 1.1740912079474524,
+        "all_disk_p90_mm": 2.2644186973571787,
+        "orientation_mean_deg": 0.8469017605007483
+      },
+      "simulation": {
+        "mean_mm": 4.291504082655282,
+        "p90_mm": 9.306425210573467,
+        "max_mm": 32.922128853031296,
+        "orientation_mean_deg": 0.1765516585437581,
+        "runtime_ms_per_case": 22.482348281187114
+      },
+      "physical": {
+        "mean_mm": 3.3353634142449926,
+        "p90_mm": 6.022817516326905,
+        "max_mm": 11.741107940673828,
+        "orientation_mean_deg": 1.0234014550490038,
+        "runtime_ms_per_case": 38.63857385710747
+      }
+    }
+  },
+  "matched_seed_filtering_effect": {
+    "seed42": {
+      "filtered_run": "filtered_seed42",
+      "unfiltered_run": "unfiltered_seed42",
+      "forward": {
+        "difference_definition": "filtered minus comparison; negative favors filtering",
+        "paired_samples": 14909,
+        "bootstrap_repetitions": 20000,
+        "coordinate_rmse_difference_mm": -0.009290196587971478,
+        "coordinate_rmse_difference_95ci_mm": [
+          -0.016310350212021298,
+          -0.0021752419971264726
+        ]
+      },
+      "simulation": {
+        "difference_definition": "filtered minus comparison; negative favors filtering",
+        "paired_cases": 128,
+        "bootstrap_repetitions": 20000,
+        "mean_error_difference_mm": -0.022550752733671756,
+        "mean_error_difference_95ci_mm": [
+          -0.09817682155311679,
+          0.05517753291381131
+        ],
+        "p90_error_difference_mm": 0.30580276759936353,
+        "p90_error_difference_95ci_mm": [
+          -0.3766818961572182,
+          0.7105322263236888
+        ],
+        "fraction_of_cases_with_lower_filtered_mean_error": 0.5703125
+      },
+      "physical": {
+        "difference_definition": "filtered minus comparison; negative favors filtering",
+        "paired_cases": 35,
+        "bootstrap_repetitions": 20000,
+        "mean_error_difference_mm": -0.3354228351118047,
+        "mean_error_difference_95ci_mm": [
+          -0.4891527326560929,
+          -0.18678247308791363
+        ],
+        "p90_error_difference_mm": -0.8925883812741882,
+        "p90_error_difference_95ci_mm": [
+          -1.261801921715494,
+          -0.3751704703163874
+        ],
+        "fraction_of_cases_with_lower_filtered_mean_error": 0.8
+      }
+    },
+    "seed43": {
+      "filtered_run": "filtered_seed43",
+      "unfiltered_run": "unfiltered_seed43",
+      "forward": {
+        "difference_definition": "filtered minus comparison; negative favors filtering",
+        "paired_samples": 14909,
+        "bootstrap_repetitions": 20000,
+        "coordinate_rmse_difference_mm": -0.019101493294041427,
+        "coordinate_rmse_difference_95ci_mm": [
+          -0.026510541277830636,
+          -0.011903373968745273
+        ]
+      },
+      "simulation": {
+        "difference_definition": "filtered minus comparison; negative favors filtering",
+        "paired_cases": 128,
+        "bootstrap_repetitions": 20000,
+        "mean_error_difference_mm": -0.04251591491859224,
+        "mean_error_difference_95ci_mm": [
+          -0.11236621973868453,
+          0.02650750063334692
+        ],
+        "p90_error_difference_mm": 0.12965531783872208,
+        "p90_error_difference_95ci_mm": [
+          -0.3081561726377259,
+          0.5055536117582271
+        ],
+        "fraction_of_cases_with_lower_filtered_mean_error": 0.5546875
+      },
+      "physical": {
+        "difference_definition": "filtered minus comparison; negative favors filtering",
+        "paired_cases": 35,
+        "bootstrap_repetitions": 20000,
+        "mean_error_difference_mm": -0.8208999034050529,
+        "mean_error_difference_95ci_mm": [
+          -1.0073870995524288,
+          -0.6352560629738538
+        ],
+        "p90_error_difference_mm": -1.4996212535019309,
+        "p90_error_difference_95ci_mm": [
+          -2.022170191203065,
+          -0.9816158649183913
+        ],
+        "fraction_of_cases_with_lower_filtered_mean_error": 0.9142857142857143
+      }
+    }
+  },
+  "two_seed_descriptive_average": {
+    "forward_coordinate_rmse_mm": {
+      "filtered": 0.8224232122302055,
+      "unfiltered": 0.8366190269589424,
+      "filtered_minus_unfiltered": -0.014195814728736877
+    },
+    "simulation_mean_mm": {
+      "filtered": 4.36663358468183,
+      "unfiltered": 4.399166918507962,
+      "filtered_minus_unfiltered": -0.032533333826131994
+    },
+    "simulation_p90_mm": {
+      "filtered": 9.499005010429174,
+      "unfiltered": 9.281275967710132,
+      "filtered_minus_unfiltered": 0.2177290427190428
+    },
+    "physical_mean_mm": {
+      "filtered": 3.281021505711334,
+      "unfiltered": 3.859182871143733,
+      "filtered_minus_unfiltered": -0.5781613654323987
+    },
+    "physical_p90_mm": {
+      "filtered": 5.744209504127503,
+      "unfiltered": 6.940314340591431,
+      "filtered_minus_unfiltered": -1.1961048364639284
+    }
+  },
+  "interpretation": {
+    "physical": "Filtering improves physical mean and P90 errors in both matched seed pairs, and both paired confidence intervals exclude zero.",
+    "simulation": "The effect is small and mixed in MuJoCo: mean error improves slightly, while P90 is slightly worse for both seeds.",
+    "recommended_confirmation": "Use a same-size random-deletion control and inverse-density sample weighting; add seeds 44-46 before claiming that spatial density equalization is the causal mechanism."
+  }
+}

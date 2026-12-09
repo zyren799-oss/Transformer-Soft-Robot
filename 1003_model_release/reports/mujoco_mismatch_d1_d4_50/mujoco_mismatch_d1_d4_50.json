@@ -1,0 +1,348 @@
+{
+  "protocol": {
+    "purpose": "forward-only nominal-versus-mismatched MuJoCo comparison",
+    "neural_or_state_estimation_models_used": false,
+    "sensor_noise_added": false,
+    "num_commands_per_level": 50,
+    "paired_commands_across_levels": true,
+    "command_seed": 1004,
+    "mismatch_seed": 20261004,
+    "simulator": "MuJoCo 3.14.0",
+    "timestep_s": 0.0005,
+    "ramp_time_s": 0.6,
+    "max_time_s": 4.0,
+    "stable_time_s": 0.1,
+    "velocity_tolerance": 0.0002,
+    "comparison": "same command under D0 nominal hardware and a fixed D1--D4 virtual-hardware realization"
+  },
+  "nominal_quality": {
+    "converged_count": 50,
+    "converged_fraction": 1.0
+  },
+  "levels": {
+    "D1": {
+      "configured_mismatch": {
+        "name": "D1",
+        "joint_stiffness_max_fraction": 0.1,
+        "tendon_kp_max_fraction": 0.05,
+        "body_mass_max_fraction": 0.05,
+        "routing_radius_max_fraction": 0.01,
+        "max_segment_rest_bend_deg": 0.0,
+        "max_routing_angle_offset_deg": 0.0,
+        "max_joint_frictionloss_nm": 0.0,
+        "max_pull_gain_fraction": 0.0,
+        "max_slack_mm": 0.0,
+        "max_hysteresis_mm": 0.0,
+        "use_bidirectional_approach": false
+      },
+      "realized_hardware_parameters": {
+        "joint_stiffness_nm_per_rad": {
+          "min": 1.187965107803251,
+          "mean": 1.254315544647151,
+          "max": 1.3110795857675737
+        },
+        "joint_frictionloss_nm": {
+          "min": 0.0,
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "moving_body_mass_kg": {
+          "min": 2.4917715059650654e-07,
+          "mean": 0.0005101094852776194,
+          "max": 0.0020946800342734793
+        },
+        "routing_radius_mm": {
+          "min": 7.946052955150051,
+          "mean": 8.007272727272726,
+          "max": 8.04750355591488
+        },
+        "routing_angle_offset_deg": {
+          "min": -0.0,
+          "mean": 0.0,
+          "max": -0.0
+        },
+        "spring_reference_deg": {
+          "min": -0.0,
+          "mean": 0.0,
+          "max": -0.0
+        },
+        "tendon_position_kp_n_per_m": 850.0374744713598
+      },
+      "quality": {
+        "converged_count": 50,
+        "converged_fraction": 1.0
+      },
+      "nominal_vs_actual": {
+        "terminal_position_error_mm": {
+          "mean": 4.038490710805442,
+          "median": 3.842119904300951,
+          "p90": 6.099912280009598,
+          "p95": 7.678011421176504,
+          "max": 10.801089093276016,
+          "min": 0.7879782522345804
+        },
+        "terminal_direction_error_deg": {
+          "mean": 3.0849625646120273,
+          "median": 2.6873160113669776,
+          "p90": 5.488420722166301,
+          "p95": 5.868166743883825,
+          "max": 7.522643564297331,
+          "min": 0.6681195315482725
+        },
+        "all_disk_position_error_mm": {
+          "mean": 1.216132053570933,
+          "median": 0.5701715374361862,
+          "p90": 3.3282899190410378,
+          "p95": 4.358495736064566,
+          "max": 10.801089093276016,
+          "min": 0.0
+        }
+      },
+      "runtime_seconds": 8.816694970999379
+    },
+    "D2": {
+      "configured_mismatch": {
+        "name": "D2",
+        "joint_stiffness_max_fraction": 0.2,
+        "tendon_kp_max_fraction": 0.1,
+        "body_mass_max_fraction": 0.1,
+        "routing_radius_max_fraction": 0.02,
+        "max_segment_rest_bend_deg": 0.75,
+        "max_routing_angle_offset_deg": 1.0,
+        "max_joint_frictionloss_nm": 0.0001,
+        "max_pull_gain_fraction": 0.0,
+        "max_slack_mm": 0.0,
+        "max_hysteresis_mm": 0.0,
+        "use_bidirectional_approach": false
+      },
+      "realized_hardware_parameters": {
+        "joint_stiffness_nm_per_rad": {
+          "min": 1.1695586366265016,
+          "mean": 1.3022595103143018,
+          "max": 1.4157875925551475
+        },
+        "joint_frictionloss_nm": {
+          "min": 3.6571498117761e-05,
+          "mean": 5.541845722563612e-05,
+          "max": 0.0001
+        },
+        "moving_body_mass_kg": {
+          "min": 2.483543011930131e-07,
+          "mean": 0.0005199689705552387,
+          "max": 0.0021891100685469587
+        },
+        "routing_radius_mm": {
+          "min": 7.892105910300103,
+          "mean": 8.014545454545456,
+          "max": 8.09500711182976
+        },
+        "routing_angle_offset_deg": {
+          "min": -1.0,
+          "mean": -0.009366315412112393,
+          "max": 0.855696932166395
+        },
+        "spring_reference_deg": {
+          "min": -0.18750000000000003,
+          "mean": 2.6020852139652106e-18,
+          "max": 0.17056803567509718
+        },
+        "tendon_position_kp_n_per_m": 816.5020151207199
+      },
+      "quality": {
+        "converged_count": 50,
+        "converged_fraction": 1.0
+      },
+      "nominal_vs_actual": {
+        "terminal_position_error_mm": {
+          "mean": 9.34174028656228,
+          "median": 9.193935685540474,
+          "p90": 14.36212113705515,
+          "p95": 16.64860300547579,
+          "max": 24.6146304900186,
+          "min": 2.6453364737084417
+        },
+        "terminal_direction_error_deg": {
+          "mean": 6.2817032125568755,
+          "median": 5.584650321743732,
+          "p90": 10.91462260106569,
+          "p95": 11.526960888455388,
+          "max": 14.914899993167495,
+          "min": 1.5043832595052682
+        },
+        "all_disk_position_error_mm": {
+          "mean": 4.110061772583507,
+          "median": 3.239745738440926,
+          "p90": 9.235397414106318,
+          "p95": 11.108127577329482,
+          "max": 24.6146304900186,
+          "min": 0.0
+        }
+      },
+      "runtime_seconds": 25.3546307059878
+    },
+    "D3": {
+      "configured_mismatch": {
+        "name": "D3",
+        "joint_stiffness_max_fraction": 0.3,
+        "tendon_kp_max_fraction": 0.15,
+        "body_mass_max_fraction": 0.15,
+        "routing_radius_max_fraction": 0.03,
+        "max_segment_rest_bend_deg": 1.5,
+        "max_routing_angle_offset_deg": 2.0,
+        "max_joint_frictionloss_nm": 0.0004,
+        "max_pull_gain_fraction": 0.05,
+        "max_slack_mm": 1.0,
+        "max_hysteresis_mm": 0.5,
+        "use_bidirectional_approach": true
+      },
+      "realized_hardware_parameters": {
+        "joint_stiffness_nm_per_rad": {
+          "min": 1.1511521654497525,
+          "mean": 1.3502034759814523,
+          "max": 1.5204955993427212
+        },
+        "joint_frictionloss_nm": {
+          "min": 0.000146285992471044,
+          "mean": 0.00022167382890254448,
+          "max": 0.0004
+        },
+        "moving_body_mass_kg": {
+          "min": 2.4753145178951964e-07,
+          "mean": 0.000529828455832858,
+          "max": 0.0022835401028204385
+        },
+        "routing_radius_mm": {
+          "min": 7.838158865450152,
+          "mean": 8.021818181818182,
+          "max": 8.14251066774464
+        },
+        "routing_angle_offset_deg": {
+          "min": -2.0,
+          "mean": -0.018732630824224786,
+          "max": 1.71139386433279
+        },
+        "spring_reference_deg": {
+          "min": -0.37500000000000006,
+          "mean": 5.204170427930421e-18,
+          "max": 0.34113607135019436
+        },
+        "tendon_position_kp_n_per_m": 782.9665557700797
+      },
+      "quality": {
+        "converged_count": 50,
+        "converged_fraction": 1.0
+      },
+      "nominal_vs_actual": {
+        "terminal_position_error_mm": {
+          "mean": 18.06987257088506,
+          "median": 18.631266967746075,
+          "p90": 28.60869663025336,
+          "p95": 34.17514490222343,
+          "max": 47.77622089545491,
+          "min": 5.690645015191654
+        },
+        "terminal_direction_error_deg": {
+          "mean": 11.218259618475194,
+          "median": 10.02018270989337,
+          "p90": 19.604495340999577,
+          "p95": 21.24056654086565,
+          "max": 25.301193628027693,
+          "min": 1.0864279111102098
+        },
+        "all_disk_position_error_mm": {
+          "mean": 7.364216174892396,
+          "median": 5.38719119115073,
+          "p90": 17.785277291412946,
+          "p95": 21.481865074253985,
+          "max": 47.77622089545491,
+          "min": 0.0
+        }
+      },
+      "runtime_seconds": 35.99676077000913
+    },
+    "D4": {
+      "configured_mismatch": {
+        "name": "D4",
+        "joint_stiffness_max_fraction": 0.4,
+        "tendon_kp_max_fraction": 0.25,
+        "body_mass_max_fraction": 0.2,
+        "routing_radius_max_fraction": 0.05,
+        "max_segment_rest_bend_deg": 2.0,
+        "max_routing_angle_offset_deg": 3.0,
+        "max_joint_frictionloss_nm": 0.001,
+        "max_pull_gain_fraction": 0.1,
+        "max_slack_mm": 2.0,
+        "max_hysteresis_mm": 1.0,
+        "use_bidirectional_approach": true
+      },
+      "realized_hardware_parameters": {
+        "joint_stiffness_nm_per_rad": {
+          "min": 1.1327456942730032,
+          "mean": 1.3981474416486033,
+          "max": 1.625203606130295
+        },
+        "joint_frictionloss_nm": {
+          "min": 0.00036571498117761,
+          "mean": 0.0005541845722563611,
+          "max": 0.001
+        },
+        "moving_body_mass_kg": {
+          "min": 2.4670860238602613e-07,
+          "mean": 0.0005396879411104774,
+          "max": 0.002377970137093918
+        },
+        "routing_radius_mm": {
+          "min": 7.730264775750254,
+          "mean": 8.036363636363637,
+          "max": 8.2375177795744
+        },
+        "routing_angle_offset_deg": {
+          "min": -3.0,
+          "mean": -0.02809894623633716,
+          "max": 2.567090796499185
+        },
+        "spring_reference_deg": {
+          "min": -0.5,
+          "mean": 1.0408340855860843e-17,
+          "max": 0.4548480951335925
+        },
+        "tendon_position_kp_n_per_m": 715.8956370687996
+      },
+      "quality": {
+        "converged_count": 50,
+        "converged_fraction": 1.0
+      },
+      "nominal_vs_actual": {
+        "terminal_position_error_mm": {
+          "mean": 28.73350452597283,
+          "median": 25.3430765236615,
+          "p90": 47.31695570525879,
+          "p95": 55.37658830311132,
+          "max": 73.8622486096145,
+          "min": 8.975486516535508
+        },
+        "terminal_direction_error_deg": {
+          "mean": 16.678655107925994,
+          "median": 15.144570469621607,
+          "p90": 28.74879114659461,
+          "p95": 32.73822806374735,
+          "max": 36.807932440056426,
+          "min": 0.5270530630485873
+        },
+        "all_disk_position_error_mm": {
+          "mean": 10.89450374846353,
+          "median": 6.681375199840626,
+          "p90": 27.547067778579574,
+          "p95": 34.78681379694725,
+          "max": 73.8622486096145,
+          "min": 0.0
+        }
+      },
+      "runtime_seconds": 37.40840146699338
+    }
+  },
+  "runtime_seconds": 116.40746204700554,
+  "files": {
+    "arrays": "/home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/reports/mujoco_mismatch_d1_d4_50/mujoco_mismatch_d1_d4_50.npz"
+  }
+}

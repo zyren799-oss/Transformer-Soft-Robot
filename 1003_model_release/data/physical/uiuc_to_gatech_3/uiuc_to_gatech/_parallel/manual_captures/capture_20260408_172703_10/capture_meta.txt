@@ -1,0 +1,7 @@
+capture_time: 2026-04-08 17:26:14
+cam0_input_camera_id: 3
+cam1_input_camera_id: 2
+cam0_image_saved: True
+cam1_image_saved: True
+cam0_source: C:\Users\msl_3\Desktop\validation\visual_detection_system\latest_frames\cam0_detection_latest.jpg
+cam1_source: C:\Users\msl_3\Desktop\validation\visual_detection_system\latest_frames\cam1_detection_latest.jpg

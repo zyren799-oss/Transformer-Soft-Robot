@@ -1,0 +1,171 @@
+{
+  "matlab_index": 10,
+  "group": "_567_90/manual_captures/capture_20260408_173849_30",
+  "annotations": [
+    {
+      "timestamp": 1775847232.1901145,
+      "camera_id": 3,
+      "image_path": "camera3.jpg",
+      "points": [
+        [
+          1027,
+          172
+        ],
+        [
+          1010,
+          253
+        ],
+        [
+          968,
+          323
+        ],
+        [
+          909,
+          373
+        ],
+        [
+          836,
+          407
+        ],
+        [
+          764,
+          435
+        ],
+        [
+          708,
+          453
+        ],
+        [
+          655,
+          461
+        ],
+        [
+          593,
+          441
+        ],
+        [
+          530,
+          387
+        ],
+        [
+          470,
+          305
+        ]
+      ],
+      "point_count": 11,
+      "valid": true
+    },
+    {
+      "timestamp": 1775847232.2009864,
+      "camera_id": 2,
+      "image_path": "camera2.jpg",
+      "points": [
+        [
+          1027,
+          155
+        ],
+        [
+          1017,
+          207
+        ],
+        [
+          993,
+          257
+        ],
+        [
+          951,
+          290
+        ],
+        [
+          913,
+          308
+        ],
+        [
+          890,
+          322
+        ],
+        [
+          896,
+          344
+        ],
+        [
+          926,
+          341
+        ],
+        [
+          960,
+          320
+        ],
+        [
+          981,
+          273
+        ],
+        [
+          1001,
+          196
+        ]
+      ],
+      "point_count": 11,
+      "valid": true
+    }
+  ],
+  "reconstructed_points_raw_mm": [
+    [
+      -12.82,
+      -127.54,
+      451.71
+    ],
+    [
+      -12.79,
+      -102.68,
+      444.85
+    ],
+    [
+      -13.11,
+      -79.99,
+      430.23
+    ],
+    [
+      -17.6,
+      -64.67,
+      410.03
+    ],
+    [
+      -14.53,
+      -54.35,
+      385.55
+    ],
+    [
+      -3.66,
+      -45.59,
+      362.81
+    ],
+    [
+      14.92,
+      -37.07,
+      348.01
+    ],
+    [
+      40.87,
+      -34.63,
+      337.0
+    ],
+    [
+      67.37,
+      -38.97,
+      325.8
+    ],
+    [
+      87.07,
+      -51.57,
+      314.56
+    ],
+    [
+      104.31,
+      -71.17,
+      304.74
+    ]
+  ],
+  "raw_frame": "Historical reconstruction Camera 1 frame",
+  "note": "Historical ordered 11-point centerline annotations; distinct from repeated two-point tip direction measurements. Image paths refer to original 1920x1080 images in this folder."
+}

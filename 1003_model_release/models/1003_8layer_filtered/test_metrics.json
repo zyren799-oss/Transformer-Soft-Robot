@@ -1,0 +1,106 @@
+{
+  "model": "compact 0930 Transformer (from_scratch)",
+  "model_config": {
+    "in_dim": 7,
+    "seq_len": 11,
+    "out_shape": [
+      10,
+      3
+    ],
+    "predict_orientation": true,
+    "readout_token": "last",
+    "orientation_out_dim": 3,
+    "d_model": 192,
+    "nhead": 8,
+    "num_layers": 8,
+    "ff_dim": 576,
+    "dropout": 0.1,
+    "chain_koopman": false,
+    "chain_koopman_dim": 64,
+    "chain_koopman_weight": 0.0,
+    "orientation_loss_weight": 1.0
+  },
+  "parameter_count": 3047622,
+  "reference_0930_parameter_count": 6382406,
+  "retained_parameter_fraction": 0.47750362480857533,
+  "parameter_reduction_fraction": 0.5224963751914247,
+  "data": {
+    "csv": "/home/robot/undergraduation program/PCS & Cosserat 2/Data_random_Lact_rotations_100000_1/all_samples_20260314_045400_uniform_voxel_1mm_first_20260314_235048.csv",
+    "simulation_only_training": true,
+    "teacher_or_distillation_used": false,
+    "rows": 99392,
+    "train": 69574,
+    "validation": 14909,
+    "test": 14909,
+    "split_seed": 42,
+    "split_strategy": "seeded_random_70_15_15",
+    "reference_split_npz": null,
+    "extra_training_rows": 0
+  },
+  "training": {
+    "best_epoch": 299,
+    "epochs_completed": 300,
+    "best_validation_loss": 0.013552488293498755,
+    "training_seconds": 2379.353962096997,
+    "amp": false,
+    "initialization_source": "pytorch_construction_after_set_seed",
+    "direct_initial_state_load": false,
+    "reused_initial_scalers": false,
+    "initial_state_sha256": "43c49e259c855872571972aa8a227659ee6c76a892ce5d607d03a17eda661ba5",
+    "initial_validation_loss": 1.598593533039093
+  },
+  "test": {
+    "coordinate_rmse_mm": 0.7381618022918701,
+    "coordinate_mae_mm": 0.4537573456764221,
+    "euclidean_all_disks_mm": {
+      "mean": 0.9058936829957255,
+      "median": 0.5988543033599854,
+      "p90": 1.9278218626976014,
+      "p95": 2.6225193738937373,
+      "max": 24.643444061279297
+    },
+    "per_disk_mean_mm": [
+      0.37321650981903076,
+      0.4310746490955353,
+      0.35128217935562134,
+      0.5000571608543396,
+      0.6601283550262451,
+      0.8439440131187439,
+      1.0423855781555176,
+      1.2712363004684448,
+      1.5719330310821533,
+      2.0136806964874268
+    ],
+    "per_disk_p90_mm": [
+      0.532025158405304,
+      0.651923143863678,
+      0.5981614232063295,
+      0.8920143008232118,
+      1.1692679882049561,
+      1.5134236574172975,
+      1.8876682519912722,
+      2.3373226642608644,
+      2.9618441581726076,
+      3.7558463096618664
+    ],
+    "per_disk_max_mm": [
+      1.225064992904663,
+      1.842848777770996,
+      3.3599483966827393,
+      5.973357200622559,
+      7.828052520751953,
+      9.766229629516602,
+      10.822458267211914,
+      12.459737777709961,
+      17.049314498901367,
+      24.643444061279297
+    ],
+    "orientation_error_deg": {
+      "mean": 0.7407623205890655,
+      "median": 0.5524928569793701,
+      "p90": 1.5036050558090215,
+      "p95": 1.9556266784667935,
+      "max": 11.430717468261719
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "protocol": {
+    "source": "/home/robot/PhysGaussian/cosserat_robot_model_project/data/static/all_samples_Lact_0_5cm_cosserat_cpp_100000.csv",
+    "checkpoint": "/home/robot/PhysGaussian/cosserat_robot_model_project/models/static_shape_transformer/static_shape_transformer.pt",
+    "cases": 64,
+    "seed": 20260927,
+    "command_prior_pull_error_sigma_mm": 3.0,
+    "command_prior_angle_error_sigma_deg": 6.0,
+    "measurement_position_noise_sigma_mm": 0.5,
+    "measurement_orientation_noise_sigma_deg": 2.0,
+    "optimizer_steps": 200,
+    "device": "cuda"
+  },
+  "prior_all_disks": {
+    "mean_mm": 9.684954643249512,
+    "median_mm": 7.19349479675293,
+    "p90_mm": 21.913227081298828,
+    "p95_mm": 27.369220733642578
+  },
+  "estimated_all_disks": {
+    "mean_mm": 2.6623928546905518,
+    "median_mm": 1.8814982175827026,
+    "p90_mm": 5.602989673614502,
+    "p95_mm": 7.273758888244629
+  },
+  "prior_hidden_disks_1_to_9": {
+    "mean_mm": 8.537643432617188,
+    "median_mm": 6.320132255554199,
+    "p90_mm": 19.153024673461914,
+    "p95_mm": 24.39942169189453
+  },
+  "estimated_hidden_disks_1_to_9": {
+    "mean_mm": 2.875688314437866,
+    "median_mm": 2.1272170543670654,
+    "p90_mm": 5.820686340332031,
+    "p95_mm": 7.566946983337402
+  },
+  "prior_tip": {
+    "mean_mm": 20.01074981689453,
+    "median_mm": 16.9453125,
+    "p90_mm": 32.50222396850586,
+    "p95_mm": 46.061729431152344
+  },
+  "estimated_tip": {
+    "mean_mm": 0.7427321672439575,
+    "median_mm": 0.7042330503463745,
+    "p90_mm": 1.1520965099334717,
+    "p95_mm": 1.2812778949737549
+  },
+  "measurement_fit": {
+    "tip_position": {
+      "mean_mm": 0.057268355041742325,
+      "median_mm": 0.047154366970062256,
+      "p90_mm": 0.0911513939499855,
+      "p95_mm": 0.11318101733922958
+    },
+    "tip_orientation_mean_deg": 0.08348949998617172
+  },
+  "control_recovery": {
+    "pull_absolute_error": {
+      "mean_mm": 1.1668254137039185,
+      "median_mm": 0.9241616129875183,
+      "p90_mm": 2.7235755920410156,
+      "p95_mm": 3.148310661315918
+    },
+    "angle_absolute_error_mean_deg": 4.8157758712768555,
+    "angle_absolute_error_p90_deg": 10.358857154846191
+  },
+  "runtime": {
+    "batch_seconds": 0.9693065250030486,
+    "milliseconds_per_case": 15.145414453172634
+  },
+  "note": "The endpoint supplies fewer independent constraints than the 11 controls. Control recovery is therefore regularized and non-unique; full-shape error is the main state-estimation metric."
+}

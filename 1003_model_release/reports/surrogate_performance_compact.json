@@ -1,0 +1,128 @@
+{
+  "protocol": {
+    "dataset": "/home/robot/undergraduation program/PCS & Cosserat 2/Data_random_Lact_rotations_100000_1/all_samples_20260314_045400_uniform_voxel_1mm_first_20260314_235048.csv",
+    "samples": 99392,
+    "test_samples": 14909,
+    "split": "70/15/15, seed 42",
+    "neural_timing": "batch size 1; model forward only; 200 warm-up passes; median of five 1000-pass repetitions",
+    "matlab_timing": "solver time reported by MATLAB over 10 random controls"
+  },
+  "hardware": {
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.6.0+cu124",
+    "device": "cuda",
+    "matlab": "R2025b"
+  },
+  "models": {
+    "MLP": {
+      "parameter_count": 502686,
+      "metrics": {
+        "coordinate_rmse_mm": 4.67357063293457,
+        "coordinate_mae_mm": 2.634964942932129,
+        "euclidean_mean_mm": 5.275920867919922,
+        "euclidean_p90_mm": 12.782390594482422,
+        "per_disk_mean_mm": [
+          0.19084830582141876,
+          0.7057502865791321,
+          1.4994759559631348,
+          2.4581003189086914,
+          3.5311532020568848,
+          4.861514091491699,
+          6.402167797088623,
+          8.345663070678711,
+          10.32516098022461,
+          14.439361572265625
+        ],
+        "per_disk_p90_mm": [
+          0.3475068509578705,
+          1.2625837326049805,
+          2.6267919540405273,
+          4.311921119689941,
+          6.176761150360107,
+          8.590066909790039,
+          11.462169647216797,
+          14.769404411315918,
+          18.494565963745117,
+          25.628921508789062
+        ]
+      },
+      "latency_ms": 0.09507942199707031
+    },
+    "ResMLP": {
+      "parameter_count": 2302657,
+      "metrics": {
+        "coordinate_rmse_mm": 2.4426181316375732,
+        "coordinate_mae_mm": 1.4423675537109375,
+        "euclidean_mean_mm": 2.86641263961792,
+        "euclidean_p90_mm": 6.587656021118164,
+        "per_disk_mean_mm": [
+          0.23121023178100586,
+          0.6324067711830139,
+          1.164070725440979,
+          1.7060675621032715,
+          2.3755316734313965,
+          3.0432863235473633,
+          3.7002198696136475,
+          4.410297870635986,
+          5.187890529632568,
+          6.213153839111328
+        ],
+        "per_disk_p90_mm": [
+          0.40675023198127747,
+          1.1096086502075195,
+          2.0698328018188477,
+          3.1111671924591064,
+          4.445845127105713,
+          5.735663890838623,
+          6.90450382232666,
+          8.276046752929688,
+          9.880616188049316,
+          11.694758415222168
+        ]
+      },
+      "latency_ms": 0.29747610473632813
+    },
+    "Transformer": {
+      "parameter_count": 2305734,
+      "metrics": {
+        "coordinate_rmse_mm": 0.763982892036438,
+        "coordinate_mae_mm": 0.48404163122177124,
+        "euclidean_mean_mm": 0.9730678796768188,
+        "euclidean_p90_mm": 1.9901947975158691,
+        "per_disk_mean_mm": [
+          0.2442583292722702,
+          0.6612876057624817,
+          0.44670331478118896,
+          0.6126143336296082,
+          0.7817624807357788,
+          0.9490252137184143,
+          1.1212689876556396,
+          1.3063125610351562,
+          1.5951069593429565,
+          2.0123512744903564
+        ],
+        "per_disk_p90_mm": [
+          0.39404231309890747,
+          0.8403511643409729,
+          0.7741003036499023,
+          1.0878117084503174,
+          1.3985670804977417,
+          1.7128548622131348,
+          2.026275157928467,
+          2.3785195350646973,
+          2.949693441390991,
+          3.751896381378174
+        ]
+      },
+      "latency_ms": 0.734856201171875
+    }
+  },
+  "matlab_pcs": {
+    "samples": 10,
+    "mean_ms": 851.87583,
+    "median_ms": 844.06465,
+    "p90_ms": 878.17832,
+    "source": "/home/robot/undergraduation program/PCS & Cosserat 2/NN_forward_random_control_matlab_benchmark/random_control_matlab_benchmark_summary.json"
+  }
+}

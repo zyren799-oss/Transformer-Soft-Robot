@@ -1,0 +1,86 @@
+{
+  "filter": {
+    "voxel_definition": "floor([x_cm,y_cm,z_cm] / 0.1 cm)",
+    "voxel_edge_mm": 1.0,
+    "representative_policy": "first row in source CSV",
+    "random_deletion": false,
+    "raw_samples": 100000,
+    "filtered_samples": 99392,
+    "removed_samples": 608,
+    "occupied_voxels": 99392,
+    "multi_sample_voxels": 604,
+    "maximum_voxel_occupancy": 3,
+    "multi_voxel_occupancy_histogram": {
+      "2": 600,
+      "3": 4
+    },
+    "output_matches_first_sample_policy": true
+  },
+  "terminal_position_distribution_cm": {
+    "raw": {
+      "mean_xyz": [
+        3.695797507934963,
+        0.031262715057496476,
+        17.507313873558495
+      ],
+      "z_quantiles": {
+        "q00": -16.2303966917379,
+        "q25": 13.865030952903176,
+        "q50": 19.4294146894719,
+        "q75": 22.83699413638055,
+        "q100": 26.8379879444192
+      },
+      "radial_xy_quantiles": {
+        "q00": 0.06033232915410581,
+        "q25": 8.535708166627765,
+        "q50": 12.484360281358938,
+        "q75": 16.231170303250465,
+        "q100": 24.239067635466686
+      }
+    },
+    "removed": {
+      "mean_xyz": [
+        4.281378211952397,
+        0.3114739252135652,
+        22.118273833195975
+      ],
+      "z_quantiles": {
+        "q00": -7.38791468675476,
+        "q25": 21.127283935717173,
+        "q50": 23.2666468799733,
+        "q75": 24.77527772926925,
+        "q100": 26.3913273124832
+      },
+      "radial_xy_quantiles": {
+        "q00": 0.41265845084484915,
+        "q25": 6.494423944772723,
+        "q50": 9.481349424406435,
+        "q75": 12.837695067086775,
+        "q100": 22.339693888553427
+      }
+    },
+    "physical_evaluation": {
+      "captures": 35,
+      "mean_xyz": [
+        14.225514234815325,
+        -0.9183142966457776,
+        18.24751431601388
+      ],
+      "z_quantiles": {
+        "q00": 7.77400016784668,
+        "q25": 14.059000015258789,
+        "q50": 18.902999877929688,
+        "q75": 22.274500846862793,
+        "q100": 25.58300018310547
+      },
+      "radial_xy_quantiles": {
+        "q00": 6.220602624740687,
+        "q25": 11.956732595908282,
+        "q50": 15.374559998378173,
+        "q75": 17.843648606499144,
+        "q100": 19.556172084287635
+      }
+    }
+  },
+  "interpretation": "Removed rows are deterministic duplicate-voxel samples and are concentrated toward higher-z, smaller-radial terminal positions. The filter therefore changes spatial density weighting rather than acting as uniform random deletion."
+}

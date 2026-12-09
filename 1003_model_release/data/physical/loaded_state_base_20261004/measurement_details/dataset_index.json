@@ -1,0 +1,361 @@
+[
+  {
+    "export_index": 1,
+    "original_group": 1,
+    "group": "train/lact3-weight10-disc3",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [
+      3
+    ],
+    "session": "measurement_details/group_01/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 2,
+    "original_group": 3,
+    "group": "train/lact4-weight10-disc3",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "excluded_trials": [
+      3,
+      6
+    ],
+    "session": "measurement_details/group_03/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 3,
+    "original_group": 4,
+    "group": "train/lact4-weight50-disc3",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "excluded_trials": [
+      5
+    ],
+    "session": "measurement_details/group_04/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 4,
+    "original_group": 5,
+    "group": "train/lact3-weight10-disc4",
+    "target_count": 5,
+    "kept_trials": [
+      3,
+      4,
+      5
+    ],
+    "excluded_trials": [
+      1,
+      2
+    ],
+    "session": "measurement_details/group_05/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 5,
+    "original_group": 6,
+    "group": "train/lact3-weight50-disc4",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "excluded_trials": [
+      6
+    ],
+    "session": "measurement_details/group_06/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 6,
+    "original_group": 7,
+    "group": "train/lact4-weight10-disc4",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_07/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 7,
+    "original_group": 8,
+    "group": "train/lact4-weight50-disc4",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_08/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 8,
+    "original_group": 9,
+    "group": "train/lact3-weight10-disc6",
+    "target_count": 6,
+    "kept_trials": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "excluded_trials": [
+      1,
+      5
+    ],
+    "session": "measurement_details/group_09/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 9,
+    "original_group": 10,
+    "group": "train/lact3-weight40-disc6",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_10/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 10,
+    "original_group": 11,
+    "group": "train/lact4-weight10-disc6",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_11/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 11,
+    "original_group": 12,
+    "group": "train/lact4-weight40-disc6",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_12/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 12,
+    "original_group": 13,
+    "group": "train/lact3-weight10-disc7",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "excluded_trials": [
+      4,
+      6
+    ],
+    "session": "measurement_details/group_13/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 13,
+    "original_group": 15,
+    "group": "train/lact4-weight10-disc7",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_15/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 14,
+    "original_group": 16,
+    "group": "train/lact4-weight30-disc7",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_16/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 15,
+    "original_group": 17,
+    "group": "train/lact3-weight10-disc6-weight10-disc8",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_17/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 16,
+    "original_group": 18,
+    "group": "train/lact3-weight30-disc6-weight30-disc8",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_18/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 17,
+    "original_group": 19,
+    "group": "train/lact3-weight10-disc6-weight10-disc10",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_19/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 18,
+    "original_group": 20,
+    "group": "train/lact3-weight30-disc6-weight30-disc10",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_20/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 19,
+    "original_group": 21,
+    "group": "validation/lact3-weight30-disc6-weight10-disc8",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_21/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 20,
+    "original_group": 22,
+    "group": "validation/lact3-weight50-disc6-weight10-disc8",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_22/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 21,
+    "original_group": 23,
+    "group": "validation/lact3-weight40-disc6-weight50-disc10",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_trials": [],
+    "session": "measurement_details/group_23/tip_annotation_session_camera1.json"
+  },
+  {
+    "export_index": 22,
+    "original_group": 24,
+    "group": "validation/lact3-weight50-disc6-weight10-disc10",
+    "target_count": 6,
+    "kept_trials": [
+      1,
+      3,
+      4,
+      6
+    ],
+    "excluded_trials": [
+      2,
+      5
+    ],
+    "session": "measurement_details/group_24/tip_annotation_session_camera1.json"
+  }
+]

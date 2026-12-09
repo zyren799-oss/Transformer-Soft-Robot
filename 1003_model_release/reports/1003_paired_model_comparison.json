@@ -1,0 +1,101 @@
+{
+  "protocol": {
+    "comparison": "paired fixed samples/cases",
+    "bootstrap_unit": "complete robot shape",
+    "bootstrap_repetitions": 20000,
+    "physical_cases": 35,
+    "simulation_cases": 128,
+    "forward_samples": 14909,
+    "training_data_used_in_evaluation": false
+  },
+  "comparisons": {
+    "model1003_vs_filtered_best": {
+      "forward": {
+        "difference_definition": "1003 minus filtered_best; negative favors 1003",
+        "paired_samples": 14909,
+        "bootstrap_repetitions": 20000,
+        "coordinate_rmse_difference_mm": -0.10796152907818801,
+        "coordinate_rmse_difference_95ci_mm": [
+          -0.11265916797342676,
+          -0.10315199529311955
+        ]
+      },
+      "physical": {
+        "difference_definition": "1003 minus filtered_best; negative favors 1003",
+        "paired_cases": 35,
+        "bootstrap_repetitions": 20000,
+        "mean_error_difference_mm": 0.02981876557322166,
+        "mean_error_difference_95ci_mm": [
+          -0.025447647963156246,
+          0.09448693626786099
+        ],
+        "p90_error_difference_mm": 0.06598380854086283,
+        "p90_error_difference_95ci_mm": [
+          -0.31521297314285146,
+          0.23388016501705344
+        ],
+        "fraction_of_cases_with_lower_model1003_mean_error": 0.45714285714285713
+      },
+      "simulation": {
+        "difference_definition": "1003 minus filtered_best; negative favors 1003",
+        "paired_cases": 128,
+        "bootstrap_repetitions": 20000,
+        "mean_error_difference_mm": 0.03323826522500789,
+        "mean_error_difference_95ci_mm": [
+          0.001762105633390902,
+          0.06174852465627293
+        ],
+        "p90_error_difference_mm": -0.07163509704807858,
+        "p90_error_difference_95ci_mm": [
+          -0.3401530111538332,
+          0.32630633435865875
+        ],
+        "fraction_of_cases_with_lower_model1003_mean_error": 0.34375
+      }
+    },
+    "model1003_vs_report1": {
+      "forward": {
+        "difference_definition": "1003 minus report1; negative favors 1003",
+        "paired_samples": 14909,
+        "bootstrap_repetitions": 20000,
+        "coordinate_rmse_difference_mm": -0.11725172566615949,
+        "coordinate_rmse_difference_95ci_mm": [
+          -0.12302907255264924,
+          -0.11128769942916848
+        ]
+      },
+      "physical": {
+        "difference_definition": "1003 minus report1; negative favors 1003",
+        "paired_cases": 35,
+        "bootstrap_repetitions": 20000,
+        "mean_error_difference_mm": -0.305604069538583,
+        "mean_error_difference_95ci_mm": [
+          -0.4713833367732905,
+          -0.13306057023128778
+        ],
+        "p90_error_difference_mm": -0.8266045727333253,
+        "p90_error_difference_95ci_mm": [
+          -1.1929138750714685,
+          -0.45701940301783334
+        ],
+        "fraction_of_cases_with_lower_model1003_mean_error": 0.8
+      },
+      "simulation": {
+        "difference_definition": "1003 minus report1; negative favors 1003",
+        "paired_cases": 128,
+        "bootstrap_repetitions": 20000,
+        "mean_error_difference_mm": 0.010687512491336136,
+        "mean_error_difference_95ci_mm": [
+          -0.06552643527937953,
+          0.08511335309239942
+        ],
+        "p90_error_difference_mm": 0.23416767055128496,
+        "p90_error_difference_95ci_mm": [
+          -0.39824147991191317,
+          0.6798995654919936
+        ],
+        "fraction_of_cases_with_lower_model1003_mean_error": 0.4921875
+      }
+    }
+  }
+}

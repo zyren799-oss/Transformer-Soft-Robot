@@ -1,0 +1,460 @@
+{
+  "protocol": {
+    "dataset": "/home/robot/PhysGaussian/uiuc_to_gatech 3/uiuc_to_gatech/share_with_gatech_20260927/expData_newfolder.m",
+    "checkpoint": "/home/robot/PhysGaussian/cosserat_robot_model_project/models/static_shape_transformer/static_shape_transformer.pt",
+    "device": "cuda",
+    "position_unit": "cm in source; errors reported in mm",
+    "orientation": "proximal-to-distal terminal unit direction axis",
+    "control_mapping": {
+      "model_inputs": "Disk2..Disk11",
+      "567_90": "Disk5,6,7 -> input indices 3,4,5",
+      "91011_90": "Disk9,10,11 -> input indices 7,8,9",
+      "123_90": "excluded from primary state-estimation metrics because physical Disk1 is outside the model input"
+    },
+    "estimator_config": {
+      "steps": 300,
+      "learning_rate": 0.05,
+      "max_pull_correction_mm": 10.0,
+      "max_angle_correction_deg": 30.0,
+      "tip_position_sigma_cm": 0.1,
+      "tip_orientation_sigma_deg": 3.0,
+      "prior_pull_sigma_mm": 3.0,
+      "prior_angle_sigma_deg": 8.0,
+      "prior_weight": 0.1
+    },
+    "internal_disks_used_by_estimator": false,
+    "internal_disks_used_for_offline_scoring_only": true
+  },
+  "dataset_checks": {
+    "position_records": 20,
+    "records_with_released_direction": 12,
+    "strictly_input_compatible_pose_records": 8,
+    "primary_matlab_indices": [
+      6,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15
+    ],
+    "excluded_123_with_direction_indices": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "direction_norm": {
+      "mean": 0.9999999850988388,
+      "median": 1.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "measured_direction_vs_terminal_chord_angle_deg": {
+      "mean": 10.40270667090134,
+      "median": 9.097946059160913,
+      "p90": 19.065679058786746,
+      "p95": 19.56223701399874,
+      "max": 19.641732044692645
+    }
+  },
+  "forward_model_position_only_compatible_records_6_to_20": {
+    "count": 15,
+    "all_disks_error_mm": {
+      "mean": 11.149071452617646,
+      "median": 9.534260749816895,
+      "p90": 21.937385940551756,
+      "p95": 26.175025653839107,
+      "max": 33.26829528808594
+    },
+    "hidden_disks_1_to_9_error_mm": {
+      "mean": 10.282507023104914,
+      "median": 8.435903549194336,
+      "p90": 19.646895599365234,
+      "p95": 24.44231090545654,
+      "max": 32.74895095825195
+    },
+    "tip_error_mm": {
+      "mean": 18.948151318232217,
+      "median": 21.0938720703125,
+      "p90": 29.061085891723632,
+      "p95": 30.367124748229976,
+      "max": 33.26829528808594
+    },
+    "per_disk_mean_error_mm": [
+      1.746474027633667,
+      3.579524517059326,
+      5.939356327056885,
+      8.319621086120605,
+      10.905129432678223,
+      13.124747276306152,
+      15.491278648376465,
+      16.50214195251465,
+      16.934288024902344,
+      18.948152542114258
+    ],
+    "per_case_all_disk_mean_error_mm": [
+      4.802480220794678,
+      9.253669738769531,
+      11.852742195129395,
+      15.285346984863281,
+      17.947124481201172,
+      3.1724278926849365,
+      9.751293182373047,
+      12.280281066894531,
+      13.112895011901855,
+      15.6172513961792,
+      3.2862777709960938,
+      7.3246564865112305,
+      12.288019180297852,
+      13.531530380249023,
+      17.73007583618164
+    ]
+  },
+  "primary_pose_subset": {
+    "count": 8,
+    "prior_shape": {
+      "all_disks_error_mm": {
+        "mean": 11.75881695151329,
+        "median": 8.924283027648926,
+        "p90": 23.719755172729514,
+        "p95": 28.974907779693602,
+        "max": 33.26831817626953
+      },
+      "hidden_disks_1_to_9_error_mm": {
+        "mean": 10.688493616051144,
+        "median": 8.112123489379883,
+        "p90": 21.20085105895996,
+        "p95": 25.953638744354247,
+        "max": 32.74897766113281
+      },
+      "tip_error_mm": {
+        "mean": 21.391726970672607,
+        "median": 22.726609230041504,
+        "p90": 30.36712760925293,
+        "p95": 31.81772289276123,
+        "max": 33.26831817626953
+      },
+      "per_disk_mean_error_mm": [
+        1.9493632316589355,
+        3.938640832901001,
+        6.048422813415527,
+        8.14110279083252,
+        10.613767623901367,
+        13.085619926452637,
+        16.088520050048828,
+        17.73124122619629,
+        18.59976577758789,
+        21.391727447509766
+      ],
+      "per_case_all_disk_mean_error_mm": [
+        4.8024797439575195,
+        11.85274887084961,
+        15.285344123840332,
+        17.947128295898438,
+        3.172422409057617,
+        12.28027057647705,
+        13.112889289855957,
+        15.617254257202148
+      ]
+    },
+    "estimated_shape": {
+      "all_disks_error_mm": {
+        "mean": 7.511229728162289,
+        "median": 5.0349884033203125,
+        "p90": 16.290453147888197,
+        "p95": 21.70852289199829,
+        "max": 27.294391632080078
+      },
+      "hidden_disks_1_to_9_error_mm": {
+        "mean": 8.115778115060595,
+        "median": 5.6477015018463135,
+        "p90": 17.712863731384275,
+        "p95": 22.18060007095337,
+        "max": 27.294391632080078
+      },
+      "tip_error_mm": {
+        "mean": 2.0702942460775375,
+        "median": 2.225070297718048,
+        "p90": 3.4646912574768063,
+        "p95": 3.7228086471557615,
+        "max": 3.980926036834717
+      },
+      "per_disk_mean_error_mm": [
+        1.7408576011657715,
+        3.027815818786621,
+        4.940520286560059,
+        7.994882106781006,
+        13.42501163482666,
+        15.810395240783691,
+        13.194194793701172,
+        8.630451202392578,
+        4.2778730392456055,
+        2.0702943801879883
+      ],
+      "per_case_all_disk_mean_error_mm": [
+        2.520991802215576,
+        4.0193190574646,
+        6.382761001586914,
+        6.616485595703125,
+        6.653807163238525,
+        12.213472366333008,
+        10.316261291503906,
+        11.366740226745605
+      ]
+    },
+    "prior_orientation_error_deg": {
+      "mean": 18.293870449066162,
+      "median": 17.327397346496582,
+      "p90": 23.604704666137692,
+      "p95": 27.499278450012202,
+      "max": 31.39385223388672
+    },
+    "estimated_orientation_error_deg": {
+      "mean": 10.058514058589935,
+      "median": 6.883917570114136,
+      "p90": 19.801949596405027,
+      "p95": 24.735743093490594,
+      "max": 29.669536590576172
+    },
+    "fraction_cases_hidden_shape_improved": 0.75,
+    "runtime": {
+      "batch_seconds": 1.3928677609947044,
+      "milliseconds_per_case": 174.10847012433806
+    }
+  },
+  "per_case": [
+    {
+      "matlab_index": 6,
+      "group": "567_90",
+      "pull_m": 0.01,
+      "command_angles_deg_Disk2_to_Disk11": [
+        0.0,
+        0.0,
+        0.0,
+        90.0,
+        90.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prior_all_disk_mean_error_mm": 4.8024797439575195,
+      "estimated_all_disk_mean_error_mm": 2.520991802215576,
+      "prior_hidden_disk_mean_error_mm": 4.455442428588867,
+      "estimated_hidden_disk_mean_error_mm": 2.753669261932373,
+      "prior_tip_error_mm": 7.925811767578125,
+      "estimated_tip_error_mm": 0.4268938899040222,
+      "prior_orientation_error_deg": 15.0818452835083,
+      "estimated_orientation_error_deg": 8.290506362915039,
+      "estimated_pull_m": 0.00786011666059494,
+      "pull_correction_mm": -2.1398825645446777,
+      "mean_absolute_angle_correction_deg": 18.004833221435547
+    },
+    {
+      "matlab_index": 8,
+      "group": "567_90",
+      "pull_m": 0.02,
+      "command_angles_deg_Disk2_to_Disk11": [
+        0.0,
+        0.0,
+        0.0,
+        90.0,
+        90.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prior_all_disk_mean_error_mm": 11.85274887084961,
+      "estimated_all_disk_mean_error_mm": 4.0193190574646,
+      "prior_hidden_disk_mean_error_mm": 10.783284187316895,
+      "estimated_hidden_disk_mean_error_mm": 4.379382610321045,
+      "prior_tip_error_mm": 21.47792625427246,
+      "estimated_tip_error_mm": 0.7787476778030396,
+      "prior_orientation_error_deg": 11.185864448547363,
+      "estimated_orientation_error_deg": 10.757294654846191,
+      "estimated_pull_m": 0.019785620272159576,
+      "pull_correction_mm": -0.21437925100326538,
+      "mean_absolute_angle_correction_deg": 22.20835304260254
+    },
+    {
+      "matlab_index": 9,
+      "group": "567_90",
+      "pull_m": 0.025,
+      "command_angles_deg_Disk2_to_Disk11": [
+        0.0,
+        0.0,
+        0.0,
+        90.0,
+        90.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prior_all_disk_mean_error_mm": 15.285344123840332,
+      "estimated_all_disk_mean_error_mm": 6.382761001586914,
+      "prior_hidden_disk_mean_error_mm": 13.747742652893066,
+      "estimated_hidden_disk_mean_error_mm": 6.911855220794678,
+      "prior_tip_error_mm": 29.123760223388672,
+      "estimated_tip_error_mm": 1.6209126710891724,
+      "prior_orientation_error_deg": 13.815290451049805,
+      "estimated_orientation_error_deg": 15.572983741760254,
+      "estimated_pull_m": 0.025743283331394196,
+      "pull_correction_mm": 0.7432824373245239,
+      "mean_absolute_angle_correction_deg": 25.15188217163086
+    },
+    {
+      "matlab_index": 10,
+      "group": "567_90",
+      "pull_m": 0.03,
+      "command_angles_deg_Disk2_to_Disk11": [
+        0.0,
+        0.0,
+        0.0,
+        90.0,
+        90.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prior_all_disk_mean_error_mm": 17.947128295898438,
+      "estimated_all_disk_mean_error_mm": 6.616485595703125,
+      "prior_hidden_disk_mean_error_mm": 16.244773864746094,
+      "estimated_hidden_disk_mean_error_mm": 7.037291526794434,
+      "prior_tip_error_mm": 33.26831817626953,
+      "estimated_tip_error_mm": 2.829227924346924,
+      "prior_orientation_error_deg": 31.39385223388672,
+      "estimated_orientation_error_deg": 29.669536590576172,
+      "estimated_pull_m": 0.03191854804754257,
+      "pull_correction_mm": 1.918548583984375,
+      "mean_absolute_angle_correction_deg": 24.748035430908203
+    },
+    {
+      "matlab_index": 11,
+      "group": "91011_90",
+      "pull_m": 0.01,
+      "command_angles_deg_Disk2_to_Disk11": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "prior_all_disk_mean_error_mm": 3.172422409057617,
+      "estimated_all_disk_mean_error_mm": 6.653807163238525,
+      "prior_hidden_disk_mean_error_mm": 2.978501796722412,
+      "estimated_hidden_disk_mean_error_mm": 7.327571392059326,
+      "prior_tip_error_mm": 4.917707443237305,
+      "estimated_tip_error_mm": 0.5899285674095154,
+      "prior_orientation_error_deg": 16.086959838867188,
+      "estimated_orientation_error_deg": 3.0074563026428223,
+      "estimated_pull_m": 0.008916238322854042,
+      "pull_correction_mm": -1.0837619304656982,
+      "mean_absolute_angle_correction_deg": 22.815916061401367
+    },
+    {
+      "matlab_index": 13,
+      "group": "91011_90",
+      "pull_m": 0.02,
+      "command_angles_deg_Disk2_to_Disk11": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "prior_all_disk_mean_error_mm": 12.28027057647705,
+      "estimated_all_disk_mean_error_mm": 12.213472366333008,
+      "prior_hidden_disk_mean_error_mm": 11.203215599060059,
+      "estimated_hidden_disk_mean_error_mm": 13.128199577331543,
+      "prior_tip_error_mm": 21.9737606048584,
+      "estimated_tip_error_mm": 3.980926036834717,
+      "prior_orientation_error_deg": 20.266498565673828,
+      "estimated_orientation_error_deg": 3.7305092811584473,
+      "estimated_pull_m": 0.01910335198044777,
+      "pull_correction_mm": -0.8966466188430786,
+      "mean_absolute_angle_correction_deg": 25.711902618408203
+    },
+    {
+      "matlab_index": 14,
+      "group": "91011_90",
+      "pull_m": 0.025,
+      "command_angles_deg_Disk2_to_Disk11": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "prior_all_disk_mean_error_mm": 13.112889289855957,
+      "estimated_all_disk_mean_error_mm": 10.316261291503906,
+      "prior_hidden_disk_mean_error_mm": 11.961048126220703,
+      "estimated_hidden_disk_mean_error_mm": 11.118927001953125,
+      "prior_tip_error_mm": 23.47945785522461,
+      "estimated_tip_error_mm": 3.0922694206237793,
+      "prior_orientation_error_deg": 18.567834854125977,
+      "estimated_orientation_error_deg": 3.962496757507324,
+      "estimated_pull_m": 0.021929800510406494,
+      "pull_correction_mm": -3.070199489593506,
+      "mean_absolute_angle_correction_deg": 25.40741729736328
+    },
+    {
+      "matlab_index": 15,
+      "group": "91011_90",
+      "pull_m": 0.03,
+      "command_angles_deg_Disk2_to_Disk11": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "prior_all_disk_mean_error_mm": 15.617254257202148,
+      "estimated_all_disk_mean_error_mm": 11.366740226745605,
+      "prior_hidden_disk_mean_error_mm": 14.133940696716309,
+      "estimated_hidden_disk_mean_error_mm": 12.269329071044922,
+      "prior_tip_error_mm": 28.967073440551758,
+      "estimated_tip_error_mm": 3.243447780609131,
+      "prior_orientation_error_deg": 19.952817916870117,
+      "estimated_orientation_error_deg": 5.477328777313232,
+      "estimated_pull_m": 0.027477320283651352,
+      "pull_correction_mm": -2.5226781368255615,
+      "mean_absolute_angle_correction_deg": 22.276742935180664
+    }
+  ],
+  "limitations": [
+    "Only eight released pose records are strictly compatible with the model input convention.",
+    "The real robot differs from the synthetic Cosserat training domain, so optimized controls absorb model mismatch and are not unique physical control estimates.",
+    "Tip position plus one direction axis gives five independent constraints for eleven control variables.",
+    "Released tip directions are experimental estimates; the source documentation states repeatability is not absolute accuracy."
+  ]
+}

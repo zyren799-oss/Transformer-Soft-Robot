@@ -31,7 +31,7 @@ from validate_uiuc_gatech_tip_pose import summary
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-LEGACY_ROOT = PROJECT_ROOT / "data/physical"
+LEGACY_ROOT = PROJECT_ROOT.parent / "experiment_0429"
 DEFAULT_DATA_ROOT = LEGACY_ROOT / "0429"
 DEFAULT_ORIENTATION_UTILS = LEGACY_ROOT / "0429_orientation_utils.py"
 DEFAULT_OUTPUT = PROJECT_ROOT / "reports" / "encoder1_latent_inversion_0429.json"

@@ -1,0 +1,5 @@
+1003 Transformer: prior mean/P90=37.042/92.875 mm; estimated mean/P90/max=19.807/45.903/86.095 mm; orientation mean/P90=27.672/46.125 deg
+Parameter-matched MLP: prior mean/P90=38.561/94.858 mm; estimated mean/P90/max=15.796/30.351/86.886 mm; orientation mean/P90=14.980/22.769 deg
+Physics Model: prior mean/P90=37.176/92.820 mm; estimated mean/P90/max=5.566/11.047/14.908 mm; orientation mean/P90=0.016/0.034 deg
+Saved /home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/reports/loaded_state_base_20261004/state_estimation_report.json
+Saved /home/robot/PhysGaussian/cosserat_robot_model_project/1003_model_release/reports/loaded_state_base_20261004/state_estimation_arrays.npz

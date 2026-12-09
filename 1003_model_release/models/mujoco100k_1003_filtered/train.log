@@ -1,0 +1,127 @@
+Initialization: source=pytorch_construction_after_set_seed; direct_load=False; sha256=92aab3891c3839db1793c3135f283ff47ea40409495e97e1e1de85771fbbdd92
+========== Compact 0930 Transformer (from_scratch) =========
+CSV: data/mujoco/static_100k_nominal_voxel1mm.csv
+Samples train/val/test: 69294/14849/14849
+Split strategy: seeded_random_70_15_15; extra training rows: 0
+Device: cuda; AMP: False
+Architecture: d=192, heads=8, layers=6, ff=576
+Token mode: legacy
+Parameters: 2,305,734; reference: 6,382,406; retained=36.13%
+Teacher/distillation: none
+epoch=000 val=1.579388 (loaded initialization; protected as first best candidate)
+epoch=001 train=0.707870 val=0.378679 lr=0.00008072 elapsed=0.1min
+epoch=005 train=0.237521 val=0.146996 lr=0.00040040 elapsed=0.4min
+epoch=010 train=0.181128 val=0.118891 lr=0.00080000 elapsed=0.8min
+epoch=015 train=0.150440 val=0.118644 lr=0.00079944 elapsed=1.2min
+epoch=020 train=0.137760 val=0.094562 lr=0.00079777 elapsed=1.6min
+epoch=025 train=0.132119 val=0.070532 lr=0.00079499 elapsed=2.0min
+epoch=030 train=0.122242 val=0.085807 lr=0.00079112 elapsed=2.4min
+epoch=035 train=0.121043 val=0.087620 lr=0.00078615 elapsed=2.9min
+epoch=040 train=0.117274 val=0.070403 lr=0.00078011 elapsed=3.3min
+epoch=045 train=0.113658 val=0.064892 lr=0.00077301 elapsed=3.7min
+epoch=050 train=0.111934 val=0.064200 lr=0.00076488 elapsed=4.1min
+epoch=055 train=0.108148 val=0.058403 lr=0.00075573 elapsed=4.5min
+epoch=060 train=0.104803 val=0.063963 lr=0.00074561 elapsed=4.9min
+epoch=065 train=0.104023 val=0.051312 lr=0.00073452 elapsed=5.3min
+epoch=070 train=0.100270 val=0.073557 lr=0.00072252 elapsed=5.7min
+epoch=075 train=0.099749 val=0.050187 lr=0.00070962 elapsed=6.1min
+epoch=080 train=0.096784 val=0.052436 lr=0.00069588 elapsed=6.5min
+epoch=085 train=0.095687 val=0.052304 lr=0.00068133 elapsed=7.0min
+epoch=090 train=0.095988 val=0.045787 lr=0.00066601 elapsed=7.4min
+epoch=095 train=0.094221 val=0.052311 lr=0.00064997 elapsed=7.8min
+epoch=100 train=0.090976 val=0.063186 lr=0.00063325 elapsed=8.3min
+epoch=105 train=0.090618 val=0.040381 lr=0.00061591 elapsed=8.7min
+epoch=110 train=0.089377 val=0.047861 lr=0.00059800 elapsed=9.1min
+epoch=115 train=0.088136 val=0.047359 lr=0.00057956 elapsed=9.5min
+epoch=120 train=0.087434 val=0.042054 lr=0.00056065 elapsed=9.9min
+epoch=125 train=0.085724 val=0.038644 lr=0.00054133 elapsed=10.3min
+epoch=130 train=0.084955 val=0.033878 lr=0.00052166 elapsed=10.8min
+epoch=135 train=0.085053 val=0.036235 lr=0.00050169 elapsed=11.2min
+epoch=140 train=0.082597 val=0.036299 lr=0.00048148 elapsed=11.6min
+epoch=145 train=0.081635 val=0.036349 lr=0.00046109 elapsed=12.0min
+epoch=150 train=0.080998 val=0.033069 lr=0.00044057 elapsed=12.5min
+epoch=155 train=0.080769 val=0.032097 lr=0.00042000 elapsed=12.9min
+epoch=160 train=0.080004 val=0.047350 lr=0.00039943 elapsed=13.3min
+epoch=165 train=0.078808 val=0.031368 lr=0.00037891 elapsed=13.9min
+epoch=170 train=0.078148 val=0.024784 lr=0.00035852 elapsed=14.5min
+epoch=175 train=0.077570 val=0.032224 lr=0.00033831 elapsed=15.2min
+epoch=180 train=0.076872 val=0.026660 lr=0.00031834 elapsed=15.9min
+epoch=185 train=0.076418 val=0.028618 lr=0.00029867 elapsed=16.6min
+epoch=190 train=0.075475 val=0.024423 lr=0.00027935 elapsed=17.3min
+epoch=195 train=0.074726 val=0.022519 lr=0.00026044 elapsed=18.0min
+epoch=200 train=0.074123 val=0.025068 lr=0.00024200 elapsed=18.7min
+epoch=205 train=0.073920 val=0.022216 lr=0.00022409 elapsed=19.4min
+epoch=210 train=0.073018 val=0.027553 lr=0.00020675 elapsed=20.1min
+epoch=215 train=0.072389 val=0.018821 lr=0.00019003 elapsed=20.8min
+epoch=220 train=0.072268 val=0.020852 lr=0.00017399 elapsed=21.5min
+epoch=225 train=0.071524 val=0.020621 lr=0.00015867 elapsed=22.1min
+epoch=230 train=0.070969 val=0.020196 lr=0.00014412 elapsed=22.8min
+epoch=235 train=0.070975 val=0.018227 lr=0.00013038 elapsed=23.5min
+epoch=240 train=0.070129 val=0.016425 lr=0.00011748 elapsed=24.2min
+epoch=245 train=0.069926 val=0.016004 lr=0.00010548 elapsed=24.8min
+epoch=250 train=0.069597 val=0.016935 lr=0.00009439 elapsed=25.5min
+epoch=255 train=0.069210 val=0.012754 lr=0.00008427 elapsed=26.2min
+epoch=260 train=0.068823 val=0.012678 lr=0.00007512 elapsed=26.9min
+epoch=265 train=0.068562 val=0.014509 lr=0.00006699 elapsed=27.6min
+epoch=270 train=0.068253 val=0.011665 lr=0.00005989 elapsed=28.3min
+epoch=275 train=0.068083 val=0.012086 lr=0.00005385 elapsed=28.9min
+epoch=280 train=0.067993 val=0.011584 lr=0.00004888 elapsed=29.6min
+epoch=285 train=0.067712 val=0.013415 lr=0.00004501 elapsed=30.3min
+epoch=290 train=0.067798 val=0.011563 lr=0.00004223 elapsed=31.0min
+epoch=295 train=0.067431 val=0.010127 lr=0.00004056 elapsed=31.7min
+epoch=300 train=0.067334 val=0.011789 lr=0.00004000 elapsed=32.4min
+{
+  "coordinate_rmse_mm": 0.5789110437035561,
+  "coordinate_mae_mm": 0.3916020318865776,
+  "euclidean_all_disks_mm": {
+    "mean": 0.7836911699843917,
+    "median": 0.5778211355209351,
+    "p90": 1.5654568791389467,
+    "p95": 1.9988101541996,
+    "max": 12.663392066955566
+  },
+  "per_disk_mean_mm": [
+    0.48769575357437134,
+    0.3870801329612732,
+    0.33239859342575073,
+    0.4436521530151367,
+    0.5796271562576294,
+    0.7307941317558289,
+    0.8939012289047241,
+    1.0666450262069702,
+    1.277688980102539,
+    1.637420892715454
+  ],
+  "per_disk_p90_mm": [
+    0.6091822385787964,
+    0.572588312625885,
+    0.5733858704566955,
+    0.7573409795761109,
+    0.9947495460510255,
+    1.2347245931625372,
+    1.4828253030776977,
+    1.7707203388214112,
+    2.1958440780639648,
+    2.798386955261231
+  ],
+  "per_disk_max_mm": [
+    1.199509859085083,
+    1.4371442794799805,
+    1.9821857213974,
+    2.6135072708129883,
+    2.9876458644866943,
+    4.728904724121094,
+    6.091015815734863,
+    7.574486255645752,
+    9.113251686096191,
+    12.663392066955566
+  ],
+  "orientation_error_deg": {
+    "mean": 0.5361768205603926,
+    "median": 0.4392402768135071,
+    "p90": 1.0228963851928714,
+    "p95": 1.2894958257675153,
+    "max": 4.215378284454346
+  }
+}
+saved=models/mujoco100k_1003_filtered/compact_0930_transformer.pt

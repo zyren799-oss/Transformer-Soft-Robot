@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -flto -fno-fat-lto-objects CMakeFiles/cosserat_dynamics_dataset_cpp.dir/cosserat_dynamics_dataset.cpp.o -o cosserat_dynamics_dataset_cpp  /usr/lib/gcc/x86_64-linux-gnu/11/libgomp.so /usr/lib/x86_64-linux-gnu/libpthread.a 

@@ -1,0 +1,11 @@
+0429 all disks: mean 14.488 -> 13.049 mm, P90 34.951 -> 31.933 mm, max 83.343 -> 78.658 mm
+0429 tip: mean 35.290 -> 31.031 mm, P90 60.289 -> 55.688 mm, max 83.343 -> 78.658 mm
+Report: /home/robot/PhysGaussian/cosserat_robot_model_project/reports/legacy_position_only_0429_frozen.json
+exploratory offset_0p01: mean=13.049 mm, P90=31.933 mm, max=78.658 mm
+exploratory offset_0p02: mean=11.694 mm, P90=28.902 mm, max=73.927 mm
+exploratory offset_0p05: mean=8.224 mm, P90=19.344 mm, max=59.440 mm
+exploratory offset_0p10: mean=4.830 mm, P90=8.572 mm, max=34.009 mm
+exploratory offset_0p20: mean=3.814 mm, P90=6.565 mm, max=9.347 mm
+exploratory offset_0p50: mean=3.778 mm, P90=6.538 mm, max=9.417 mm
+exploratory offset_1p00: mean=3.693 mm, P90=6.471 mm, max=9.334 mm
+Exploratory sweep: /home/robot/PhysGaussian/cosserat_robot_model_project/reports/legacy_position_only_0429_exploratory_sweep.json

@@ -1,0 +1,80 @@
+{
+  "protocol": {
+    "comparison": "paired fixed samples/cases",
+    "bootstrap_repetitions": 20000,
+    "difference_definition": "next-angle token minus 1003; negative favors variant",
+    "forward_samples": 14909,
+    "physical_cases": 35,
+    "simulation_cases": 128,
+    "baseline_parameters": 2305734,
+    "variant_parameters": 2305734
+  },
+  "forward": {
+    "difference_definition": "next-angle token minus 1003; negative favors variant",
+    "paired_samples": 14909,
+    "bootstrap_repetitions": 20000,
+    "coordinate_rmse_difference_mm": 0.1699495145105192,
+    "coordinate_rmse_difference_95ci_mm": [
+      0.16308855595378405,
+      0.1767233620825627
+    ]
+  },
+  "physical_shape": {
+    "difference_definition": "next-angle token minus 1003; negative favors variant",
+    "paired_cases": 35,
+    "bootstrap_repetitions": 20000,
+    "mean_error_difference_mm": 0.4550698852060908,
+    "mean_error_difference_95ci_mm": [
+      0.2701145334184916,
+      0.6297383479036289
+    ],
+    "p90_error_difference_mm": 1.699682463544713,
+    "p90_error_difference_95ci_mm": [
+      0.9863747992566512,
+      2.183282580030842
+    ],
+    "fraction_of_cases_with_lower_variant_mean_error": 0.17142857142857143
+  },
+  "simulation_shape": {
+    "difference_definition": "next-angle token minus 1003; negative favors variant",
+    "paired_cases": 128,
+    "bootstrap_repetitions": 20000,
+    "mean_error_difference_mm": 0.04082102130219302,
+    "mean_error_difference_95ci_mm": [
+      -0.0939547304423467,
+      0.17816303657400925
+    ],
+    "p90_error_difference_mm": 0.4757927504974848,
+    "p90_error_difference_95ci_mm": [
+      -0.09922061140421028,
+      1.1515535345458272
+    ],
+    "fraction_of_cases_with_lower_variant_mean_error": 0.546875
+  },
+  "physical_direction_deg": {
+    "mean_difference": -0.9546290019793169,
+    "mean_difference_95ci": [
+      -1.1967216524641429,
+      -0.732595130251721
+    ],
+    "p90_difference": -1.308493328094483,
+    "p90_difference_95ci": [
+      -2.493170738220215,
+      -0.8679301738739014
+    ],
+    "fraction_with_lower_variant_value": 0.9714285714285714
+  },
+  "simulation_direction_deg": {
+    "mean_difference": -0.5965431332006119,
+    "mean_difference_95ci": [
+      -0.9707492585341242,
+      -0.28515867735113737
+    ],
+    "p90_difference": -1.479521007835865,
+    "p90_difference_95ci": [
+      -2.2960487306118003,
+      -0.4718056291341779
+    ],
+    "fraction_with_lower_variant_value": 0.4375
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "model_path": "C:\\Users\\ffft\\Desktop\\undergraduation program\\PCS & Cosserat 2\\NN_forward_results_transformer_all_disks\\forward_all_disks_transformer.pt",
+  "csv_path": "C:\\Users\\ffft\\Desktop\\undergraduation program\\PCS & Cosserat 2\\Data_random_Lact_rotations_100000_1\\all_samples_20260314_045400_uniform_voxel_1mm_first_20260314_235048.csv",
+  "eval_split": "test",
+  "num_samples": 14909,
+  "device": "cuda",
+  "batch_size": 512,
+  "all_disks_rmse_cm": 0.0630473867058754,
+  "all_disks_mae_cm": 0.037629347294569016,
+  "axis_rmse_cm": {
+    "x": 0.06240911781787872,
+    "y": 0.05533863231539726,
+    "z": 0.07047482579946518
+  },
+  "axis_mae_cm": {
+    "x": 0.040008388459682465,
+    "y": 0.03266218677163124,
+    "z": 0.040217261761426926
+  },
+  "disk_rmse_cm": {
+    "Rot_Disk1": 0.011872563511133194,
+    "Rot_Disk2": 0.025539787486195564,
+    "Rot_Disk3": 0.015192278660833836,
+    "Rot_Disk4": 0.02336733415722847,
+    "Rot_Disk5": 0.032651275396347046,
+    "Rot_Disk6": 0.04687899723649025,
+    "Rot_Disk7": 0.06003687158226967,
+    "Rot_Disk8": 0.07651522755622864,
+    "Rot_Disk9": 0.09661407023668289,
+    "Rot_Disk10": 0.12697488069534302
+  },
+  "disk_mae_cm": {
+    "Rot_Disk1": 0.009203050285577774,
+    "Rot_Disk2": 0.02168065309524536,
+    "Rot_Disk3": 0.011289583519101143,
+    "Rot_Disk4": 0.016574641689658165,
+    "Rot_Disk5": 0.023723376914858818,
+    "Rot_Disk6": 0.03507786989212036,
+    "Rot_Disk7": 0.04404016584157944,
+    "Rot_Disk8": 0.05578569322824478,
+    "Rot_Disk9": 0.06911275535821915,
+    "Rot_Disk10": 0.08980543911457062
+  },
+  "inference_time_mean_ms_per_sample": 0.03864308136408938,
+  "inference_time_median_ms_per_sample": 0.03534492202561523,
+  "inference_time_p95_ms_per_sample": 0.03679902329167817,
+  "inference_time_min_ms_per_sample": 0.03315488288535562,
+  "inference_time_max_ms_per_sample": 0.13146132801011845
+}
