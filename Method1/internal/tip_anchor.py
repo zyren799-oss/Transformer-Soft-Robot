@@ -1,4 +1,4 @@
-"""Quadratic tip correction for Method1 predictions only."""
+"""Quadratic postprocessing when the target tip XYZ is observed."""
 
 import numpy as np
 

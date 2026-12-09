@@ -10,6 +10,7 @@ import torch
 
 from command_shape import POSITION_SCALE, ROOT, load_checkpoint, xyz_scores
 from evaluate_0429 import pair_targets
+from tip_anchor import anchor_tip
 
 
 @torch.inference_mode()
@@ -17,6 +18,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--tip-anchor", action="store_true",
+                        help="Score the nine non-tip disks after observing the measured target tip")
     args = parser.parse_args()
     if args.output.exists() and (not args.output.is_dir() or any(args.output.iterdir())):
         parser.error("Use a new or empty output directory")
@@ -43,9 +46,18 @@ def main():
         "by_group": {g: xyz_scores(pred[target_groups == g], truth[target_groups == g])
                      for g in np.unique(target_groups)},
     }
+    predictions = {"prediction_mm": pred}
+    if args.tip_anchor:
+        anchored = anchor_tip(pred, truth[:, -1])
+        report["tip_anchor"] = {
+            "observation": "Measured target tip XYZ only",
+            "before": report["test"]["middle_nine"],
+            "after": xyz_scores(anchored, truth)["middle_nine"],
+        }
+        predictions["prediction_tip_anchored_mm"] = anchored
     args.output.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output / "predictions.npz", target_id=ids[targets], truth_mm=truth,
-                        target_pull_mm=pulls[targets], angles_deg=angles[targets], prediction_mm=pred)
+                        target_pull_mm=pulls[targets], angles_deg=angles[targets], **predictions)
     (args.output / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n",
                                              encoding="utf-8")
     print(f"{len(targets)} matched targets from {report['groups']} groups")

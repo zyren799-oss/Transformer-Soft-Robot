@@ -67,26 +67,7 @@ GitHub 版本发布完整说明和汇总指标，不包含下文引用的本地�
 
 六个 Transformer 的非末端误差均下降，三个五层 MLP 则都上升。Energy Elastic iTransformer 的九盘误差下降约 54%，也优于应用了同样修正的复制基线（4.137 mm）。这是单次小样本评估；29 对相邻姿态可能共享测量点，不等于 29 次独立实验。
 
-### 共同 MuJoCo 测试集：冻结权重
-
-九套权重都在**同一批 MuJoCo 的 100 对测试样本**上打分，上一档和评分目标都来自 MuJoCo。权重冻结，不重新训练。每格为 **Mean / 坐标 RMSE**（mm）。
-
-| 训练数据 | 模型 | 直接预测：十盘 | 直接预测：末端 | 九盘：修正前 | 九盘：修正后 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Energy Elastic PCS | Timer | 2.981 / 2.223 | 5.197 / 3.416 | 2.735 / 2.048 | 2.866 / 2.290 |
-| Energy Elastic PCS | iTransformer | **2.537 / 1.924** | 6.169 / 4.046 | 2.133 / 1.515 | 2.217 / 1.593 |
-| Energy Elastic PCS | 五层 MLP | 11.598 / 8.066 | 21.932 / 13.820 | 10.450 / 7.146 | 14.303 / 9.917 |
-| 六应变 Cosserat | Timer | 2.981 / 2.213 | **5.157 / 3.412** | 2.739 / 2.037 | 2.892 / 2.265 |
-| 六应变 Cosserat | iTransformer | 2.724 / 2.087 | 6.558 / 4.384 | 2.297 / 1.644 | 2.524 / 1.873 |
-| 六应变 Cosserat | 五层 MLP | 11.297 / 8.058 | 22.931 / 14.630 | 10.005 / 6.954 | 14.128 / 9.899 |
-| MuJoCo | Timer | 2.998 / 2.212 | 5.175 / 3.422 | 2.756 / 2.033 | 2.937 / 2.281 |
-| MuJoCo | iTransformer | 2.689 / 2.059 | 6.551 / 4.313 | 2.260 / 1.625 | 2.493 / 1.860 |
-| MuJoCo | 五层 MLP | 11.015 / 7.857 | 21.973 / 14.089 | 9.797 / 6.822 | 13.704 / 9.673 |
-| 不训练 | 复制上一档 | 9.265 / 6.686 | 19.368 / 11.653 | 8.143 / 5.881 | 3.699 / 2.407 |
-
-在共同 MuJoCo 测试集上，Energy Elastic iTransformer 的十盘误差最低；三个 Timer 的十盘 Mean 均约为 3.0 mm。三个五层 MLP 的直接预测都未超过复制基线。末端修正使用的是 MuJoCo 给出的目标档末端；九套模型修正后的九盘 Mean 和 RMSE 均上升，与 0429 实测的 Transformer 结果不同。
-
-**数据与报告：** GitHub 上已有的 Mean 汇总见 [metrics.json](https://github.com/zyren799-oss/Transformer-Soft-Robot/blob/main/results/nominal-30mm-0429/metrics.json)。本地完整数据、权重及逐样本预测位于 `output/nominal_small30_no_angles/`；0429 和共同 MuJoCo 的逐样本预测分别在其 `eval_0429_tip_anchor_all/` 和 `eval_mujoco_tip_anchor/` 子目录。
+共同 MuJoCo 的直接预测已更新至[项目 README](../README.md)，包括 Method1 和 Method2 的结果。本轮 0429 的历史逐样本预测仍在 `output/nominal_small30_no_angles/eval_0429_tip_anchor_all/`。
 
 ## 历史结果：大 PCS 数据集与 0429 实测（输入布线角度）
 

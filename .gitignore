@@ -8,9 +8,11 @@ Method1/**/*.pt
 Method1/**/*.npz
 Method2/**/*.pt
 Method2/**/*.npz
+results/**/*.npz
 simulation_datasets/**/*.npz
 energy_elastic_pcs/data/
 energy_elastic_pcs/random_offset_*/
+/mujoco/random_offset_100k/trajectories.npz
 experiments/ablations/continuous/*.csv
 experiment_0429/0429/*
 !experiment_0429/0429/expData_newfolder.m

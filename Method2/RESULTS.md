@@ -21,4 +21,4 @@ Each cell shows **mean 3D distance / coordinate RMSE**, both in mm. Simulation r
 
 The best Method2 0429 ten-disk mean was 31.383 mm (six-strain Timer), versus 6.406 mm for the best Method1 direct prediction and 15.788 mm for the copy-previous baseline. Both comparison baselines have access to the measured previous shape, which Method2 does not use. No tip correction is used in this comparison. These results cover one split and one seed.
 
-Each `Method2/<model>/<simulator>/` directory holds the checkpoint, simulation test predictions, and training report. Its `eval_0429/` subdirectory holds the measured-test predictions and report.
+Each `Method2/<model>/<simulator>/` directory holds the checkpoint, simulation test predictions, and training report. `eval_0429/` records direct scores and `eval_0429_tip_anchor/` adds the nine-disk before/after scores. See the [root benchmark](../README.md) for the correction and shared MuJoCo comparisons with Method1.
