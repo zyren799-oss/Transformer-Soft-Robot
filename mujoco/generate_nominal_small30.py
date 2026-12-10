@@ -4,6 +4,8 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from transfer_pcs_0429 import ROOT, mujoco, np, run_equilibrium, transferred_simulator
@@ -20,13 +22,12 @@ SPLITS = ("train", "validation", "test")
 SETTING = {"parameters": {"pull_scale": 1.0, "pull_offset_mm": 0.0, "ea_ratio": 1.0}}
 OPTIONS = dict(ramp_time_s=0.6, max_time_s=4.0, stable_time_s=0.1, velocity_tolerance=0.0002)
 DT = 0.0005
-SIM = None
+LOCAL = threading.local()
 
 
 def init_worker():
-    global SIM
-    SIM = transferred_simulator(DT, NOMINAL_E_PA, NOMINAL_NU, R, True, disk_gravity_only=True)
-    model = SIM.model
+    LOCAL.sim = transferred_simulator(DT, NOMINAL_E_PA, NOMINAL_NU, R, True, disk_gravity_only=True)
+    model = LOCAL.sim.model
     bend = NOMINAL_E_PA * np.pi * R**4 / (4 * SUBLINK_LENGTH_M)
     np.testing.assert_allclose(model.jnt_stiffness.reshape(-1, 3),
                                np.tile([bend, bend, bend / (1 + NOMINAL_NU)], (model.njnt // 3, 1)))
@@ -40,23 +41,29 @@ def solve_pair(job):
     pcs, failure = solve_scan(pulls, angles)
     if failure is not None:
         raise RuntimeError(f"PCS {sid}: {failure}")
+    return pcs, solve_mujoco(job)
+
+
+def solve_mujoco(job):
+    sid, angles, pulls = job
+    sim = LOCAL.sim
     frames = []
     for pull in pulls:
-        result, _ = run_equilibrium(SIM, pull, angles, SETTING, TENDON_EA, OPTIONS)
+        result, _ = run_equilibrium(sim, pull, angles, SETTING, TENDON_EA, OPTIONS)
         if not result["converged"]:
-            result, _ = run_equilibrium(SIM, pull, angles, SETTING, TENDON_EA,
+            result, _ = run_equilibrium(sim, pull, angles, SETTING, TENDON_EA,
                                         OPTIONS | {"max_time_s": 12.0})
         if not result["converged"]:
             raise RuntimeError(f"MuJoCo {sid} at {pull:.5f} mm did not settle")
         tensile = TENDON_EA * (result["final_tendon_length_m"] - result["target_tendon_length_m"]
                                ) / result["target_tendon_length_m"]
         np.testing.assert_allclose(result["tendon_force_n"], tensile, atol=1e-4, rtol=0)
-        axes = SIM.data.site_xmat[SIM.center_ids].reshape(-1, 3, 3)[:, :, 2] * [-1, -1, 1]
+        axes = sim.data.site_xmat[sim.center_ids].reshape(-1, 3, 3)[:, :, 2] * [-1, -1, 1]
         np.testing.assert_allclose(axes[-1], result["terminal_direction"], atol=1e-9)
-        if np.any(SIM.data.efc_type[:SIM.data.nefc] == mujoco.mjtConstraint.mjCNSTR_LIMIT_JOINT):
+        if np.any(sim.data.efc_type[:sim.data.nefc] == mujoco.mjtConstraint.mjCNSTR_LIMIT_JOINT):
             raise RuntimeError(f"MuJoCo {sid} at {pull:.5f} mm hit a joint limit")
         frames.append((result["positions_cm"] * 10, axes, result["tendon_force_n"], result["max_abs_qvel"]))
-    return pcs, tuple(map(np.asarray, zip(*frames, strict=True)))
+    return tuple(map(np.asarray, zip(*frames, strict=True)))
 
 
 def main():
@@ -65,10 +72,20 @@ def main():
     cli.add_argument("--scans", type=int, default=200)
     cli.add_argument("--seed", type=int, default=42)
     cli.add_argument("--workers", type=int, default=8)
+    cli.add_argument("--reuse-small", action="store_true",
+                     help="Reuse the original matched poses and PCS source pool for all 2000 routes")
     args = cli.parse_args()
     if args.scans < 10 or args.scans % 10 or args.workers < 1:
         cli.error("Use a positive multiple of ten scans and at least one worker")
-    if args.output.exists() and any(args.output.iterdir()):
+    if args.reuse_small and args.scans != 2000:
+        cli.error("--reuse-small is for the full 2000-route benchmark")
+    if args.reuse_small:
+        small_info = json.loads(
+            (ROOT / "simulation_datasets/mujoco/metadata.json").read_text(encoding="utf-8"))
+        if not small_info["implementation"].startswith(f"MuJoCo {mujoco.__version__},"):
+            cli.error(f"--reuse-small requires {small_info['implementation'].split(',')[0]}")
+    if args.output.exists() and any(args.output.iterdir()) and not (
+            args.reuse_small and not (args.output / "mujoco/data/scans.npz").exists()):
         cli.error("Use a new or empty output directory")
     source = ROOT / "energy_elastic_pcs/random_offset_2000/scans.npz"
     rng = np.random.default_rng(args.seed)
@@ -82,7 +99,8 @@ def main():
             raise ValueError("Expected exactly one command above 30 mm per route")
         fields["pull_mm"] = fields["pull_mm"][:, :6].copy()
         fields["anchor_pull_mm"] = fields["pull_mm"][:, 0].copy()
-        reference_xyz = data["positions_mm"][idx, :6]
+        pcs_pool = tuple(data[k][idx, :6] for k in ("positions_mm", "disk_axes",
+                                                    "tension_n", "residual_norm"))
     pulls = fields["pull_mm"]
     n, steps = pulls.shape
     if not np.all((pulls > 0) & (pulls <= 30)) or not np.allclose(np.diff(pulls, axis=1), 5):
@@ -94,13 +112,7 @@ def main():
                   common_scan_idx=scan[common], common_target_idx=target[common],
                   common_h3_history_idx=target[common, None] - [3, 2, 1],
                   **{f"{s}_scan_indices": np.flatnonzero(fields["split"] == s) for s in SPLITS})
-    jobs = zip(fields["scan_ids"], fields["angles_deg"], pulls, strict=True)
-    results = []
-    with ProcessPoolExecutor(max_workers=args.workers, initializer=init_worker) as pool:
-        for pair in pool.map(solve_pair, jobs):
-            results.append(pair)
-            if len(results) % 10 == 0 or len(results) == n:
-                print(f"{len(results)}/{n} matched scans solved", flush=True)
+    jobs = list(zip(fields["scan_ids"], fields["angles_deg"], pulls, strict=True))
     metadata = {
         "command_source": str(source), "seed": args.seed, "scan_counts": quotas,
         "pair_counts": {s: count * (steps - 1) for s, count in quotas.items()},
@@ -113,20 +125,21 @@ def main():
         "calibration": None,
         "coordinates": "Native base-relative mm; +Z downward, no fitted rotation",
     }
-    for sim, frames in zip(("pcs", "mujoco"), zip(*results, strict=True), strict=True):
-        xyz, axes, tension, diagnostics = map(np.stack, zip(*frames, strict=True))
+    def save(sim, poses):
+        xyz, axes, tension, diagnostics = poses
         if xyz.shape != (n, steps, 11, 3) or not all(np.isfinite(a).all() for a in (xyz, axes, tension, diagnostics)):
             raise ValueError(f"Invalid poses for {sim}")
         np.testing.assert_allclose(np.linalg.norm(axes, axis=-1), 1, atol=1e-9)
         np.testing.assert_allclose(xyz[:, :, 0], 0, atol=1e-9)
         info = metadata | {"simulator": sim}
         if sim == "pcs":
-            np.testing.assert_allclose(xyz, reference_xyz, atol=1e-5, rtol=0)
+            np.testing.assert_allclose(xyz, pcs_pool[0], atol=1e-5, rtol=0)
             info["implementation"] = "Python equivalent of original MATLAB Energy Elastic"
             diagnostic_key = "residual_norm"
         else:
             info["implementation"] = f"MuJoCo {mujoco.__version__}, torsional joints, EA/target_length"
             info["protocol"] = {"timestep_s": DT, **OPTIONS, "retry_max_time_s": 12.0}
+            info["reused_small_routes"] = 200 if args.reuse_small else 0
             diagnostic_key = "max_abs_qvel_rad_s"
         out = args.output / sim / "data"
         out.mkdir(parents=True, exist_ok=True)
@@ -134,6 +147,50 @@ def main():
                             tip_position_mm=xyz[:, :, -1], tip_axis=axes[:, :, -1], tension_n=tension,
                             **{diagnostic_key: diagnostics})
         (out / "metadata.json").write_text(json.dumps(info, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+    if args.reuse_small:
+        with np.load(ROOT / "simulation_datasets/mujoco/scans.npz", allow_pickle=False) as small:
+            index = {sid: i for i, sid in enumerate(fields["scan_ids"])}
+            keep = [index[sid] for sid in small["scan_ids"]]
+            for key in ("scan_ids", "split", "angles_deg", "pull_mm"):
+                np.testing.assert_array_equal(fields[key][keep], small[key])
+            cached = zip(*(small[k] for k in ("positions_mm", "disk_axes", "tension_n",
+                                               "max_abs_qvel_rad_s")), strict=True)
+            frames = dict(zip(keep, cached, strict=True))
+        pending = [i for i in range(n) if i not in frames]
+        cache = args.output / "mujoco_progress"
+        cache.mkdir(parents=True, exist_ok=True)
+        save("pcs", pcs_pool)
+        print(f"PCS ready; reused {len(frames)} MuJoCo routes", flush=True)
+        with ThreadPoolExecutor(max_workers=args.workers, initializer=init_worker) as pool:
+            for start in range(0, len(pending), 20):
+                rows = pending[start:start + 20]
+                path = cache / f"batch_{start:04d}.npz"
+                if path.exists():
+                    with np.load(path, allow_pickle=False) as batch:
+                        np.testing.assert_array_equal(batch["scan_id"], fields["scan_ids"][rows])
+                        np.testing.assert_array_equal(batch["angles"], fields["angles_deg"][rows])
+                        np.testing.assert_array_equal(batch["pulls"], pulls[rows])
+                        data = list(zip(*(batch[f"a{i}"] for i in range(4)), strict=True))
+                else:
+                    data = list(pool.map(solve_mujoco, (jobs[i] for i in rows)))
+                    scratch = path.with_suffix(".tmp.npz")
+                    np.savez_compressed(scratch, scan_id=fields["scan_ids"][rows],
+                                        angles=fields["angles_deg"][rows], pulls=pulls[rows],
+                                        **{f"a{i}": v for i, v in enumerate(zip(*data, strict=True))})
+                    scratch.replace(path)
+                frames.update(zip(rows, data, strict=True))
+                print(f"{len(frames)}/{n} MuJoCo scans ready", flush=True)
+        save("mujoco", tuple(map(np.stack, zip(*(frames[i] for i in range(n)), strict=True))))
+    else:
+        results = []
+        with ProcessPoolExecutor(max_workers=args.workers, initializer=init_worker) as pool:
+            for pair in pool.map(solve_pair, jobs):
+                results.append(pair)
+                if len(results) % 10 == 0 or len(results) == n:
+                    print(f"{len(results)}/{n} matched scans solved", flush=True)
+        for sim, frames in zip(("pcs", "mujoco"), zip(*results, strict=True), strict=True):
+            save(sim, tuple(map(np.stack, zip(*frames, strict=True))))
 
 
 if __name__ == "__main__":

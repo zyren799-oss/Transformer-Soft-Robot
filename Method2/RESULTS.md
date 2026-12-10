@@ -1,5 +1,7 @@
 # Method2 matched small-data benchmark
 
+Historical run. For the retrained Timer and iTransformer direct-prediction scores, see the [root benchmark](../README.md).
+
 Four models were trained from scratch for each of the three simulation sources (12 runs). Each run used the same 800 training, 100 validation, and 100 test targets as Method1, with 80 epochs, batch size 64, and seed 42. The checkpoint was selected by validation mean disk distance. The 29 measured 0429 targets were held out from training and checkpoint selection.
 
 Each cell shows **mean 3D distance / coordinate RMSE**, both in mm. Simulation results use each model's own simulator test set; 0429 results all use the same measured targets.

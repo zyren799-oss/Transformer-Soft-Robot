@@ -9,7 +9,7 @@ See [benchmark results](RESULTS.md) for all 12 trained model and simulator combi
 From the project root, with the dependencies and upstream checkouts described in `Method1/README.md`:
 
 ```powershell
-python Method2/train.py --model timer --source pcs --output output/method2_timer_pcs_repro
+python Method2/train.py --model timer --source pcs --lr 0.002 --output output/method2_timer_pcs_repro
 python Method2/evaluate_0429.py --checkpoint Method2/timer/energy_elastic_pcs/model.pt --tip-anchor --output output/method2_timer_pcs_0429
 python evaluate_common_mujoco.py --output output/shared_mujoco_recheck
 ```

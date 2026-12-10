@@ -111,8 +111,11 @@ def main():
     cli.add_argument("--source", type=Path, default=ROOT / "simulation_datasets/energy_elastic_pcs/scans.npz")
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--workers", type=int, default=8)
+    cli.add_argument("--reuse-small", action="store_true",
+                     help="Reuse matching archived routes and save progress in batches")
     args = cli.parse_args()
-    if args.workers < 1 or (args.output.exists() and any(args.output.iterdir())):
+    if args.workers < 1 or (args.output.exists() and any(args.output.iterdir())
+                            and (not args.reuse_small or (args.output / "scans.npz").exists())):
         cli.error("Use at least one worker and a new or empty output directory")
 
     model = MatchedCosserat()
@@ -142,14 +145,42 @@ def main():
     if counts != source_info["pair_counts"]:
         raise ValueError("Unexpected split counts")
 
-    frames = []
-    jobs = zip(fields["scan_ids"], angles, pulls, strict=True)
+    frames = {}
+    if args.reuse_small:
+        with np.load(ROOT / "simulation_datasets/six_strain_cosserat/scans.npz", allow_pickle=False) as small:
+            index = {sid: i for i, sid in enumerate(fields["scan_ids"])}
+            keep = [index[sid] for sid in small["scan_ids"]]
+            for key in ("scan_ids", "split", "angles_deg", "pull_mm"):
+                np.testing.assert_array_equal(fields[key][keep], small[key])
+            cached = zip(*(small[k] for k in ("positions_mm", "disk_axes", "tension_n",
+                                               "residual_norm")), strict=True)
+            frames.update(zip(keep, cached, strict=True))
+    pending = [i for i in range(len(pulls)) if i not in frames]
+    if args.reuse_small:
+        args.output.mkdir(parents=True, exist_ok=True)
+        print(f"{len(frames)} archived six-strain scans reused", flush=True)
     with ProcessPoolExecutor(max_workers=args.workers, initializer=init_worker) as pool:
-        for frame in pool.map(solve_scan, jobs):
-            frames.append(frame)
-            if len(frames) % 10 == 0 or len(frames) == len(pulls):
-                print(f"{len(frames)}/{len(pulls)} six-strain scans solved", flush=True)
-    xyz, axes, tension, residual = map(np.stack, zip(*frames, strict=True))
+        for start in range(0, len(pending), 20):
+            rows = pending[start:start + 20]
+            path = args.output / f"batch_{start:04d}.npz"
+            if args.reuse_small and path.exists():
+                with np.load(path, allow_pickle=False) as batch:
+                    np.testing.assert_array_equal(batch["scan_id"], fields["scan_ids"][rows])
+                    np.testing.assert_array_equal(batch["angles"], angles[rows])
+                    np.testing.assert_array_equal(batch["pulls"], pulls[rows])
+                    data = list(zip(*(batch[f"a{i}"] for i in range(4)), strict=True))
+            else:
+                jobs = zip(fields["scan_ids"][rows], angles[rows], pulls[rows], strict=True)
+                data = list(pool.map(solve_scan, jobs))
+                if args.reuse_small:
+                    scratch = path.with_suffix(".tmp.npz")
+                    np.savez_compressed(scratch, scan_id=fields["scan_ids"][rows],
+                                        angles=angles[rows], pulls=pulls[rows],
+                                        **{f"a{i}": v for i, v in enumerate(zip(*data, strict=True))})
+                    scratch.replace(path)
+            frames.update(zip(rows, data, strict=True))
+            print(f"{len(frames)}/{len(pulls)} six-strain scans ready", flush=True)
+    xyz, axes, tension, residual = map(np.stack, zip(*(frames[i] for i in range(len(pulls))), strict=True))
     np.testing.assert_allclose(xyz[:, :, 0], 0, atol=1e-10, rtol=0)
     metadata = source_info | {
         "simulator": "Six-strain Cosserat", "implementation": "Archived equations with elastic tendon law; JIT RK4",

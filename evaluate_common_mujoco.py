@@ -31,6 +31,7 @@ def predict_method2(path, inputs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--model", choices=NETWORKS, action="append")
     parser.add_argument("--predict-method2", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     torch.set_num_threads(4)
@@ -65,6 +66,8 @@ def main():
     history_tensor = torch.from_numpy(history)
     for source, directory in PHYSICS.items():
         for name, (model, _) in NETWORKS.items():
+            if args.model and name not in args.model:
+                continue
             entries = (
                 ("Method1", f"{model}.pt", predict_adapter, history_tensor),
                 ("Method2", "model.pt", predict_method2, commands[command_keep]),

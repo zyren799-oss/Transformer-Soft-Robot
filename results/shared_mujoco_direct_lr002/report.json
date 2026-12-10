@@ -1,0 +1,264 @@
+{
+  "protocol": "Frozen direct prediction on identical held-out MuJoCo targets; no target tip input",
+  "dataset": "simulation_datasets\\mujoco\\scans.npz",
+  "targets": 100,
+  "copy_previous": {
+    "all_ten": {
+      "mean_mm": 9.265498161315918,
+      "p90_mm": 19.773365020751953,
+      "coordinate_rmse_mm": 6.686032295227051
+    },
+    "middle_nine": {
+      "mean_mm": 8.142961502075195,
+      "p90_mm": 16.830158233642578,
+      "coordinate_rmse_mm": 5.88057279586792
+    },
+    "tip": {
+      "mean_mm": 19.368328094482422,
+      "p90_mm": 26.884553909301758,
+      "coordinate_rmse_mm": 11.653329849243164
+    }
+  },
+  "models": {
+    "Method1_pcs_timer": {
+      "checkpoint": "Method1/timer/energy_elastic_pcs/timer.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 2.6340582370758057,
+          "p90_mm": 5.598108768463135,
+          "coordinate_rmse_mm": 2.0364434719085693
+        },
+        "middle_nine": {
+          "mean_mm": 2.196645975112915,
+          "p90_mm": 4.57927131652832,
+          "coordinate_rmse_mm": 1.611085057258606
+        },
+        "tip": {
+          "mean_mm": 6.570769786834717,
+          "p90_mm": 11.743843078613281,
+          "coordinate_rmse_mm": 4.25566291809082
+        }
+      }
+    },
+    "Method2_pcs_timer": {
+      "checkpoint": "Method2/timer/energy_elastic_pcs/model.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 14.646321296691895,
+          "p90_mm": 35.91892623901367,
+          "coordinate_rmse_mm": 11.98019790649414
+        },
+        "middle_nine": {
+          "mean_mm": 12.667011260986328,
+          "p90_mm": 29.932090759277344,
+          "coordinate_rmse_mm": 10.376630783081055
+        },
+        "tip": {
+          "mean_mm": 32.460113525390625,
+          "p90_mm": 53.35205078125,
+          "coordinate_rmse_mm": 21.59122657775879
+        }
+      }
+    },
+    "Method1_pcs_itransformer": {
+      "checkpoint": "Method1/itransformer/energy_elastic_pcs/itransformer.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 2.6013917922973633,
+          "p90_mm": 5.662569999694824,
+          "coordinate_rmse_mm": 2.023066997528076
+        },
+        "middle_nine": {
+          "mean_mm": 2.1709721088409424,
+          "p90_mm": 4.5170111656188965,
+          "coordinate_rmse_mm": 1.5972803831100464
+        },
+        "tip": {
+          "mean_mm": 6.475167274475098,
+          "p90_mm": 11.540203094482422,
+          "coordinate_rmse_mm": 4.238661289215088
+        }
+      }
+    },
+    "Method2_pcs_itransformer": {
+      "checkpoint": "Method2/itransformer/energy_elastic_pcs/model.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 17.182575225830078,
+          "p90_mm": 37.59947204589844,
+          "coordinate_rmse_mm": 13.895113945007324
+        },
+        "middle_nine": {
+          "mean_mm": 14.76728343963623,
+          "p90_mm": 32.111907958984375,
+          "coordinate_rmse_mm": 11.841601371765137
+        },
+        "tip": {
+          "mean_mm": 38.920204162597656,
+          "p90_mm": 65.34205627441406,
+          "coordinate_rmse_mm": 25.859819412231445
+        }
+      }
+    },
+    "Method1_six_strain_timer": {
+      "checkpoint": "Method1/timer/six_strain_cosserat/timer.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 2.7676024436950684,
+          "p90_mm": 5.840502738952637,
+          "coordinate_rmse_mm": 2.1949121952056885
+        },
+        "middle_nine": {
+          "mean_mm": 2.3028223514556885,
+          "p90_mm": 4.7256083488464355,
+          "coordinate_rmse_mm": 1.7053877115249634
+        },
+        "tip": {
+          "mean_mm": 6.950623035430908,
+          "p90_mm": 13.046722412109375,
+          "coordinate_rmse_mm": 4.6905517578125
+        }
+      }
+    },
+    "Method2_six_strain_timer": {
+      "checkpoint": "Method2/timer/six_strain_cosserat/model.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 13.552652359008789,
+          "p90_mm": 30.728652954101562,
+          "coordinate_rmse_mm": 10.776351928710938
+        },
+        "middle_nine": {
+          "mean_mm": 11.850381851196289,
+          "p90_mm": 26.668291091918945,
+          "coordinate_rmse_mm": 9.391697883605957
+        },
+        "tip": {
+          "mean_mm": 28.873090744018555,
+          "p90_mm": 47.068809509277344,
+          "coordinate_rmse_mm": 19.169294357299805
+        }
+      }
+    },
+    "Method1_six_strain_itransformer": {
+      "checkpoint": "Method1/itransformer/six_strain_cosserat/itransformer.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 2.769470691680908,
+          "p90_mm": 6.1466779708862305,
+          "coordinate_rmse_mm": 2.1726343631744385
+        },
+        "middle_nine": {
+          "mean_mm": 2.319796085357666,
+          "p90_mm": 4.848031044006348,
+          "coordinate_rmse_mm": 1.7257970571517944
+        },
+        "tip": {
+          "mean_mm": 6.816543102264404,
+          "p90_mm": 11.985394477844238,
+          "coordinate_rmse_mm": 4.516417026519775
+        }
+      }
+    },
+    "Method2_six_strain_itransformer": {
+      "checkpoint": "Method2/itransformer/six_strain_cosserat/model.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 16.499229431152344,
+          "p90_mm": 36.57875442504883,
+          "coordinate_rmse_mm": 12.439620018005371
+        },
+        "middle_nine": {
+          "mean_mm": 14.447304725646973,
+          "p90_mm": 31.610681533813477,
+          "coordinate_rmse_mm": 10.768592834472656
+        },
+        "tip": {
+          "mean_mm": 34.966548919677734,
+          "p90_mm": 54.35183334350586,
+          "coordinate_rmse_mm": 22.44499969482422
+        }
+      }
+    },
+    "Method1_mujoco_timer": {
+      "checkpoint": "Method1/timer/mujoco/timer.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 2.709824323654175,
+          "p90_mm": 5.796221733093262,
+          "coordinate_rmse_mm": 2.1464273929595947
+        },
+        "middle_nine": {
+          "mean_mm": 2.2649435997009277,
+          "p90_mm": 4.710684776306152,
+          "coordinate_rmse_mm": 1.6882253885269165
+        },
+        "tip": {
+          "mean_mm": 6.713752269744873,
+          "p90_mm": 13.342879295349121,
+          "coordinate_rmse_mm": 4.518910884857178
+        }
+      }
+    },
+    "Method2_mujoco_timer": {
+      "checkpoint": "Method2/timer/mujoco/model.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 11.97599983215332,
+          "p90_mm": 27.947315216064453,
+          "coordinate_rmse_mm": 9.700691223144531
+        },
+        "middle_nine": {
+          "mean_mm": 10.237785339355469,
+          "p90_mm": 23.004772186279297,
+          "coordinate_rmse_mm": 8.239320755004883
+        },
+        "tip": {
+          "mean_mm": 27.61993408203125,
+          "p90_mm": 42.144649505615234,
+          "coordinate_rmse_mm": 18.16745948791504
+        }
+      }
+    },
+    "Method1_mujoco_itransformer": {
+      "checkpoint": "Method1/itransformer/mujoco/itransformer.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 2.759246587753296,
+          "p90_mm": 6.040897369384766,
+          "coordinate_rmse_mm": 2.149529457092285
+        },
+        "middle_nine": {
+          "mean_mm": 2.3058130741119385,
+          "p90_mm": 4.746668815612793,
+          "coordinate_rmse_mm": 1.7052490711212158
+        },
+        "tip": {
+          "mean_mm": 6.840150833129883,
+          "p90_mm": 11.805562973022461,
+          "coordinate_rmse_mm": 4.475924491882324
+        }
+      }
+    },
+    "Method2_mujoco_itransformer": {
+      "checkpoint": "Method2/itransformer/mujoco/model.pt",
+      "test": {
+        "all_ten": {
+          "mean_mm": 13.475505828857422,
+          "p90_mm": 31.637523651123047,
+          "coordinate_rmse_mm": 10.671574592590332
+        },
+        "middle_nine": {
+          "mean_mm": 11.60767936706543,
+          "p90_mm": 26.291593551635742,
+          "coordinate_rmse_mm": 9.050997734069824
+        },
+        "tip": {
+          "mean_mm": 30.28594970703125,
+          "p90_mm": 52.21448516845703,
+          "coordinate_rmse_mm": 20.03846549987793
+        }
+      }
+    }
+  }
+}

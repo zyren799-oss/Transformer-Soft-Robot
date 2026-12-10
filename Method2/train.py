@@ -25,10 +25,13 @@ def main():
     parser.add_argument("--epochs", type=int, default=80)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--smoke", action="store_true", help="One epoch on up to 32 samples per split")
     args = parser.parse_args()
     if min(args.epochs, args.batch_size) < 1:
         parser.error("Expected positive epochs and batch size")
+    if not np.isfinite(args.lr) or args.lr <= 0:
+        parser.error("Expected a finite positive learning rate")
     if args.output.exists() and (not args.output.is_dir() or any(args.output.iterdir())):
         parser.error("Use a new or empty output directory")
 
@@ -50,9 +53,9 @@ def main():
         for s, i in subsets.items()
     }
     model = CommandShape(args.model).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     scheduler = (None if model.is_mlp else
-                 torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, epochs, eta_min=5e-5))
+                 torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, epochs, eta_min=min(5e-5, args.lr)))
     best, best_epoch, state = float("inf"), None, None
     validation = []
     for epoch in range(1, epochs + 1):
@@ -94,7 +97,7 @@ def main():
                         angles_deg=commands[test, 1:], truth_mm=truth[test], prediction_mm=pred)
     report = {
         **provenance, "data": str(path), "device": device, "seed": args.seed,
-        "epochs": epochs, "batch_size": args.batch_size,
+        "epochs": epochs, "batch_size": args.batch_size, "learning_rate": args.lr,
         "sample_counts": {s: len(i) for s, i in subsets.items()},
         "best_epoch": best_epoch, "best_validation_mm": best,
         "validation_mm": validation, "test": result,
