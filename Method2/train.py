@@ -10,14 +10,14 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
 from command_shape import (
-    ADAPTER, CONTRACT, NETWORKS, PHYSICS, POSITION_SCALE, REVISIONS, SPLITS,
+    ADAPTER, CONTRACT, HISTORY_CONTRACT, NETWORKS, PHYSICS, POSITION_SCALE, REVISIONS, SPLITS,
     CommandShape, load_targets, simulation_data, xyz_scores,
 )
 from train_next_shape import predict
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(with_history=False):
+    parser = argparse.ArgumentParser(description="Train Method3 with previous XYZ." if with_history else __doc__)
     parser.add_argument("--model", choices=NETWORKS, required=True)
     parser.add_argument("--source", choices=PHYSICS, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -41,7 +41,7 @@ def main():
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
     path = simulation_data(args.source)
-    commands, truth, split, ids, target = load_targets(path)
+    commands, truth, split, ids, target = load_targets(path, with_history=with_history)
     subsets = {s: np.flatnonzero(split == s) for s in SPLITS}
     if args.smoke:
         subsets = {s: i[:32] for s, i in subsets.items()}
@@ -52,7 +52,7 @@ def main():
                       generator=torch.Generator().manual_seed(args.seed))
         for s, i in subsets.items()
     }
-    model = CommandShape(args.model).to(device)
+    model = CommandShape(args.model, with_history=with_history).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     scheduler = (None if model.is_mlp else
                  torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, epochs, eta_min=min(5e-5, args.lr)))
@@ -85,16 +85,17 @@ def main():
     test = subsets["test"]
     result = xyz_scores(pred, truth[test])
     provenance = {
-        "contract": CONTRACT, "model": args.model, "source": args.source,
+        "contract": HISTORY_CONTRACT if with_history else CONTRACT, "model": args.model, "source": args.source,
         "adapter": None if model.is_mlp else ADAPTER,
         "upstream_revision": None if model.is_mlp else REVISIONS[model.network.source],
         "smoke": args.smoke,
     }
     args.output.mkdir(parents=True, exist_ok=True)
     torch.save({**provenance, "state_dict": state}, args.output / "model.pt")
+    extra = {"previous_xyz_mm": commands[test, 11:].reshape(-1, 10, 3)} if with_history else {}
     np.savez_compressed(args.output / "test_predictions.npz", scan_id=ids[test],
                         target_step=target[test], target_pull_mm=commands[test, 0],
-                        angles_deg=commands[test, 1:], truth_mm=truth[test], prediction_mm=pred)
+                        angles_deg=commands[test, 1:11], truth_mm=truth[test], prediction_mm=pred, **extra)
     report = {
         **provenance, "data": str(path), "device": device, "seed": args.seed,
         "epochs": epochs, "batch_size": args.batch_size, "learning_rate": args.lr,

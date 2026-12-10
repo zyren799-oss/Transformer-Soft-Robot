@@ -8,6 +8,8 @@ Method1/**/*.pt
 Method1/**/*.npz
 Method2/**/*.pt
 Method2/**/*.npz
+Method3/**/*.pt
+Method3/**/*.npz
 results/**/*.npz
 simulation_datasets/**/*.npz
 energy_elastic_pcs/data/

@@ -1,6 +1,5 @@
 """Plot the recorded ten-disk errors for an Energy Elastic run."""
 
-import argparse
 import json
 
 import matplotlib
@@ -10,17 +9,16 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, StrMethodFormatter
 import numpy as np
 
-from energy_elastic_2000 import MODELS, ROOT
+from energy_elastic_1000 import BENCHMARK, MODELS, ROOT
 
 
-def main(pairs):
-    checkpoints = ROOT / f"output/benchmark_{pairs}/energy_elastic_pcs/checkpoints"
-    output = ROOT / f"results/method1_energy_elastic_{pairs}_curves"
+def main():
+    checkpoints = BENCHMARK / "checkpoints"
+    output = ROOT / "results/method1_energy_elastic_1000_curves"
     fig, (train, val) = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True)
     fig.subplots_adjust(left=0.09, right=0.98, bottom=0.21, top=0.79, wspace=0.14)
     fig.suptitle("Energy Elastic | Method1 learning curves", fontsize=17, fontweight="bold", y=0.97)
-    fig.text(0.5, 0.89, f"{pairs:,} pairs: {pairs * 8 // 10:,} train / "
-             f"{pairs // 10} validation / {pairs // 10} test",
+    fig.text(0.5, 0.89, "1,000 pairs: 800 train / 100 validation / 100 test",
              ha="center", color="#475569")
     colors = ("#0072B2", "#00815F", "#C44E00")
     for (folder, (label, model)), color, style in zip(MODELS.items(), colors, ("-", "--", "-.")):
@@ -56,6 +54,4 @@ def main(pairs):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pairs", type=int, choices=(1000, 2000), default=2000)
-    main(parser.parse_args().pairs)
+    main()

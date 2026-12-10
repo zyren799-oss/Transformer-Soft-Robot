@@ -11,7 +11,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "Method1"))
-from energy_elastic_2000 import metrics
+from energy_elastic_1000 import metrics
 
 SOURCES = {"pcs": "energy_elastic_pcs", "six_strain": "six_strain_cosserat", "mujoco": "mujoco"}
 MODELS = ("timer", "itransformer")

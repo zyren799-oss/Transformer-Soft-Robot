@@ -18,7 +18,8 @@ REVISIONS = {
 
 class SpatialBackbone(nn.Module):
     def __init__(self, kind, width=32, layers=2, dropout=.05, heads=4, ff_mult=2, global_dim=0,
-                 previous_pose_only=False, routing_angles=True, command_only=False):
+                 previous_pose_only=False, routing_angles=True, command_only=False,
+                 command_history=False):
         super().__init__()
         if previous_pose_only and kind not in ("timer", "itransformer"):
             raise ValueError("Previous-pose layout supports Timer and iTransformer")
@@ -26,11 +27,14 @@ class SpatialBackbone(nn.Module):
         self.previous_pose_only = previous_pose_only
         self.routing_angles = routing_angles
         self.command_only = command_only
+        self.command_history = command_history
+        if command_history and not command_only:
+            raise ValueError("Command history requires the command input layout")
         if command_only and (previous_pose_only or not routing_angles or kind not in ("timer", "itransformer")):
             raise ValueError("Command-only layout supports Timer and iTransformer with routing angles")
         if not routing_angles and (previous_pose_only or kind not in ("timer", "itransformer")):
             raise ValueError("Angle-free layout supports Timer and iTransformer next-shape models")
-        self.channels = 3 if command_only else 9 if previous_pose_only else 7 if routing_angles else 5
+        self.channels = (6 if command_history else 3) if command_only else 9 if previous_pose_only else 7 if routing_angles else 5
         self.source = "upstream_timer" if kind == "timer" else "upstream_tsl"
         upstream = ROOT / "output" / self.source
         if not (upstream / "models").is_dir():
@@ -74,6 +78,8 @@ class SpatialBackbone(nn.Module):
     def forward(self, x, global_features=None):
         if self.command_only:
             spatial = torch.stack((x[:, :10], x[:, 10:20], x[:, 20:21].expand(-1, 10)), dim=-1)
+            if self.command_history:
+                spatial = torch.cat((spatial, x[:, 21:].reshape(-1, 10, 3)), dim=-1)
             return self.decode_spatial(spatial, global_features)
         batch = len(x)
         pull_end = (21 if self.previous_pose_only else 22) if self.routing_angles else 2

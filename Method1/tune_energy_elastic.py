@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 
-from energy_elastic_2000 import ORIGINAL, ROOT, metrics
+from energy_elastic_1000 import ORIGINAL, ROOT, metrics
 
 BASELINE = ROOT / "output/benchmark_1000/energy_elastic_pcs/checkpoints"
 SETTINGS = {
