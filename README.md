@@ -14,7 +14,11 @@
 
 Method1、Method2 和 Method3 在 [cross_mujoco 配对数据](simulation_datasets/cross_mujoco/README.md)上按三个仿真来源分别训练，各来源采用相同的 **800 / 100 / 100** 训练、验证和测试划分。训练后冻结权重，统一在 MuJoCo 的 **20 条留出走线、100 个目标**上评分。每个配置使用 3 个种子，共 108 次训练。
 
-下表是三种子平均的十盘欧氏误差，单位 mm。复制上一档形状的基线为十盘 **9.507 mm**、末端 **20.566 mm**。
+复制上一档形状的基线为十盘 **9.507 mm**、末端 **20.566 mm**。下面的结果均为三个种子的平均欧氏误差，单位 mm。
+
+### iTransformer 和 Timer
+
+每格为十盘平均误差。
 
 | 网络 | 方法 | Energy Elastic PCS → MuJoCo | 六应变 Cosserat → MuJoCo | MuJoCo 同域 |
 | --- | --- | ---: | ---: | ---: |
@@ -27,7 +31,22 @@ Method1、Method2 和 Method3 在 [cross_mujoco 配对数据](simulation_dataset
 
 Method1 和 Method3 的注意力模型从 PCS 或六应变迁移后，十盘误差分别为 **2.411–2.712 mm** 和 **2.586–2.874 mm**，接近各自的 MuJoCo 同域成绩。两种方法读取上一档真实 MuJoCo 形状，结论适用于增加 5 mm 拉量的准静态单步预测。
 
-完整十盘和末端表格、两种 MLP、迁移差值区间及英文 Results 段落见 [结果文档](docs/cross_mujoco/README.md)和 [Word 版](docs/cross_mujoco/MuJoCo_Transfer_Results.docx)。数值可下载为 [36 组汇总 CSV](docs/cross_mujoco/summary.csv)和 [108 次逐种子 CSV](docs/cross_mujoco/per_seed.csv)。
+### 五层 MLP 迁移结果
+
+MLP-A 的隐藏层宽度为 `128 / 64 / 128 / 32 / 16`，MLP-B 的五层宽度均为 `32`。两种 MLP 均在相同划分上分别训练，学习率为 `0.001`，训练 80 轮。每格为 **十盘平均误差 / 末端平均误差**。
+
+| 网络 | 方法 | Energy Elastic PCS → MuJoCo | 六应变 Cosserat → MuJoCo | MuJoCo 同域 |
+| --- | --- | ---: | ---: | ---: |
+| MLP-A | Method1 | 8.060 / 15.836 | 8.312 / 16.566 | 8.415 / 16.627 |
+| MLP-A | Method2 | 18.584 / 38.149 | 16.558 / 34.234 | 15.897 / 33.109 |
+| MLP-A | Method3 | **7.422** / 15.627 | **7.818** / 17.221 | **7.642** / 16.591 |
+| MLP-B | Method1 | 11.652 / 25.413 | 11.597 / 24.861 | 12.285 / 25.088 |
+| MLP-B | Method2 | 22.674 / 48.129 | 19.475 / 44.183 | 18.693 / 43.042 |
+| MLP-B | Method3 | **8.074** / 16.668 | **8.034** / 17.066 | **8.157** / 17.739 |
+
+在两种 MLP 和两条迁移路径组成的四组对照中，Method3 的十盘平均误差均最低（**7.422–8.074 mm**），低于复制上一档的基线。Method3 的 MLP-A 在六应变迁移中的末端误差为 17.221 mm，Method1 为 16.566 mm。Method2 从 PCS 迁移后的十盘误差比同域训练分别高 **2.687 mm**（MLP-A）和 **3.982 mm**（MLP-B）。
+
+完整十盘和末端表格、坐标 RMSE、迁移差值区间及英文 Results 段落见 [结果文档](docs/cross_mujoco/README.md)和 [Word 版](docs/cross_mujoco/MuJoCo_Transfer_Results.docx)。数值可下载为 [36 组汇总 CSV](docs/cross_mujoco/summary.csv)和 [108 次逐种子 CSV](docs/cross_mujoco/per_seed.csv)。
 
 ## 历史实验说明
 
