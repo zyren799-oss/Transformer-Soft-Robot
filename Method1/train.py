@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="New or empty directory")
     parser.add_argument("--data", type=Path, help="Alternative matched scans.npz")
     parser.add_argument("--lr", type=float, help="Override the default learning rate")
+    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     args = parser.parse_args()
     model, widths = NETWORKS[args.model]
@@ -23,7 +24,7 @@ def main():
         sys.executable, str(ROOT / "Method1/internal/train_next_shape.py"),
         "--data", str(args.data or simulation_data(args.source)), "--output", str(args.output),
         "--model", model, "--history-shape", "all", "--no-routing-angles",
-        "--epochs", "80", "--batch-size", "64", "--seed", "42", "--device", args.device,
+        "--epochs", "80", "--batch-size", "64", "--seed", str(args.seed), "--device", args.device,
     ]
     if widths:
         cmd.extend(["--mlp-hidden-sizes", *map(str, widths)])

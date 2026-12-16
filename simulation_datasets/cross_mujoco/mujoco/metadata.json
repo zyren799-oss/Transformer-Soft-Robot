@@ -1,0 +1,43 @@
+{
+  "command_source": "Seeded uniform routing angles and uniform pull offsets in (0, 5) mm",
+  "seed": 42,
+  "scan_counts": {
+    "train": 160,
+    "validation": 20,
+    "test": 20
+  },
+  "pair_counts": {
+    "train": 800,
+    "validation": 100,
+    "test": 100
+  },
+  "states_per_scan": 6,
+  "min_pull_mm": 0.06968143854100795,
+  "max_pull_mm": 29.961877820279184,
+  "physics": {
+    "backbone_gpa": 80.0,
+    "poisson_ratio": 0.3,
+    "backbone_radius_m": 0.0006,
+    "num_segments": 10,
+    "segment_length_m": 0.027,
+    "disk_mass_kg": 0.002,
+    "routing_radius_m": 0.008,
+    "tendon_young_modulus_pa": 1500000000.0,
+    "tendon_diameter_m": 0.00045,
+    "tendon_ea_n": 238.56469213197488,
+    "gravity_m_per_s2": 9.81
+  },
+  "calibration": null,
+  "coordinates": "Native base-relative mm; +Z downward, no fitted rotation",
+  "simulator": "mujoco",
+  "implementation": "MuJoCo 3.14.0, torsional joints, EA/target_length",
+  "protocol": {
+    "timestep_s": 0.0005,
+    "ramp_time_s": 0.6,
+    "max_time_s": 4.0,
+    "stable_time_s": 0.1,
+    "velocity_tolerance": 0.0002,
+    "retry_max_time_s": 12.0
+  },
+  "reused_small_routes": 0
+}

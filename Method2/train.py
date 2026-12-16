@@ -20,6 +20,7 @@ def main(with_history=False):
     parser = argparse.ArgumentParser(description="Train Method3 with previous XYZ." if with_history else __doc__)
     parser.add_argument("--model", choices=NETWORKS, required=True)
     parser.add_argument("--source", choices=PHYSICS, required=True)
+    parser.add_argument("--data", type=Path, help="Override the matched simulation scans for this source")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--epochs", type=int, default=80)
@@ -40,7 +41,7 @@ def main(with_history=False):
     device = args.device
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
-    path = simulation_data(args.source)
+    path = args.data.resolve() if args.data else simulation_data(args.source)
     commands, truth, split, ids, target = load_targets(path, with_history=with_history)
     subsets = {s: np.flatnonzero(split == s) for s in SPLITS}
     if args.smoke:

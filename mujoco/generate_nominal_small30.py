@@ -72,8 +72,11 @@ def main():
     cli.add_argument("--scans", type=int, default=200)
     cli.add_argument("--seed", type=int, default=42)
     cli.add_argument("--workers", type=int, default=8)
-    cli.add_argument("--reuse-small", action="store_true",
-                     help="Reuse the original matched poses and PCS source pool for all 2000 routes")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--reuse-small", action="store_true",
+                      help="Reuse the original matched poses and PCS source pool for all 2000 routes")
+    mode.add_argument("--sample-commands", action="store_true",
+                      help="Generate new matched commands without the archived PCS source pool")
     args = cli.parse_args()
     if args.scans < 10 or args.scans % 10 or args.workers < 1:
         cli.error("Use a positive multiple of ten scans and at least one worker")
@@ -90,17 +93,27 @@ def main():
     source = ROOT / "energy_elastic_pcs/random_offset_2000/scans.npz"
     rng = np.random.default_rng(args.seed)
     quotas = dict(zip(SPLITS, (args.scans * 8 // 10, args.scans // 10, args.scans // 10), strict=True))
-    with np.load(source, allow_pickle=False) as data:
-        idx = np.sort(np.concatenate([
-            rng.choice(np.flatnonzero(data["split"] == s), size=quotas[s], replace=False) for s in SPLITS
-        ]))
-        fields = {k: data[k][idx] for k in ("scan_ids", "split", "angles_deg", "pull_mm")}
-        if np.any(fields["pull_mm"][:, -1] <= 30):
-            raise ValueError("Expected exactly one command above 30 mm per route")
-        fields["pull_mm"] = fields["pull_mm"][:, :6].copy()
-        fields["anchor_pull_mm"] = fields["pull_mm"][:, 0].copy()
-        pcs_pool = tuple(data[k][idx, :6] for k in ("positions_mm", "disk_axes",
-                                                    "tension_n", "residual_norm"))
+    if args.sample_commands:
+        source = "Seeded uniform routing angles and uniform pull offsets in (0, 5) mm"
+        split = np.repeat(SPLITS, list(quotas.values()))
+        rng.shuffle(split)
+        offsets = rng.uniform(np.finfo(float).eps, 5, size=args.scans)
+        fields = {"scan_ids": np.array([f"scan_{i:04d}" for i in range(1, args.scans + 1)]),
+                  "split": split, "angles_deg": rng.uniform(-180, 180, size=(args.scans, 10)),
+                  "pull_mm": offsets[:, None] + 5 * np.arange(6)}
+        pcs_pool = None
+    else:
+        with np.load(source, allow_pickle=False) as data:
+            idx = np.sort(np.concatenate([
+                rng.choice(np.flatnonzero(data["split"] == s), size=quotas[s], replace=False) for s in SPLITS
+            ]))
+            fields = {k: data[k][idx] for k in ("scan_ids", "split", "angles_deg", "pull_mm")}
+            if np.any(fields["pull_mm"][:, -1] <= 30):
+                raise ValueError("Expected exactly one command above 30 mm per route")
+            fields["pull_mm"] = fields["pull_mm"][:, :6].copy()
+            pcs_pool = tuple(data[k][idx, :6] for k in ("positions_mm", "disk_axes",
+                                                        "tension_n", "residual_norm"))
+    fields["anchor_pull_mm"] = fields["pull_mm"][:, 0].copy()
     pulls = fields["pull_mm"]
     n, steps = pulls.shape
     if not np.all((pulls > 0) & (pulls <= 30)) or not np.allclose(np.diff(pulls, axis=1), 5):
@@ -133,7 +146,8 @@ def main():
         np.testing.assert_allclose(xyz[:, :, 0], 0, atol=1e-9)
         info = metadata | {"simulator": sim}
         if sim == "pcs":
-            np.testing.assert_allclose(xyz, pcs_pool[0], atol=1e-5, rtol=0)
+            if pcs_pool is not None:
+                np.testing.assert_allclose(xyz, pcs_pool[0], atol=1e-5, rtol=0)
             info["implementation"] = "Python equivalent of original MATLAB Energy Elastic"
             diagnostic_key = "residual_norm"
         else:

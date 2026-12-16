@@ -181,4 +181,4 @@
 | MuJoCo | Timer | 2.998 / 2.212 → 2.710 / 2.146 | 11.467 / 9.244 → 11.976 / 9.701 | 5.175 / 3.422 → 6.714 / 4.519 | 25.206 / 17.022 → 27.620 / 18.167 |
 | MuJoCo | iTransformer | 2.689 / 2.059 → 2.759 / 2.150 | 13.805 / 10.438 → 13.476 / 10.672 | 6.551 / 4.313 → 6.840 / 4.476 | 28.406 / 18.847 → 30.286 / 20.038 |
 
-仿真入口：`energy_elastic_pcs/`、`six_strain_cosserat/`、`mujoco/`。数据：`simulation_datasets/`、`experiment_0429/`。训练和评估命令见 [Method1](Method1/README.md)、[Method2](Method2/README.md)；旧实验见[历史归档](docs/previous_results.md)。
+仿真入口位于 `energy_elastic_pcs/`、`six_strain_cosserat/` 和 `mujoco/`。仿真数据见[数据目录](simulation_datasets/README.md)，0429 实测见 [experiment_0429](experiment_0429/README.md)。训练和评估命令见 [Method1](Method1/README.md) 和 [Method2](Method2/README.md)，旧实验见[历史归档](docs/previous_results.md)。

@@ -12,6 +12,7 @@ Method3/**/*.pt
 Method3/**/*.npz
 results/**/*.npz
 simulation_datasets/**/*.npz
+!simulation_datasets/cross_mujoco/*/scans.npz
 energy_elastic_pcs/data/
 energy_elastic_pcs/random_offset_*/
 /mujoco/random_offset_100k/trajectories.npz
