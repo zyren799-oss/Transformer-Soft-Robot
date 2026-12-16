@@ -48,6 +48,8 @@ MLP-A 的隐藏层宽度为 `128 / 64 / 128 / 32 / 16`，MLP-B 的五层宽度�
 
 完整十盘和末端表格、坐标 RMSE、迁移差值区间及英文 Results 段落见 [结果文档](docs/cross_mujoco/README.md)和 [Word 版](docs/cross_mujoco/MuJoCo_Transfer_Results.docx)。数值可下载为 [36 组汇总 CSV](docs/cross_mujoco/summary.csv)和 [108 次逐种子 CSV](docs/cross_mujoco/per_seed.csv)。
 
+108 个模型的训练权重、训练参数和逐样本预测见[共同 MuJoCo 实验归档](results/cross_mujoco/README.md)。
+
 ## 历史实验说明
 
 下方各自仿真留出集、0429 实测和历史共同 MuJoCo 测试引自原实验记录。各自仿真留出集主表比较三种方法，Method3 与 Method2 的 0429 对照见 [Method3 结果](Method3/README.md)。

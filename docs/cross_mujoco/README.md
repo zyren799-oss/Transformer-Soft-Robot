@@ -78,3 +78,4 @@ We evaluated frozen checkpoints from three training simulators on the same 100 h
 | [summary.csv](summary.csv) | 36 个配置的十盘和末端 Mean、坐标 RMSE、种子范围及迁移差值区间 |
 | [per_seed.csv](per_seed.csv) | 108 个 MuJoCo 评估的逐种子 Mean、坐标 RMSE 和 P90 |
 | [共享仿真数据](../../simulation_datasets/cross_mujoco/README.md) | 三套配对扫描、配置元数据及校验值 |
+| [实验归档](../../results/cross_mujoco/README.md) | 108 个模型权重、各次训练参数和逐样本预测 |

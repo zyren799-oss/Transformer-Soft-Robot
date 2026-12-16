@@ -1,0 +1,5714 @@
+{
+  "protocol": "Frozen prediction against identical held-out MuJoCo target shapes",
+  "dataset": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+  "dataset_sha256": "0f1576a0ff24733d26c2aa5523907ca1589b4a58161454a44ef764f83b5271de",
+  "targets": 100,
+  "test_routes": 20,
+  "copy_previous": {
+    "all_ten": {
+      "mean_mm": 9.506625175476074,
+      "p90_mm": 22.396114349365234,
+      "coordinate_rmse_mm": 7.2497944831848145
+    },
+    "middle_nine": {
+      "mean_mm": 8.277844429016113,
+      "p90_mm": 19.47113037109375,
+      "coordinate_rmse_mm": 6.2892560958862305
+    },
+    "tip": {
+      "mean_mm": 20.565662384033203,
+      "p90_mm": 30.867712020874023,
+      "coordinate_rmse_mm": 13.023151397705078
+    }
+  },
+  "models": {
+    "Method1_mujoco_itransformer_seed42": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "itransformer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/itransformer/42/itransformer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.4147987365722656,
+          "p90_mm": 4.776946067810059
+        },
+        "middle_nine": {
+          "mean_mm": 2.077091932296753,
+          "p90_mm": 4.106202125549316
+        },
+        "tip": {
+          "mean_mm": 5.454158782958984,
+          "p90_mm": 8.765259742736816
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.4147987365722656,
+          "p90_mm": 4.776946067810059,
+          "coordinate_rmse_mm": 1.768760085105896
+        },
+        "middle_nine": {
+          "mean_mm": 2.077091932296753,
+          "p90_mm": 4.106202125549316,
+          "coordinate_rmse_mm": 1.4483907222747803
+        },
+        "tip": {
+          "mean_mm": 5.454158782958984,
+          "p90_mm": 8.765259742736816,
+          "coordinate_rmse_mm": 3.5220162868499756
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -7.091827392578125,
+        "route_bootstrap_95_mm": [
+          -8.606322137236596,
+          -5.47616315805912
+        ]
+      }
+    },
+    "Method1_mujoco_itransformer_seed43": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "itransformer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/itransformer/43/itransformer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.539982557296753,
+          "p90_mm": 4.903968334197998
+        },
+        "middle_nine": {
+          "mean_mm": 2.1513636112213135,
+          "p90_mm": 4.0627336502075195
+        },
+        "tip": {
+          "mean_mm": 6.037552356719971,
+          "p90_mm": 9.45001220703125
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.539982557296753,
+          "p90_mm": 4.903968334197998,
+          "coordinate_rmse_mm": 1.9099200963974
+        },
+        "middle_nine": {
+          "mean_mm": 2.1513636112213135,
+          "p90_mm": 4.0627336502075195,
+          "coordinate_rmse_mm": 1.501354455947876
+        },
+        "tip": {
+          "mean_mm": 6.037552356719971,
+          "p90_mm": 9.45001220703125,
+          "coordinate_rmse_mm": 4.023849010467529
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.966643810272217,
+        "route_bootstrap_95_mm": [
+          -8.470120571136475,
+          -5.368880677300506
+        ]
+      }
+    },
+    "Method1_mujoco_itransformer_seed44": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "itransformer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/itransformer/44/itransformer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.6097123622894287,
+          "p90_mm": 5.471774578094482
+        },
+        "middle_nine": {
+          "mean_mm": 2.2180135250091553,
+          "p90_mm": 4.686252593994141
+        },
+        "tip": {
+          "mean_mm": 6.135002613067627,
+          "p90_mm": 10.909577369689941
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.6097123622894287,
+          "p90_mm": 5.471774578094482,
+          "coordinate_rmse_mm": 1.9962725639343262
+        },
+        "middle_nine": {
+          "mean_mm": 2.2180135250091553,
+          "p90_mm": 4.686252593994141,
+          "coordinate_rmse_mm": 1.613724946975708
+        },
+        "tip": {
+          "mean_mm": 6.135002613067627,
+          "p90_mm": 10.909577369689941,
+          "coordinate_rmse_mm": 4.051427841186523
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.896913528442383,
+        "route_bootstrap_95_mm": [
+          -8.41439942608215,
+          -5.274750792611391
+        ]
+      }
+    },
+    "Method1_mujoco_mlp_5layer_128_64_128_32_16_seed42": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/mlp_5layer_128_64_128_32_16/42/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 9.41755485534668,
+          "p90_mm": 17.203155517578125
+        },
+        "middle_nine": {
+          "mean_mm": 8.316710472106934,
+          "p90_mm": 14.963266372680664
+        },
+        "tip": {
+          "mean_mm": 19.325153350830078,
+          "p90_mm": 35.74481201171875
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 9.41755485534668,
+          "p90_mm": 17.203155517578125,
+          "coordinate_rmse_mm": 6.721620082855225
+        },
+        "middle_nine": {
+          "mean_mm": 8.316710472106934,
+          "p90_mm": 14.963266372680664,
+          "coordinate_rmse_mm": 5.6383376121521
+        },
+        "tip": {
+          "mean_mm": 19.325153350830078,
+          "p90_mm": 35.74481201171875,
+          "coordinate_rmse_mm": 12.871830940246582
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -0.08907116949558258,
+        "route_bootstrap_95_mm": [
+          -2.0346125481799247,
+          1.8651094670332966
+        ]
+      }
+    },
+    "Method1_mujoco_mlp_5layer_128_64_128_32_16_seed43": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/mlp_5layer_128_64_128_32_16/43/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.767293930053711,
+          "p90_mm": 13.903335571289062
+        },
+        "middle_nine": {
+          "mean_mm": 6.9022297859191895,
+          "p90_mm": 12.1934232711792
+        },
+        "tip": {
+          "mean_mm": 15.552868843078613,
+          "p90_mm": 27.466339111328125
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.767293930053711,
+          "p90_mm": 13.903335571289062,
+          "coordinate_rmse_mm": 5.386307239532471
+        },
+        "middle_nine": {
+          "mean_mm": 6.9022297859191895,
+          "p90_mm": 12.1934232711792,
+          "coordinate_rmse_mm": 4.5779948234558105
+        },
+        "tip": {
+          "mean_mm": 15.552868843078613,
+          "p90_mm": 27.466339111328125,
+          "coordinate_rmse_mm": 10.07475757598877
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.7393323183059692,
+        "route_bootstrap_95_mm": [
+          -3.590963005789788,
+          0.23360072709782953
+        ]
+      }
+    },
+    "Method1_mujoco_mlp_5layer_128_64_128_32_16_seed44": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/mlp_5layer_128_64_128_32_16/44/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.059491157531738,
+          "p90_mm": 14.543220520019531
+        },
+        "middle_nine": {
+          "mean_mm": 7.288031578063965,
+          "p90_mm": 12.745200157165527
+        },
+        "tip": {
+          "mean_mm": 15.0026216506958,
+          "p90_mm": 27.753395080566406
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.059491157531738,
+          "p90_mm": 14.543220520019531,
+          "coordinate_rmse_mm": 5.5677080154418945
+        },
+        "middle_nine": {
+          "mean_mm": 7.288031578063965,
+          "p90_mm": 12.745200157165527,
+          "coordinate_rmse_mm": 4.82552433013916
+        },
+        "tip": {
+          "mean_mm": 15.0026216506958,
+          "p90_mm": 27.753395080566406,
+          "coordinate_rmse_mm": 10.021105766296387
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.4471352100372314,
+        "route_bootstrap_95_mm": [
+          -3.4090498255714774,
+          0.6356990753670102
+        ]
+      }
+    },
+    "Method1_mujoco_mlp_5layer_w32_seed42": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "mlp_5layer_w32",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/mlp_5layer_w32/42/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 12.560873031616211,
+          "p90_mm": 24.237653732299805
+        },
+        "middle_nine": {
+          "mean_mm": 11.066962242126465,
+          "p90_mm": 20.806562423706055
+        },
+        "tip": {
+          "mean_mm": 26.006078720092773,
+          "p90_mm": 42.10483932495117
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 12.560873031616211,
+          "p90_mm": 24.237653732299805,
+          "coordinate_rmse_mm": 8.906134605407715
+        },
+        "middle_nine": {
+          "mean_mm": 11.066962242126465,
+          "p90_mm": 20.806562423706055,
+          "coordinate_rmse_mm": 7.619288921356201
+        },
+        "tip": {
+          "mean_mm": 26.006078720092773,
+          "p90_mm": 42.10483932495117,
+          "coordinate_rmse_mm": 16.453275680541992
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 3.0542469024658203,
+        "route_bootstrap_95_mm": [
+          0.7160681016771123,
+          5.394665520804933
+        ]
+      }
+    },
+    "Method1_mujoco_mlp_5layer_w32_seed43": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "mlp_5layer_w32",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/mlp_5layer_w32/43/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 12.810442924499512,
+          "p90_mm": 25.15178680419922
+        },
+        "middle_nine": {
+          "mean_mm": 11.2147798538208,
+          "p90_mm": 22.137094497680664
+        },
+        "tip": {
+          "mean_mm": 27.171428680419922,
+          "p90_mm": 44.896629333496094
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 12.810442924499512,
+          "p90_mm": 25.15178680419922,
+          "coordinate_rmse_mm": 9.216567993164062
+        },
+        "middle_nine": {
+          "mean_mm": 11.2147798538208,
+          "p90_mm": 22.137094497680664,
+          "coordinate_rmse_mm": 7.779253959655762
+        },
+        "tip": {
+          "mean_mm": 27.171428680419922,
+          "p90_mm": 44.896629333496094,
+          "coordinate_rmse_mm": 17.458524703979492
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 3.3038177490234375,
+        "route_bootstrap_95_mm": [
+          0.9211609474443831,
+          5.764331279411912
+        ]
+      }
+    },
+    "Method1_mujoco_mlp_5layer_w32_seed44": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "mlp_5layer_w32",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/mlp_5layer_w32/44/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 11.483266830444336,
+          "p90_mm": 22.390892028808594
+        },
+        "middle_nine": {
+          "mean_mm": 10.30496597290039,
+          "p90_mm": 19.166553497314453
+        },
+        "tip": {
+          "mean_mm": 22.087970733642578,
+          "p90_mm": 37.21875
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.483266830444336,
+          "p90_mm": 22.390892028808594,
+          "coordinate_rmse_mm": 8.101003646850586
+        },
+        "middle_nine": {
+          "mean_mm": 10.30496597290039,
+          "p90_mm": 19.166553497314453,
+          "coordinate_rmse_mm": 7.058905124664307
+        },
+        "tip": {
+          "mean_mm": 22.087970733642578,
+          "p90_mm": 37.21875,
+          "coordinate_rmse_mm": 14.415595054626465
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.9766404628753662,
+        "route_bootstrap_95_mm": [
+          -0.30205803059786557,
+          4.325497950755059
+        ]
+      }
+    },
+    "Method1_mujoco_timer_seed42": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "timer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/timer/42/timer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.722146987915039,
+          "p90_mm": 5.519882678985596
+        },
+        "middle_nine": {
+          "mean_mm": 2.3508806228637695,
+          "p90_mm": 4.601902961730957
+        },
+        "tip": {
+          "mean_mm": 6.063542366027832,
+          "p90_mm": 9.452864646911621
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.722146987915039,
+          "p90_mm": 5.519882678985596,
+          "coordinate_rmse_mm": 2.0271389484405518
+        },
+        "middle_nine": {
+          "mean_mm": 2.3508806228637695,
+          "p90_mm": 4.601902961730957,
+          "coordinate_rmse_mm": 1.6975297927856445
+        },
+        "tip": {
+          "mean_mm": 6.063542366027832,
+          "p90_mm": 9.452864646911621,
+          "coordinate_rmse_mm": 3.8933868408203125
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.784479141235352,
+        "route_bootstrap_95_mm": [
+          -8.315256646558641,
+          -5.150931248888374
+        ]
+      }
+    },
+    "Method1_mujoco_timer_seed43": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "timer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/timer/43/timer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.682831048965454,
+          "p90_mm": 5.8113861083984375
+        },
+        "middle_nine": {
+          "mean_mm": 2.291396141052246,
+          "p90_mm": 4.809848308563232
+        },
+        "tip": {
+          "mean_mm": 6.205742835998535,
+          "p90_mm": 10.402486801147461
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.682831048965454,
+          "p90_mm": 5.8113861083984375,
+          "coordinate_rmse_mm": 2.0652997493743896
+        },
+        "middle_nine": {
+          "mean_mm": 2.291396141052246,
+          "p90_mm": 4.809848308563232,
+          "coordinate_rmse_mm": 1.7112224102020264
+        },
+        "tip": {
+          "mean_mm": 6.205742835998535,
+          "p90_mm": 10.402486801147461,
+          "coordinate_rmse_mm": 4.037337779998779
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.823795795440674,
+        "route_bootstrap_95_mm": [
+          -8.36320950828027,
+          -5.1891922644115995
+        ]
+      }
+    },
+    "Method1_mujoco_timer_seed44": {
+      "method": "Method1",
+      "source": "mujoco",
+      "model": "timer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/mujoco/timer/44/timer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.7144739627838135,
+          "p90_mm": 5.550675868988037
+        },
+        "middle_nine": {
+          "mean_mm": 2.3459436893463135,
+          "p90_mm": 4.653370380401611
+        },
+        "tip": {
+          "mean_mm": 6.031243801116943,
+          "p90_mm": 10.323853492736816
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.7144739627838135,
+          "p90_mm": 5.550675868988037,
+          "coordinate_rmse_mm": 2.0454752445220947
+        },
+        "middle_nine": {
+          "mean_mm": 2.3459436893463135,
+          "p90_mm": 4.653370380401611,
+          "coordinate_rmse_mm": 1.7042557001113892
+        },
+        "tip": {
+          "mean_mm": 6.031243801116943,
+          "p90_mm": 10.323853492736816,
+          "coordinate_rmse_mm": 3.9622342586517334
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.7921528816223145,
+        "route_bootstrap_95_mm": [
+          -8.348607011653483,
+          -5.141362932615913
+        ]
+      }
+    },
+    "Method1_pcs_itransformer_seed42": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "itransformer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/itransformer/42/itransformer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.699662685394287,
+          "p90_mm": 5.382386207580566
+        },
+        "middle_nine": {
+          "mean_mm": 2.3207361698150635,
+          "p90_mm": 4.584665298461914
+        },
+        "tip": {
+          "mean_mm": 6.1099982261657715,
+          "p90_mm": 9.684443473815918
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.297463893890381,
+          "p90_mm": 4.380113124847412,
+          "coordinate_rmse_mm": 1.613034963607788
+        },
+        "middle_nine": {
+          "mean_mm": 2.028168201446533,
+          "p90_mm": 3.7236440181732178,
+          "coordinate_rmse_mm": 1.3787152767181396
+        },
+        "tip": {
+          "mean_mm": 4.721125602722168,
+          "p90_mm": 7.617900371551514,
+          "coordinate_rmse_mm": 2.985149621963501
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -7.209161758422852,
+        "route_bootstrap_95_mm": [
+          -8.761053491618483,
+          -5.535809799719603
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.11733470112085342,
+        "route_bootstrap_95_mm": [
+          -0.24497723240102642,
+          0.004064009077381256
+        ]
+      }
+    },
+    "Method1_pcs_itransformer_seed43": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "itransformer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/itransformer/43/itransformer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 3.0046744346618652,
+          "p90_mm": 6.06718635559082
+        },
+        "middle_nine": {
+          "mean_mm": 2.538994073867798,
+          "p90_mm": 5.049495220184326
+        },
+        "tip": {
+          "mean_mm": 7.195795059204102,
+          "p90_mm": 11.974568367004395
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.5552496910095215,
+          "p90_mm": 4.92694091796875,
+          "coordinate_rmse_mm": 1.808569312095642
+        },
+        "middle_nine": {
+          "mean_mm": 2.2225334644317627,
+          "p90_mm": 4.093811511993408,
+          "coordinate_rmse_mm": 1.504534125328064
+        },
+        "tip": {
+          "mean_mm": 5.54969596862793,
+          "p90_mm": 9.133004188537598,
+          "coordinate_rmse_mm": 3.5123536586761475
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.9513773918151855,
+        "route_bootstrap_95_mm": [
+          -8.473326584339143,
+          -5.328251644272357
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.015267017297446728,
+        "route_bootstrap_95_mm": [
+          -0.1304424229178112,
+          0.16134707886737304
+        ]
+      }
+    },
+    "Method1_pcs_itransformer_seed44": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "itransformer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/itransformer/44/itransformer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.892422914505005,
+          "p90_mm": 6.06151008605957
+        },
+        "middle_nine": {
+          "mean_mm": 2.437572717666626,
+          "p90_mm": 5.077714920043945
+        },
+        "tip": {
+          "mean_mm": 6.9860734939575195,
+          "p90_mm": 12.042486190795898
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.3788158893585205,
+          "p90_mm": 4.988194465637207,
+          "coordinate_rmse_mm": 1.7469736337661743
+        },
+        "middle_nine": {
+          "mean_mm": 2.042797565460205,
+          "p90_mm": 4.087643146514893,
+          "coordinate_rmse_mm": 1.4473719596862793
+        },
+        "tip": {
+          "mean_mm": 5.402978420257568,
+          "p90_mm": 8.791048049926758,
+          "coordinate_rmse_mm": 3.415435314178467
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -7.127811431884766,
+        "route_bootstrap_95_mm": [
+          -8.685447852090002,
+          -5.458566478621216
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.23089677095413208,
+        "route_bootstrap_95_mm": [
+          -0.35385892599844376,
+          -0.10512097539869143
+        ]
+      }
+    },
+    "Method1_pcs_mlp_5layer_128_64_128_32_16_seed42": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/mlp_5layer_128_64_128_32_16/42/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 10.338008880615234,
+          "p90_mm": 19.559249877929688
+        },
+        "middle_nine": {
+          "mean_mm": 9.185041427612305,
+          "p90_mm": 16.63735580444336
+        },
+        "tip": {
+          "mean_mm": 20.7147216796875,
+          "p90_mm": 40.00049591064453
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 9.298480033874512,
+          "p90_mm": 17.06569480895996,
+          "coordinate_rmse_mm": 6.5139546394348145
+        },
+        "middle_nine": {
+          "mean_mm": 8.333389282226562,
+          "p90_mm": 15.04345703125,
+          "coordinate_rmse_mm": 5.597198009490967
+        },
+        "tip": {
+          "mean_mm": 17.98428726196289,
+          "p90_mm": 33.39857864379883,
+          "coordinate_rmse_mm": 11.931404113769531
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -0.20814642310142517,
+        "route_bootstrap_95_mm": [
+          -2.217516437873244,
+          1.8116713157072661
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.1190752387046814,
+        "route_bootstrap_95_mm": [
+          -0.32589640736090947,
+          0.09308832775597684
+        ]
+      }
+    },
+    "Method1_pcs_mlp_5layer_128_64_128_32_16_seed43": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/mlp_5layer_128_64_128_32_16/43/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.745362281799316,
+          "p90_mm": 13.99544906616211
+        },
+        "middle_nine": {
+          "mean_mm": 6.83635950088501,
+          "p90_mm": 12.460206031799316
+        },
+        "tip": {
+          "mean_mm": 15.926383018493652,
+          "p90_mm": 27.81720542907715
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.160953998565674,
+          "p90_mm": 12.777971267700195,
+          "coordinate_rmse_mm": 4.882041931152344
+        },
+        "middle_nine": {
+          "mean_mm": 6.410630226135254,
+          "p90_mm": 11.322968482971191,
+          "coordinate_rmse_mm": 4.211692810058594
+        },
+        "tip": {
+          "mean_mm": 13.913866996765137,
+          "p90_mm": 23.526508331298828,
+          "coordinate_rmse_mm": 8.871195793151855
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -2.345672130584717,
+        "route_bootstrap_95_mm": [
+          -4.271277195189148,
+          -0.26534257906302827
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.6063400506973267,
+        "route_bootstrap_95_mm": [
+          -1.0027381121441723,
+          -0.2544369031623937
+        ]
+      }
+    },
+    "Method1_pcs_mlp_5layer_128_64_128_32_16_seed44": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/mlp_5layer_128_64_128_32_16/44/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.475482940673828,
+          "p90_mm": 15.3923921585083
+        },
+        "middle_nine": {
+          "mean_mm": 7.460017204284668,
+          "p90_mm": 13.553913116455078
+        },
+        "tip": {
+          "mean_mm": 17.61467933654785,
+          "p90_mm": 31.211124420166016
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.721447467803955,
+          "p90_mm": 14.15762710571289,
+          "coordinate_rmse_mm": 5.391849994659424
+        },
+        "middle_nine": {
+          "mean_mm": 6.844898223876953,
+          "p90_mm": 12.162688255310059,
+          "coordinate_rmse_mm": 4.548974514007568
+        },
+        "tip": {
+          "mean_mm": 15.610390663146973,
+          "p90_mm": 27.5033016204834,
+          "coordinate_rmse_mm": 10.221640586853027
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.7851784229278564,
+        "route_bootstrap_95_mm": [
+          -3.763376546289772,
+          0.3342399788685143
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.3380434513092041,
+        "route_bootstrap_95_mm": [
+          -0.5904228570796549,
+          -0.08046380847226832
+        ]
+      }
+    },
+    "Method1_pcs_mlp_5layer_w32_seed42": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "mlp_5layer_w32",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/mlp_5layer_w32/42/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 12.555898666381836,
+          "p90_mm": 25.445425033569336
+        },
+        "middle_nine": {
+          "mean_mm": 10.773117065429688,
+          "p90_mm": 20.682416915893555
+        },
+        "tip": {
+          "mean_mm": 28.600933074951172,
+          "p90_mm": 42.33494567871094
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.294230461120605,
+          "p90_mm": 22.46702766418457,
+          "coordinate_rmse_mm": 8.186049461364746
+        },
+        "middle_nine": {
+          "mean_mm": 9.703311920166016,
+          "p90_mm": 18.633817672729492,
+          "coordinate_rmse_mm": 6.776103973388672
+        },
+        "tip": {
+          "mean_mm": 25.612503051757812,
+          "p90_mm": 39.685672760009766,
+          "coordinate_rmse_mm": 16.02728271484375
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.787604570388794,
+        "route_bootstrap_95_mm": [
+          -0.4714148975536226,
+          4.080016304917633
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -1.2666425704956055,
+        "route_bootstrap_95_mm": [
+          -2.036335177306086,
+          -0.673574413549155
+        ]
+      }
+    },
+    "Method1_pcs_mlp_5layer_w32_seed43": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "mlp_5layer_w32",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/mlp_5layer_w32/43/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 13.214957237243652,
+          "p90_mm": 24.631742477416992
+        },
+        "middle_nine": {
+          "mean_mm": 11.39630126953125,
+          "p90_mm": 20.70066261291504
+        },
+        "tip": {
+          "mean_mm": 29.582857131958008,
+          "p90_mm": 46.59183883666992
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.997676849365234,
+          "p90_mm": 21.742475509643555,
+          "coordinate_rmse_mm": 8.42636489868164
+        },
+        "middle_nine": {
+          "mean_mm": 10.44365406036377,
+          "p90_mm": 19.00203514099121,
+          "coordinate_rmse_mm": 6.978687763214111
+        },
+        "tip": {
+          "mean_mm": 25.983871459960938,
+          "p90_mm": 41.91243362426758,
+          "coordinate_rmse_mm": 16.483858108520508
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 2.4910502433776855,
+        "route_bootstrap_95_mm": [
+          0.3422733619324863,
+          4.667737502854315
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.8127678036689758,
+        "route_bootstrap_95_mm": [
+          -1.5469246309981681,
+          -0.0826908747387497
+        ]
+      }
+    },
+    "Method1_pcs_mlp_5layer_w32_seed44": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "mlp_5layer_w32",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/mlp_5layer_w32/44/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 12.444716453552246,
+          "p90_mm": 24.054821014404297
+        },
+        "middle_nine": {
+          "mean_mm": 10.753609657287598,
+          "p90_mm": 20.0561466217041
+        },
+        "tip": {
+          "mean_mm": 27.664688110351562,
+          "p90_mm": 46.67643737792969
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.662976264953613,
+          "p90_mm": 21.601341247558594,
+          "coordinate_rmse_mm": 8.205177307128906
+        },
+        "middle_nine": {
+          "mean_mm": 10.220681190490723,
+          "p90_mm": 18.631885528564453,
+          "coordinate_rmse_mm": 6.892289161682129
+        },
+        "tip": {
+          "mean_mm": 24.643634796142578,
+          "p90_mm": 41.92776107788086,
+          "coordinate_rmse_mm": 15.675347328186035
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 2.15635085105896,
+        "route_bootstrap_95_mm": [
+          -0.11855018810788166,
+          4.551857904370874
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.17971034348011017,
+        "route_bootstrap_95_mm": [
+          -0.6454471374824643,
+          0.8753894082270562
+        ]
+      }
+    },
+    "Method1_pcs_timer_seed42": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "timer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/timer/42/timer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.99399471282959,
+          "p90_mm": 6.275322914123535
+        },
+        "middle_nine": {
+          "mean_mm": 2.548548460006714,
+          "p90_mm": 5.257253170013428
+        },
+        "tip": {
+          "mean_mm": 7.003012657165527,
+          "p90_mm": 11.930402755737305
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.5851407051086426,
+          "p90_mm": 5.131924152374268,
+          "coordinate_rmse_mm": 1.8744227886199951
+        },
+        "middle_nine": {
+          "mean_mm": 2.277362585067749,
+          "p90_mm": 4.400242805480957,
+          "coordinate_rmse_mm": 1.6188116073608398
+        },
+        "tip": {
+          "mean_mm": 5.355145454406738,
+          "p90_mm": 8.373588562011719,
+          "coordinate_rmse_mm": 3.398477554321289
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.921485424041748,
+        "route_bootstrap_95_mm": [
+          -8.47643301587552,
+          -5.267015165619552
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.13700619339942932,
+        "route_bootstrap_95_mm": [
+          -0.22489448969764636,
+          -0.05022180895518978
+        ]
+      }
+    },
+    "Method1_pcs_timer_seed43": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "timer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/timer/43/timer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 3.032402753829956,
+          "p90_mm": 6.380739688873291
+        },
+        "middle_nine": {
+          "mean_mm": 2.5973377227783203,
+          "p90_mm": 5.519107818603516
+        },
+        "tip": {
+          "mean_mm": 6.947988510131836,
+          "p90_mm": 11.875724792480469
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.620994806289673,
+          "p90_mm": 5.428801536560059,
+          "coordinate_rmse_mm": 1.9037491083145142
+        },
+        "middle_nine": {
+          "mean_mm": 2.324493885040283,
+          "p90_mm": 4.571953296661377,
+          "coordinate_rmse_mm": 1.6700972318649292
+        },
+        "tip": {
+          "mean_mm": 5.289503574371338,
+          "p90_mm": 8.165553092956543,
+          "coordinate_rmse_mm": 3.337602138519287
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.885631084442139,
+        "route_bootstrap_95_mm": [
+          -8.466562103360891,
+          -5.196470467969776
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.06183595582842827,
+        "route_bootstrap_95_mm": [
+          -0.24584198057698084,
+          0.12148956745211031
+        ]
+      }
+    },
+    "Method1_pcs_timer_seed44": {
+      "method": "Method1",
+      "source": "pcs",
+      "model": "timer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/pcs/timer/44/timer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.9945216178894043,
+          "p90_mm": 6.276697158813477
+        },
+        "middle_nine": {
+          "mean_mm": 2.5329930782318115,
+          "p90_mm": 5.284501552581787
+        },
+        "tip": {
+          "mean_mm": 7.148277759552002,
+          "p90_mm": 11.70949935913086
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.5917279720306396,
+          "p90_mm": 5.293453693389893,
+          "coordinate_rmse_mm": 1.903723955154419
+        },
+        "middle_nine": {
+          "mean_mm": 2.271352767944336,
+          "p90_mm": 4.344764232635498,
+          "coordinate_rmse_mm": 1.6416583061218262
+        },
+        "tip": {
+          "mean_mm": 5.475103855133057,
+          "p90_mm": 8.571691513061523,
+          "coordinate_rmse_mm": 3.4621188640594482
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.914897918701172,
+        "route_bootstrap_95_mm": [
+          -8.481034928917884,
+          -5.243824971754104
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.12274593114852905,
+        "route_bootstrap_95_mm": [
+          -0.26678056788805404,
+          0.0191280725153628
+        ]
+      }
+    },
+    "Method1_six_strain_itransformer_seed42": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "itransformer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/itransformer/42/itransformer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.4602861404418945,
+          "p90_mm": 4.788275718688965
+        },
+        "middle_nine": {
+          "mean_mm": 2.120739698410034,
+          "p90_mm": 4.1442036628723145
+        },
+        "tip": {
+          "mean_mm": 5.516205310821533,
+          "p90_mm": 9.398082733154297
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.435228109359741,
+          "p90_mm": 4.650527000427246,
+          "coordinate_rmse_mm": 1.7699952125549316
+        },
+        "middle_nine": {
+          "mean_mm": 2.1130335330963135,
+          "p90_mm": 4.060668468475342,
+          "coordinate_rmse_mm": 1.460561752319336
+        },
+        "tip": {
+          "mean_mm": 5.334979057312012,
+          "p90_mm": 8.767292976379395,
+          "coordinate_rmse_mm": 3.48276686668396
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -7.0713982582092285,
+        "route_bootstrap_95_mm": [
+          -8.582795644119381,
+          -5.444865890026093
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.020429469645023346,
+        "route_bootstrap_95_mm": [
+          -0.03428627753828186,
+          0.07548524418345184
+        ]
+      }
+    },
+    "Method1_six_strain_itransformer_seed43": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "itransformer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/itransformer/43/itransformer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.487555742263794,
+          "p90_mm": 4.751291751861572
+        },
+        "middle_nine": {
+          "mean_mm": 2.096446990966797,
+          "p90_mm": 3.8907272815704346
+        },
+        "tip": {
+          "mean_mm": 6.007533550262451,
+          "p90_mm": 9.999909400939941
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.4462485313415527,
+          "p90_mm": 4.693877220153809,
+          "coordinate_rmse_mm": 1.873537302017212
+        },
+        "middle_nine": {
+          "mean_mm": 2.075962543487549,
+          "p90_mm": 3.7638370990753174,
+          "coordinate_rmse_mm": 1.4688475131988525
+        },
+        "tip": {
+          "mean_mm": 5.7788214683532715,
+          "p90_mm": 9.664436340332031,
+          "coordinate_rmse_mm": 3.960277557373047
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -7.060377597808838,
+        "route_bootstrap_95_mm": [
+          -8.56736279496178,
+          -5.444617698866874
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.09373404830694199,
+        "route_bootstrap_95_mm": [
+          -0.15556723824449,
+          -0.026467302569653847
+        ]
+      }
+    },
+    "Method1_six_strain_itransformer_seed44": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "itransformer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/itransformer/44/itransformer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.610727548599243,
+          "p90_mm": 5.446863174438477
+        },
+        "middle_nine": {
+          "mean_mm": 2.2293457984924316,
+          "p90_mm": 4.643187046051025
+        },
+        "tip": {
+          "mean_mm": 6.043160915374756,
+          "p90_mm": 10.077361106872559
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.555466890335083,
+          "p90_mm": 5.30289888381958,
+          "coordinate_rmse_mm": 1.9331676959991455
+        },
+        "middle_nine": {
+          "mean_mm": 2.186077117919922,
+          "p90_mm": 4.51426887512207,
+          "coordinate_rmse_mm": 1.5806128978729248
+        },
+        "tip": {
+          "mean_mm": 5.879972457885742,
+          "p90_mm": 9.743358612060547,
+          "coordinate_rmse_mm": 3.8582818508148193
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.951160430908203,
+        "route_bootstrap_95_mm": [
+          -8.482587557822466,
+          -5.297449063901789
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.05424586683511734,
+        "route_bootstrap_95_mm": [
+          -0.12281046675238758,
+          0.01227973482129163
+        ]
+      }
+    },
+    "Method1_six_strain_mlp_5layer_128_64_128_32_16_seed42": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/mlp_5layer_128_64_128_32_16/42/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 9.402369499206543,
+          "p90_mm": 17.57392692565918
+        },
+        "middle_nine": {
+          "mean_mm": 8.244889259338379,
+          "p90_mm": 15.110006332397461
+        },
+        "tip": {
+          "mean_mm": 19.81968879699707,
+          "p90_mm": 38.414188385009766
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 9.18013858795166,
+          "p90_mm": 17.048307418823242,
+          "coordinate_rmse_mm": 6.556274890899658
+        },
+        "middle_nine": {
+          "mean_mm": 8.080774307250977,
+          "p90_mm": 14.731039047241211,
+          "coordinate_rmse_mm": 5.457386493682861
+        },
+        "tip": {
+          "mean_mm": 19.074413299560547,
+          "p90_mm": 36.949440002441406,
+          "coordinate_rmse_mm": 12.720052719116211
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -0.32648807764053345,
+        "route_bootstrap_95_mm": [
+          -2.3066704383194443,
+          1.684759641699492
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.23741692304611206,
+        "route_bootstrap_95_mm": [
+          -0.44635101084876805,
+          -0.024241142381914122
+        ]
+      }
+    },
+    "Method1_six_strain_mlp_5layer_128_64_128_32_16_seed43": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/mlp_5layer_128_64_128_32_16/43/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.457977771759033,
+          "p90_mm": 13.094881057739258
+        },
+        "middle_nine": {
+          "mean_mm": 6.654097080230713,
+          "p90_mm": 11.416376113891602
+        },
+        "tip": {
+          "mean_mm": 14.692898750305176,
+          "p90_mm": 24.088035583496094
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.399288177490234,
+          "p90_mm": 13.0103759765625,
+          "coordinate_rmse_mm": 5.033727169036865
+        },
+        "middle_nine": {
+          "mean_mm": 6.63417911529541,
+          "p90_mm": 11.388421058654785,
+          "coordinate_rmse_mm": 4.359493732452393
+        },
+        "tip": {
+          "mean_mm": 14.285266876220703,
+          "p90_mm": 23.718769073486328,
+          "coordinate_rmse_mm": 9.073997497558594
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -2.1073381900787354,
+        "route_bootstrap_95_mm": [
+          -3.956953317109495,
+          -0.10232649457827264
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.3680058717727661,
+        "route_bootstrap_95_mm": [
+          -0.7297812070460059,
+          -0.037759998911060466
+        ]
+      }
+    },
+    "Method1_six_strain_mlp_5layer_128_64_128_32_16_seed44": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/mlp_5layer_128_64_128_32_16/44/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.443596839904785,
+          "p90_mm": 14.916341781616211
+        },
+        "middle_nine": {
+          "mean_mm": 7.535117149353027,
+          "p90_mm": 13.366218566894531
+        },
+        "tip": {
+          "mean_mm": 16.619918823242188,
+          "p90_mm": 28.796382904052734
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.355541229248047,
+          "p90_mm": 14.866814613342285,
+          "coordinate_rmse_mm": 5.785642623901367
+        },
+        "middle_nine": {
+          "mean_mm": 7.468552589416504,
+          "p90_mm": 13.076830863952637,
+          "coordinate_rmse_mm": 4.940606594085693
+        },
+        "tip": {
+          "mean_mm": 16.338438034057617,
+          "p90_mm": 27.799922943115234,
+          "coordinate_rmse_mm": 10.726147651672363
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.1510852575302124,
+        "route_bootstrap_95_mm": [
+          -3.06507940627262,
+          0.8776447097919876
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.29604998230934143,
+        "route_bootstrap_95_mm": [
+          0.0937538796444569,
+          0.5068172157119988
+        ]
+      }
+    },
+    "Method1_six_strain_mlp_5layer_w32_seed42": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "mlp_5layer_w32",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/mlp_5layer_w32/42/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 10.848549842834473,
+          "p90_mm": 21.93359375
+        },
+        "middle_nine": {
+          "mean_mm": 9.38726806640625,
+          "p90_mm": 17.24874496459961
+        },
+        "tip": {
+          "mean_mm": 24.000085830688477,
+          "p90_mm": 37.65678405761719
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 10.587796211242676,
+          "p90_mm": 21.289302825927734,
+          "coordinate_rmse_mm": 7.583965301513672
+        },
+        "middle_nine": {
+          "mean_mm": 9.14149284362793,
+          "p90_mm": 16.842533111572266,
+          "coordinate_rmse_mm": 6.271644115447998
+        },
+        "tip": {
+          "mean_mm": 23.604511260986328,
+          "p90_mm": 37.266666412353516,
+          "coordinate_rmse_mm": 14.871569633483887
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.0811697244644165,
+        "route_bootstrap_95_mm": [
+          -1.108783969976939,
+          3.3217273970106618
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -1.973077654838562,
+        "route_bootstrap_95_mm": [
+          -2.8175813048523852,
+          -1.2946757717081345
+        ]
+      }
+    },
+    "Method1_six_strain_mlp_5layer_w32_seed43": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "mlp_5layer_w32",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/mlp_5layer_w32/43/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 13.098941802978516,
+          "p90_mm": 25.07780647277832
+        },
+        "middle_nine": {
+          "mean_mm": 11.584554672241211,
+          "p90_mm": 22.042287826538086
+        },
+        "tip": {
+          "mean_mm": 26.728425979614258,
+          "p90_mm": 43.66109848022461
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 12.745920181274414,
+          "p90_mm": 24.670236587524414,
+          "coordinate_rmse_mm": 9.089188575744629
+        },
+        "middle_nine": {
+          "mean_mm": 11.23286247253418,
+          "p90_mm": 21.497650146484375,
+          "coordinate_rmse_mm": 7.7173075675964355
+        },
+        "tip": {
+          "mean_mm": 26.363431930541992,
+          "p90_mm": 43.62516403198242,
+          "coordinate_rmse_mm": 17.03296661376953
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 3.239292860031128,
+        "route_bootstrap_95_mm": [
+          0.9447294914933155,
+          5.589765058008022
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.0645252987742424,
+        "route_bootstrap_95_mm": [
+          -0.46578675813216247,
+          0.3360569033209467
+        ]
+      }
+    },
+    "Method1_six_strain_mlp_5layer_w32_seed44": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "mlp_5layer_w32",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/mlp_5layer_w32/44/mlp.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 11.669748306274414,
+          "p90_mm": 23.577438354492188
+        },
+        "middle_nine": {
+          "mean_mm": 10.20506763458252,
+          "p90_mm": 19.163875579833984
+        },
+        "tip": {
+          "mean_mm": 24.851869583129883,
+          "p90_mm": 37.981597900390625
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.458456993103027,
+          "p90_mm": 22.845996856689453,
+          "coordinate_rmse_mm": 8.181916236877441
+        },
+        "middle_nine": {
+          "mean_mm": 9.996740341186523,
+          "p90_mm": 18.7662410736084,
+          "coordinate_rmse_mm": 6.922849655151367
+        },
+        "tip": {
+          "mean_mm": 24.61389923095703,
+          "p90_mm": 38.51299285888672,
+          "coordinate_rmse_mm": 15.43065071105957
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.9518303871154785,
+        "route_bootstrap_95_mm": [
+          -0.3468797667901963,
+          4.36997558027692
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.02480997145175934,
+        "route_bootstrap_95_mm": [
+          -0.6699384567751548,
+          0.5620079701310022
+        ]
+      }
+    },
+    "Method1_six_strain_timer_seed42": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "timer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/timer/42/timer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.722160816192627,
+          "p90_mm": 5.546014785766602
+        },
+        "middle_nine": {
+          "mean_mm": 2.336817979812622,
+          "p90_mm": 4.703239917755127
+        },
+        "tip": {
+          "mean_mm": 6.190246105194092,
+          "p90_mm": 10.351594924926758
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.707718849182129,
+          "p90_mm": 5.49080753326416,
+          "coordinate_rmse_mm": 1.9971849918365479
+        },
+        "middle_nine": {
+          "mean_mm": 2.352515459060669,
+          "p90_mm": 4.644111156463623,
+          "coordinate_rmse_mm": 1.684400200843811
+        },
+        "tip": {
+          "mean_mm": 5.904547214508057,
+          "p90_mm": 9.55379867553711,
+          "coordinate_rmse_mm": 3.7884886264801025
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.798908233642578,
+        "route_bootstrap_95_mm": [
+          -8.33421424764395,
+          -5.164444537594914
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.01442805677652359,
+        "route_bootstrap_95_mm": [
+          -0.06185854640777688,
+          0.03852208015415813
+        ]
+      }
+    },
+    "Method1_six_strain_timer_seed43": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "timer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/timer/43/timer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.802999496459961,
+          "p90_mm": 5.984376907348633
+        },
+        "middle_nine": {
+          "mean_mm": 2.389763355255127,
+          "p90_mm": 4.9605255126953125
+        },
+        "tip": {
+          "mean_mm": 6.522122859954834,
+          "p90_mm": 10.756945610046387
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.76944637298584,
+          "p90_mm": 5.929341793060303,
+          "coordinate_rmse_mm": 2.102973222732544
+        },
+        "middle_nine": {
+          "mean_mm": 2.385605812072754,
+          "p90_mm": 4.811010360717773,
+          "coordinate_rmse_mm": 1.7482750415802002
+        },
+        "tip": {
+          "mean_mm": 6.224010467529297,
+          "p90_mm": 10.910820960998535,
+          "coordinate_rmse_mm": 4.088614463806152
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.737179756164551,
+        "route_bootstrap_95_mm": [
+          -8.317780628927052,
+          -5.060276936868207
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.08661539107561111,
+        "route_bootstrap_95_mm": [
+          0.0025762874404899783,
+          0.1754532026126981
+        ]
+      }
+    },
+    "Method1_six_strain_timer_seed44": {
+      "method": "Method1",
+      "source": "six_strain",
+      "model": "timer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method1/six_strain/timer/44/timer.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.691622257232666,
+          "p90_mm": 5.519791126251221
+        },
+        "middle_nine": {
+          "mean_mm": 2.3004989624023438,
+          "p90_mm": 4.643777370452881
+        },
+        "tip": {
+          "mean_mm": 6.211732387542725,
+          "p90_mm": 10.447606086730957
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.6588799953460693,
+          "p90_mm": 5.459747314453125,
+          "coordinate_rmse_mm": 1.9977500438690186
+        },
+        "middle_nine": {
+          "mean_mm": 2.3036539554595947,
+          "p90_mm": 4.550085544586182,
+          "coordinate_rmse_mm": 1.6696240901947021
+        },
+        "tip": {
+          "mean_mm": 5.855915069580078,
+          "p90_mm": 9.68999195098877,
+          "coordinate_rmse_mm": 3.8498375415802
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.847745895385742,
+        "route_bootstrap_95_mm": [
+          -8.384838886860758,
+          -5.195830191511662
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.05559371039271355,
+        "route_bootstrap_95_mm": [
+          -0.12284337850764859,
+          0.02005548228311816
+        ]
+      }
+    },
+    "Method2_mujoco_itransformer_seed42": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "itransformer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/itransformer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 10.837727546691895,
+          "p90_mm": 24.29117202758789,
+          "coordinate_rmse_mm": 8.56241512298584
+        },
+        "middle_nine": {
+          "mean_mm": 9.274565696716309,
+          "p90_mm": 19.66226577758789,
+          "coordinate_rmse_mm": 7.050253391265869
+        },
+        "tip": {
+          "mean_mm": 24.90619468688965,
+          "p90_mm": 45.024383544921875,
+          "coordinate_rmse_mm": 16.905471801757812
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 10.837727546691895,
+          "p90_mm": 24.29117202758789,
+          "coordinate_rmse_mm": 8.56241512298584
+        },
+        "middle_nine": {
+          "mean_mm": 9.274565696716309,
+          "p90_mm": 19.66226577758789,
+          "coordinate_rmse_mm": 7.050253391265869
+        },
+        "tip": {
+          "mean_mm": 24.90619468688965,
+          "p90_mm": 45.024383544921875,
+          "coordinate_rmse_mm": 16.905471801757812
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.331101894378662,
+        "route_bootstrap_95_mm": [
+          -1.1977000942230223,
+          3.9309129547327757
+        ]
+      }
+    },
+    "Method2_mujoco_itransformer_seed43": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "itransformer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/itransformer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 11.933148384094238,
+          "p90_mm": 23.611278533935547,
+          "coordinate_rmse_mm": 8.745768547058105
+        },
+        "middle_nine": {
+          "mean_mm": 10.534496307373047,
+          "p90_mm": 20.621904373168945,
+          "coordinate_rmse_mm": 7.542075157165527
+        },
+        "tip": {
+          "mean_mm": 24.521013259887695,
+          "p90_mm": 43.029823303222656,
+          "coordinate_rmse_mm": 15.904045104980469
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.933148384094238,
+          "p90_mm": 23.611278533935547,
+          "coordinate_rmse_mm": 8.745768547058105
+        },
+        "middle_nine": {
+          "mean_mm": 10.534496307373047,
+          "p90_mm": 20.621904373168945,
+          "coordinate_rmse_mm": 7.542075157165527
+        },
+        "tip": {
+          "mean_mm": 24.521013259887695,
+          "p90_mm": 43.029823303222656,
+          "coordinate_rmse_mm": 15.904045104980469
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 2.4265220165252686,
+        "route_bootstrap_95_mm": [
+          0.3000683460468427,
+          4.803188287305645
+        ]
+      }
+    },
+    "Method2_mujoco_itransformer_seed44": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "itransformer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/itransformer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 10.838671684265137,
+          "p90_mm": 22.539112091064453,
+          "coordinate_rmse_mm": 8.004449844360352
+        },
+        "middle_nine": {
+          "mean_mm": 9.554222106933594,
+          "p90_mm": 18.911441802978516,
+          "coordinate_rmse_mm": 6.881557941436768
+        },
+        "tip": {
+          "mean_mm": 22.398723602294922,
+          "p90_mm": 39.14739227294922,
+          "coordinate_rmse_mm": 14.646148681640625
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 10.838671684265137,
+          "p90_mm": 22.539112091064453,
+          "coordinate_rmse_mm": 8.004449844360352
+        },
+        "middle_nine": {
+          "mean_mm": 9.554222106933594,
+          "p90_mm": 18.911441802978516,
+          "coordinate_rmse_mm": 6.881557941436768
+        },
+        "tip": {
+          "mean_mm": 22.398723602294922,
+          "p90_mm": 39.14739227294922,
+          "coordinate_rmse_mm": 14.646148681640625
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.3320459127426147,
+        "route_bootstrap_95_mm": [
+          -0.6170045325234532,
+          3.356533989854157
+        ]
+      }
+    },
+    "Method2_mujoco_mlp_5layer_128_64_128_32_16_seed42": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/mlp_5layer_128_64_128_32_16/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 15.810710906982422,
+          "p90_mm": 33.89977264404297,
+          "coordinate_rmse_mm": 11.804137229919434
+        },
+        "middle_nine": {
+          "mean_mm": 14.043449401855469,
+          "p90_mm": 30.132381439208984,
+          "coordinate_rmse_mm": 10.383130073547363
+        },
+        "tip": {
+          "mean_mm": 31.716064453125,
+          "p90_mm": 54.1339111328125,
+          "coordinate_rmse_mm": 20.56920623779297
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 15.810710906982422,
+          "p90_mm": 33.89977264404297,
+          "coordinate_rmse_mm": 11.804137229919434
+        },
+        "middle_nine": {
+          "mean_mm": 14.043449401855469,
+          "p90_mm": 30.132381439208984,
+          "coordinate_rmse_mm": 10.383130073547363
+        },
+        "tip": {
+          "mean_mm": 31.716064453125,
+          "p90_mm": 54.1339111328125,
+          "coordinate_rmse_mm": 20.56920623779297
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 6.304086685180664,
+        "route_bootstrap_95_mm": [
+          3.952732102446258,
+          8.656841171242297
+        ]
+      }
+    },
+    "Method2_mujoco_mlp_5layer_128_64_128_32_16_seed43": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/mlp_5layer_128_64_128_32_16/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 15.588013648986816,
+          "p90_mm": 34.261749267578125,
+          "coordinate_rmse_mm": 11.670652389526367
+        },
+        "middle_nine": {
+          "mean_mm": 13.614785194396973,
+          "p90_mm": 29.873031616210938,
+          "coordinate_rmse_mm": 10.02511215209961
+        },
+        "tip": {
+          "mean_mm": 33.34706497192383,
+          "p90_mm": 53.63321304321289,
+          "coordinate_rmse_mm": 21.389612197875977
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 15.588013648986816,
+          "p90_mm": 34.261749267578125,
+          "coordinate_rmse_mm": 11.670652389526367
+        },
+        "middle_nine": {
+          "mean_mm": 13.614785194396973,
+          "p90_mm": 29.873031616210938,
+          "coordinate_rmse_mm": 10.02511215209961
+        },
+        "tip": {
+          "mean_mm": 33.34706497192383,
+          "p90_mm": 53.63321304321289,
+          "coordinate_rmse_mm": 21.389612197875977
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 6.081386089324951,
+        "route_bootstrap_95_mm": [
+          3.486408887962811,
+          8.82538051911164
+        ]
+      }
+    },
+    "Method2_mujoco_mlp_5layer_128_64_128_32_16_seed44": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/mlp_5layer_128_64_128_32_16/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 16.292627334594727,
+          "p90_mm": 32.5649528503418,
+          "coordinate_rmse_mm": 11.8911771774292
+        },
+        "middle_nine": {
+          "mean_mm": 14.295736312866211,
+          "p90_mm": 28.354475021362305,
+          "coordinate_rmse_mm": 10.224128723144531
+        },
+        "tip": {
+          "mean_mm": 34.26463317871094,
+          "p90_mm": 55.75738525390625,
+          "coordinate_rmse_mm": 21.7532958984375
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 16.292627334594727,
+          "p90_mm": 32.5649528503418,
+          "coordinate_rmse_mm": 11.8911771774292
+        },
+        "middle_nine": {
+          "mean_mm": 14.295736312866211,
+          "p90_mm": 28.354475021362305,
+          "coordinate_rmse_mm": 10.224128723144531
+        },
+        "tip": {
+          "mean_mm": 34.26463317871094,
+          "p90_mm": 55.75738525390625,
+          "coordinate_rmse_mm": 21.7532958984375
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 6.7860002517700195,
+        "route_bootstrap_95_mm": [
+          4.456081045916305,
+          8.94235737477243
+        ]
+      }
+    },
+    "Method2_mujoco_mlp_5layer_w32_seed42": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "mlp_5layer_w32",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/mlp_5layer_w32/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 17.502277374267578,
+          "p90_mm": 37.45498275756836,
+          "coordinate_rmse_mm": 13.430745124816895
+        },
+        "middle_nine": {
+          "mean_mm": 15.054051399230957,
+          "p90_mm": 30.370128631591797,
+          "coordinate_rmse_mm": 11.177693367004395
+        },
+        "tip": {
+          "mean_mm": 39.536312103271484,
+          "p90_mm": 72.20272827148438,
+          "coordinate_rmse_mm": 26.06495475769043
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 17.502277374267578,
+          "p90_mm": 37.45498275756836,
+          "coordinate_rmse_mm": 13.430745124816895
+        },
+        "middle_nine": {
+          "mean_mm": 15.054051399230957,
+          "p90_mm": 30.370128631591797,
+          "coordinate_rmse_mm": 11.177693367004395
+        },
+        "tip": {
+          "mean_mm": 39.536312103271484,
+          "p90_mm": 72.20272827148438,
+          "coordinate_rmse_mm": 26.06495475769043
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 7.995651721954346,
+        "route_bootstrap_95_mm": [
+          5.142605924589559,
+          10.95959612343926
+        ]
+      }
+    },
+    "Method2_mujoco_mlp_5layer_w32_seed43": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "mlp_5layer_w32",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/mlp_5layer_w32/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 20.199066162109375,
+          "p90_mm": 42.12098693847656,
+          "coordinate_rmse_mm": 15.532293319702148
+        },
+        "middle_nine": {
+          "mean_mm": 17.16074562072754,
+          "p90_mm": 35.376853942871094,
+          "coordinate_rmse_mm": 12.893492698669434
+        },
+        "tip": {
+          "mean_mm": 47.5439453125,
+          "p90_mm": 80.91313171386719,
+          "coordinate_rmse_mm": 30.27113914489746
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 20.199066162109375,
+          "p90_mm": 42.12098693847656,
+          "coordinate_rmse_mm": 15.532293319702148
+        },
+        "middle_nine": {
+          "mean_mm": 17.16074562072754,
+          "p90_mm": 35.376853942871094,
+          "coordinate_rmse_mm": 12.893492698669434
+        },
+        "tip": {
+          "mean_mm": 47.5439453125,
+          "p90_mm": 80.91313171386719,
+          "coordinate_rmse_mm": 30.27113914489746
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 10.692440032958984,
+        "route_bootstrap_95_mm": [
+          8.628941003330052,
+          12.900814644153229
+        ]
+      }
+    },
+    "Method2_mujoco_mlp_5layer_w32_seed44": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "mlp_5layer_w32",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/mlp_5layer_w32/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 18.376447677612305,
+          "p90_mm": 38.085086822509766,
+          "coordinate_rmse_mm": 14.061432838439941
+        },
+        "middle_nine": {
+          "mean_mm": 15.746607780456543,
+          "p90_mm": 32.38209533691406,
+          "coordinate_rmse_mm": 11.742647171020508
+        },
+        "tip": {
+          "mean_mm": 42.04500961303711,
+          "p90_mm": 71.869140625,
+          "coordinate_rmse_mm": 27.133575439453125
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 18.376447677612305,
+          "p90_mm": 38.085086822509766,
+          "coordinate_rmse_mm": 14.061432838439941
+        },
+        "middle_nine": {
+          "mean_mm": 15.746607780456543,
+          "p90_mm": 32.38209533691406,
+          "coordinate_rmse_mm": 11.742647171020508
+        },
+        "tip": {
+          "mean_mm": 42.04500961303711,
+          "p90_mm": 71.869140625,
+          "coordinate_rmse_mm": 27.133575439453125
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 8.86982250213623,
+        "route_bootstrap_95_mm": [
+          5.468997446157038,
+          12.615400802284478
+        ]
+      }
+    },
+    "Method2_mujoco_timer_seed42": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "timer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/timer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 10.796494483947754,
+          "p90_mm": 24.759559631347656,
+          "coordinate_rmse_mm": 8.481538772583008
+        },
+        "middle_nine": {
+          "mean_mm": 9.178568840026855,
+          "p90_mm": 19.30625343322754,
+          "coordinate_rmse_mm": 7.132818698883057
+        },
+        "tip": {
+          "mean_mm": 25.357831954956055,
+          "p90_mm": 41.564918518066406,
+          "coordinate_rmse_mm": 16.17006492614746
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 10.796494483947754,
+          "p90_mm": 24.759559631347656,
+          "coordinate_rmse_mm": 8.481538772583008
+        },
+        "middle_nine": {
+          "mean_mm": 9.178568840026855,
+          "p90_mm": 19.30625343322754,
+          "coordinate_rmse_mm": 7.132818698883057
+        },
+        "tip": {
+          "mean_mm": 25.357831954956055,
+          "p90_mm": 41.564918518066406,
+          "coordinate_rmse_mm": 16.17006492614746
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.2898690700531006,
+        "route_bootstrap_95_mm": [
+          -0.4154678148608655,
+          3.0050569357909263
+        ]
+      }
+    },
+    "Method2_mujoco_timer_seed43": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "timer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/timer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 11.985177993774414,
+          "p90_mm": 26.05963134765625,
+          "coordinate_rmse_mm": 9.351083755493164
+        },
+        "middle_nine": {
+          "mean_mm": 10.337652206420898,
+          "p90_mm": 23.005149841308594,
+          "coordinate_rmse_mm": 7.922151565551758
+        },
+        "tip": {
+          "mean_mm": 26.812910079956055,
+          "p90_mm": 47.60907745361328,
+          "coordinate_rmse_mm": 17.59497833251953
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.985177993774414,
+          "p90_mm": 26.05963134765625,
+          "coordinate_rmse_mm": 9.351083755493164
+        },
+        "middle_nine": {
+          "mean_mm": 10.337652206420898,
+          "p90_mm": 23.005149841308594,
+          "coordinate_rmse_mm": 7.922151565551758
+        },
+        "tip": {
+          "mean_mm": 26.812910079956055,
+          "p90_mm": 47.60907745361328,
+          "coordinate_rmse_mm": 17.59497833251953
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 2.4785513877868652,
+        "route_bootstrap_95_mm": [
+          0.2949392675124109,
+          4.806684885199181
+        ]
+      }
+    },
+    "Method2_mujoco_timer_seed44": {
+      "method": "Method2",
+      "source": "mujoco",
+      "model": "timer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/mujoco/timer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 11.260420799255371,
+          "p90_mm": 23.386743545532227,
+          "coordinate_rmse_mm": 8.864872932434082
+        },
+        "middle_nine": {
+          "mean_mm": 9.825653076171875,
+          "p90_mm": 20.29547119140625,
+          "coordinate_rmse_mm": 7.618134021759033
+        },
+        "tip": {
+          "mean_mm": 24.173320770263672,
+          "p90_mm": 44.198402404785156,
+          "coordinate_rmse_mm": 16.233793258666992
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.260420799255371,
+          "p90_mm": 23.386743545532227,
+          "coordinate_rmse_mm": 8.864872932434082
+        },
+        "middle_nine": {
+          "mean_mm": 9.825653076171875,
+          "p90_mm": 20.29547119140625,
+          "coordinate_rmse_mm": 7.618134021759033
+        },
+        "tip": {
+          "mean_mm": 24.173320770263672,
+          "p90_mm": 44.198402404785156,
+          "coordinate_rmse_mm": 16.233793258666992
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.7537946701049805,
+        "route_bootstrap_95_mm": [
+          -0.05587080188281831,
+          3.712146823136136
+        ]
+      }
+    },
+    "Method2_pcs_itransformer_seed42": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "itransformer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/itransformer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 13.659872055053711,
+          "p90_mm": 29.104522705078125,
+          "coordinate_rmse_mm": 10.887957572937012
+        },
+        "middle_nine": {
+          "mean_mm": 11.747245788574219,
+          "p90_mm": 24.2921199798584,
+          "coordinate_rmse_mm": 9.013416290283203
+        },
+        "tip": {
+          "mean_mm": 30.873510360717773,
+          "p90_mm": 60.334712982177734,
+          "coordinate_rmse_mm": 21.314340591430664
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 14.852490425109863,
+          "p90_mm": 33.981868743896484,
+          "coordinate_rmse_mm": 11.392009735107422
+        },
+        "middle_nine": {
+          "mean_mm": 12.763267517089844,
+          "p90_mm": 27.80321502685547,
+          "coordinate_rmse_mm": 9.58328914642334
+        },
+        "tip": {
+          "mean_mm": 33.655494689941406,
+          "p90_mm": 54.23143768310547,
+          "coordinate_rmse_mm": 21.70769500732422
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 5.345864295959473,
+        "route_bootstrap_95_mm": [
+          2.418480444267392,
+          8.241926862046121
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 4.014761447906494,
+        "route_bootstrap_95_mm": [
+          2.879293147340417,
+          5.105960280396043
+        ]
+      }
+    },
+    "Method2_pcs_itransformer_seed43": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "itransformer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/itransformer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 15.166238784790039,
+          "p90_mm": 30.065689086914062,
+          "coordinate_rmse_mm": 11.02756404876709
+        },
+        "middle_nine": {
+          "mean_mm": 13.48117446899414,
+          "p90_mm": 26.45465850830078,
+          "coordinate_rmse_mm": 9.57921028137207
+        },
+        "tip": {
+          "mean_mm": 30.331819534301758,
+          "p90_mm": 50.68059539794922,
+          "coordinate_rmse_mm": 19.753990173339844
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 15.224574089050293,
+          "p90_mm": 31.858489990234375,
+          "coordinate_rmse_mm": 11.288475036621094
+        },
+        "middle_nine": {
+          "mean_mm": 13.659090995788574,
+          "p90_mm": 28.745328903198242,
+          "coordinate_rmse_mm": 9.973758697509766
+        },
+        "tip": {
+          "mean_mm": 29.313905715942383,
+          "p90_mm": 51.431602478027344,
+          "coordinate_rmse_mm": 19.468280792236328
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 5.717947006225586,
+        "route_bootstrap_95_mm": [
+          2.646753110884689,
+          9.28026136414334
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 3.2914252281188965,
+        "route_bootstrap_95_mm": [
+          1.1457896356098354,
+          5.705451600961387
+        ]
+      }
+    },
+    "Method2_pcs_itransformer_seed44": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "itransformer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/itransformer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 13.43636417388916,
+          "p90_mm": 28.618873596191406,
+          "coordinate_rmse_mm": 10.114304542541504
+        },
+        "middle_nine": {
+          "mean_mm": 11.78632640838623,
+          "p90_mm": 23.530038833618164,
+          "coordinate_rmse_mm": 8.663941383361816
+        },
+        "tip": {
+          "mean_mm": 28.28670883178711,
+          "p90_mm": 45.66781997680664,
+          "coordinate_rmse_mm": 18.639114379882812
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 13.5357084274292,
+          "p90_mm": 27.70230484008789,
+          "coordinate_rmse_mm": 10.018966674804688
+        },
+        "middle_nine": {
+          "mean_mm": 12.039594650268555,
+          "p90_mm": 24.228261947631836,
+          "coordinate_rmse_mm": 8.729269981384277
+        },
+        "tip": {
+          "mean_mm": 27.0007381439209,
+          "p90_mm": 50.07798767089844,
+          "coordinate_rmse_mm": 17.832429885864258
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 4.02908182144165,
+        "route_bootstrap_95_mm": [
+          1.3999770034551622,
+          6.828754571810363
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 2.697036027908325,
+        "route_bootstrap_95_mm": [
+          1.091160419071093,
+          4.46904618159309
+        ]
+      }
+    },
+    "Method2_pcs_mlp_5layer_128_64_128_32_16_seed42": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/mlp_5layer_128_64_128_32_16/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 20.056203842163086,
+          "p90_mm": 39.38845443725586,
+          "coordinate_rmse_mm": 14.995482444763184
+        },
+        "middle_nine": {
+          "mean_mm": 17.69416618347168,
+          "p90_mm": 35.36216354370117,
+          "coordinate_rmse_mm": 13.021743774414062
+        },
+        "tip": {
+          "mean_mm": 41.31452941894531,
+          "p90_mm": 69.96695709228516,
+          "coordinate_rmse_mm": 26.880340576171875
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 19.429357528686523,
+          "p90_mm": 39.20174026489258,
+          "coordinate_rmse_mm": 14.362760543823242
+        },
+        "middle_nine": {
+          "mean_mm": 17.254169464111328,
+          "p90_mm": 35.672119140625,
+          "coordinate_rmse_mm": 12.711502075195312
+        },
+        "tip": {
+          "mean_mm": 39.006038665771484,
+          "p90_mm": 56.61162567138672,
+          "coordinate_rmse_mm": 24.670799255371094
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 9.922730445861816,
+        "route_bootstrap_95_mm": [
+          7.223327140957117,
+          12.881659898836162
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 3.6186447143554688,
+        "route_bootstrap_95_mm": [
+          1.4852106176558881,
+          5.947816187959164
+        ]
+      }
+    },
+    "Method2_pcs_mlp_5layer_128_64_128_32_16_seed43": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/mlp_5layer_128_64_128_32_16/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 18.956066131591797,
+          "p90_mm": 39.8762092590332,
+          "coordinate_rmse_mm": 14.172309875488281
+        },
+        "middle_nine": {
+          "mean_mm": 16.778657913208008,
+          "p90_mm": 35.30057144165039,
+          "coordinate_rmse_mm": 12.393525123596191
+        },
+        "tip": {
+          "mean_mm": 38.552734375,
+          "p90_mm": 69.2883071899414,
+          "coordinate_rmse_mm": 25.022958755493164
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 17.17723846435547,
+          "p90_mm": 36.8768310546875,
+          "coordinate_rmse_mm": 12.87991714477539
+        },
+        "middle_nine": {
+          "mean_mm": 15.327052116394043,
+          "p90_mm": 33.030250549316406,
+          "coordinate_rmse_mm": 11.40249252319336
+        },
+        "tip": {
+          "mean_mm": 33.82889938354492,
+          "p90_mm": 57.214515686035156,
+          "coordinate_rmse_mm": 22.108165740966797
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 7.670610427856445,
+        "route_bootstrap_95_mm": [
+          4.409304939169437,
+          11.181947504553943
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 1.589224100112915,
+        "route_bootstrap_95_mm": [
+          -0.1899926121314056,
+          3.2794773674546738
+        ]
+      }
+    },
+    "Method2_pcs_mlp_5layer_128_64_128_32_16_seed44": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/mlp_5layer_128_64_128_32_16/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 19.355911254882812,
+          "p90_mm": 39.8588752746582,
+          "coordinate_rmse_mm": 14.494924545288086
+        },
+        "middle_nine": {
+          "mean_mm": 16.73755645751953,
+          "p90_mm": 35.83571243286133,
+          "coordinate_rmse_mm": 12.308697700500488
+        },
+        "tip": {
+          "mean_mm": 42.921119689941406,
+          "p90_mm": 68.24292755126953,
+          "coordinate_rmse_mm": 27.15680503845215
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 19.14564323425293,
+          "p90_mm": 39.721946716308594,
+          "coordinate_rmse_mm": 14.463798522949219
+        },
+        "middle_nine": {
+          "mean_mm": 16.649282455444336,
+          "p90_mm": 35.634578704833984,
+          "coordinate_rmse_mm": 12.36518669128418
+        },
+        "tip": {
+          "mean_mm": 41.61289596557617,
+          "p90_mm": 68.59973907470703,
+          "coordinate_rmse_mm": 26.75694465637207
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 9.639018058776855,
+        "route_bootstrap_95_mm": [
+          6.304910210385919,
+          13.373316534787415
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 2.8530173301696777,
+        "route_bootstrap_95_mm": [
+          -0.1314927090477431,
+          6.202201746616047
+        ]
+      }
+    },
+    "Method2_pcs_mlp_5layer_w32_seed42": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "mlp_5layer_w32",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/mlp_5layer_w32/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 20.887550354003906,
+          "p90_mm": 46.59889602661133,
+          "coordinate_rmse_mm": 16.703527450561523
+        },
+        "middle_nine": {
+          "mean_mm": 17.830928802490234,
+          "p90_mm": 38.01217269897461,
+          "coordinate_rmse_mm": 13.862849235534668
+        },
+        "tip": {
+          "mean_mm": 48.397132873535156,
+          "p90_mm": 85.80616760253906,
+          "coordinate_rmse_mm": 32.56487274169922
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 21.31644058227539,
+          "p90_mm": 44.4217643737793,
+          "coordinate_rmse_mm": 16.188039779663086
+        },
+        "middle_nine": {
+          "mean_mm": 18.435232162475586,
+          "p90_mm": 39.41658020019531,
+          "coordinate_rmse_mm": 13.736783027648926
+        },
+        "tip": {
+          "mean_mm": 47.2473030090332,
+          "p90_mm": 76.1197738647461,
+          "coordinate_rmse_mm": 30.368288040161133
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 11.809814453125,
+        "route_bootstrap_95_mm": [
+          8.017189088769257,
+          15.837106711663305
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 3.8141629695892334,
+        "route_bootstrap_95_mm": [
+          1.5937440728917718,
+          6.1396767757534985
+        ]
+      }
+    },
+    "Method2_pcs_mlp_5layer_w32_seed43": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "mlp_5layer_w32",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/mlp_5layer_w32/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 24.397430419921875,
+          "p90_mm": 49.54914474487305,
+          "coordinate_rmse_mm": 18.411174774169922
+        },
+        "middle_nine": {
+          "mean_mm": 21.125139236450195,
+          "p90_mm": 42.10335159301758,
+          "coordinate_rmse_mm": 15.641510009765625
+        },
+        "tip": {
+          "mean_mm": 53.848052978515625,
+          "p90_mm": 86.94143676757812,
+          "coordinate_rmse_mm": 34.46449661254883
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 24.253202438354492,
+          "p90_mm": 49.049049377441406,
+          "coordinate_rmse_mm": 17.82038688659668
+        },
+        "middle_nine": {
+          "mean_mm": 21.2291259765625,
+          "p90_mm": 43.61981964111328,
+          "coordinate_rmse_mm": 15.463459014892578
+        },
+        "tip": {
+          "mean_mm": 51.46988296508789,
+          "p90_mm": 83.05144500732422,
+          "coordinate_rmse_mm": 31.99366569519043
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 14.746574401855469,
+        "route_bootstrap_95_mm": [
+          11.595145859539508,
+          17.817256977677346
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 4.054135799407959,
+        "route_bootstrap_95_mm": [
+          1.6207738953530788,
+          6.676295198358593
+        ]
+      }
+    },
+    "Method2_pcs_mlp_5layer_w32_seed44": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "mlp_5layer_w32",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/mlp_5layer_w32/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 23.609058380126953,
+          "p90_mm": 47.527225494384766,
+          "coordinate_rmse_mm": 17.585479736328125
+        },
+        "middle_nine": {
+          "mean_mm": 20.49826431274414,
+          "p90_mm": 41.14756393432617,
+          "coordinate_rmse_mm": 14.852204322814941
+        },
+        "tip": {
+          "mean_mm": 51.6061897277832,
+          "p90_mm": 88.3494644165039,
+          "coordinate_rmse_mm": 33.27461242675781
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 22.453453063964844,
+          "p90_mm": 45.797454833984375,
+          "coordinate_rmse_mm": 16.81778907775879
+        },
+        "middle_nine": {
+          "mean_mm": 19.873863220214844,
+          "p90_mm": 40.2999267578125,
+          "coordinate_rmse_mm": 14.540183067321777
+        },
+        "tip": {
+          "mean_mm": 45.669734954833984,
+          "p90_mm": 78.13187408447266,
+          "coordinate_rmse_mm": 30.424131393432617
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 12.946824073791504,
+        "route_bootstrap_95_mm": [
+          8.983779360845686,
+          17.618951656326647
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 4.0770039558410645,
+        "route_bootstrap_95_mm": [
+          1.5719592405222358,
+          6.476460832055658
+        ]
+      }
+    },
+    "Method2_pcs_timer_seed42": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "timer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/timer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 15.242644309997559,
+          "p90_mm": 33.26567840576172,
+          "coordinate_rmse_mm": 11.806721687316895
+        },
+        "middle_nine": {
+          "mean_mm": 13.201712608337402,
+          "p90_mm": 29.035120010375977,
+          "coordinate_rmse_mm": 10.222871780395508
+        },
+        "tip": {
+          "mean_mm": 33.611026763916016,
+          "p90_mm": 54.43895721435547,
+          "coordinate_rmse_mm": 21.293733596801758
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 17.027118682861328,
+          "p90_mm": 40.806396484375,
+          "coordinate_rmse_mm": 13.067975044250488
+        },
+        "middle_nine": {
+          "mean_mm": 14.970568656921387,
+          "p90_mm": 33.49724197387695,
+          "coordinate_rmse_mm": 11.612251281738281
+        },
+        "tip": {
+          "mean_mm": 35.536075592041016,
+          "p90_mm": 55.80120849609375,
+          "coordinate_rmse_mm": 22.228816986083984
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 7.5204925537109375,
+        "route_bootstrap_95_mm": [
+          5.130093578416854,
+          9.981111373648046
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 6.230624198913574,
+        "route_bootstrap_95_mm": [
+          4.0182497164551165,
+          8.689806371655315
+        ]
+      }
+    },
+    "Method2_pcs_timer_seed43": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "timer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/timer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 16.481468200683594,
+          "p90_mm": 34.73518753051758,
+          "coordinate_rmse_mm": 13.110379219055176
+        },
+        "middle_nine": {
+          "mean_mm": 14.341460227966309,
+          "p90_mm": 30.952362060546875,
+          "coordinate_rmse_mm": 11.1422119140625
+        },
+        "tip": {
+          "mean_mm": 35.74153137207031,
+          "p90_mm": 72.18116760253906,
+          "coordinate_rmse_mm": 24.525096893310547
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 17.4365234375,
+          "p90_mm": 37.216346740722656,
+          "coordinate_rmse_mm": 12.968400955200195
+        },
+        "middle_nine": {
+          "mean_mm": 15.401265144348145,
+          "p90_mm": 32.914791107177734,
+          "coordinate_rmse_mm": 11.366127014160156
+        },
+        "tip": {
+          "mean_mm": 35.753868103027344,
+          "p90_mm": 58.080997467041016,
+          "coordinate_rmse_mm": 22.783645629882812
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 7.929899215698242,
+        "route_bootstrap_95_mm": [
+          4.985921399720013,
+          10.925774993114173
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 5.451348304748535,
+        "route_bootstrap_95_mm": [
+          3.723502997163683,
+          7.425390776723623
+        ]
+      }
+    },
+    "Method2_pcs_timer_seed44": {
+      "method": "Method2",
+      "source": "pcs",
+      "model": "timer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/pcs/timer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 14.94957447052002,
+          "p90_mm": 32.12946701049805,
+          "coordinate_rmse_mm": 11.753199577331543
+        },
+        "middle_nine": {
+          "mean_mm": 13.020877838134766,
+          "p90_mm": 28.23621368408203,
+          "coordinate_rmse_mm": 10.06833267211914
+        },
+        "tip": {
+          "mean_mm": 32.307838439941406,
+          "p90_mm": 60.21597671508789,
+          "coordinate_rmse_mm": 21.6572208404541
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 15.483649253845215,
+          "p90_mm": 34.598670959472656,
+          "coordinate_rmse_mm": 11.717644691467285
+        },
+        "middle_nine": {
+          "mean_mm": 13.738861083984375,
+          "p90_mm": 31.27450942993164,
+          "coordinate_rmse_mm": 10.388405799865723
+        },
+        "tip": {
+          "mean_mm": 31.186742782592773,
+          "p90_mm": 51.39544677734375,
+          "coordinate_rmse_mm": 20.04397964477539
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 5.977023124694824,
+        "route_bootstrap_95_mm": [
+          3.4358794038584457,
+          8.51271144879749
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 4.223228931427002,
+        "route_bootstrap_95_mm": [
+          2.2394273656271397,
+          6.315074025809764
+        ]
+      }
+    },
+    "Method2_six_strain_itransformer_seed42": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "itransformer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/itransformer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 10.913866996765137,
+          "p90_mm": 24.205846786499023,
+          "coordinate_rmse_mm": 8.475715637207031
+        },
+        "middle_nine": {
+          "mean_mm": 9.352285385131836,
+          "p90_mm": 19.92995262145996,
+          "coordinate_rmse_mm": 6.96049165725708
+        },
+        "tip": {
+          "mean_mm": 24.968103408813477,
+          "p90_mm": 45.54509735107422,
+          "coordinate_rmse_mm": 16.803020477294922
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.793631553649902,
+          "p90_mm": 25.451589584350586,
+          "coordinate_rmse_mm": 8.999675750732422
+        },
+        "middle_nine": {
+          "mean_mm": 10.222272872924805,
+          "p90_mm": 21.358028411865234,
+          "coordinate_rmse_mm": 7.626420974731445
+        },
+        "tip": {
+          "mean_mm": 25.93585777282715,
+          "p90_mm": 42.174617767333984,
+          "coordinate_rmse_mm": 16.925748825073242
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 2.287005662918091,
+        "route_bootstrap_95_mm": [
+          -0.2241838956736028,
+          4.858134870093314
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.9559037685394287,
+        "route_bootstrap_95_mm": [
+          -0.16542012525908645,
+          2.0425774218328296
+        ]
+      }
+    },
+    "Method2_six_strain_itransformer_seed43": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "itransformer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/itransformer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 12.888433456420898,
+          "p90_mm": 24.85414695739746,
+          "coordinate_rmse_mm": 9.26805305480957
+        },
+        "middle_nine": {
+          "mean_mm": 11.415411949157715,
+          "p90_mm": 21.3870849609375,
+          "coordinate_rmse_mm": 7.952578544616699
+        },
+        "tip": {
+          "mean_mm": 26.145631790161133,
+          "p90_mm": 46.29615020751953,
+          "coordinate_rmse_mm": 17.0228214263916
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 13.884757041931152,
+          "p90_mm": 28.6379337310791,
+          "coordinate_rmse_mm": 10.250215530395508
+        },
+        "middle_nine": {
+          "mean_mm": 12.349863052368164,
+          "p90_mm": 24.991018295288086,
+          "coordinate_rmse_mm": 8.928330421447754
+        },
+        "tip": {
+          "mean_mm": 27.698793411254883,
+          "p90_mm": 47.4739990234375,
+          "coordinate_rmse_mm": 18.254684448242188
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 4.378129959106445,
+        "route_bootstrap_95_mm": [
+          1.8680307838991284,
+          7.46417702627182
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 1.951608419418335,
+        "route_bootstrap_95_mm": [
+          0.4691135965874419,
+          3.4895702530229458
+        ]
+      }
+    },
+    "Method2_six_strain_itransformer_seed44": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "itransformer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/itransformer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 10.600207328796387,
+          "p90_mm": 21.865764617919922,
+          "coordinate_rmse_mm": 7.879441738128662
+        },
+        "middle_nine": {
+          "mean_mm": 9.296431541442871,
+          "p90_mm": 18.606651306152344,
+          "coordinate_rmse_mm": 6.720827579498291
+        },
+        "tip": {
+          "mean_mm": 22.334184646606445,
+          "p90_mm": 39.792598724365234,
+          "coordinate_rmse_mm": 14.640026092529297
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.24213695526123,
+          "p90_mm": 23.736299514770508,
+          "coordinate_rmse_mm": 8.382913589477539
+        },
+        "middle_nine": {
+          "mean_mm": 9.955068588256836,
+          "p90_mm": 19.64000701904297,
+          "coordinate_rmse_mm": 7.32047176361084
+        },
+        "tip": {
+          "mean_mm": 22.82573890686035,
+          "p90_mm": 37.95278549194336,
+          "coordinate_rmse_mm": 14.846839904785156
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.7355101108551025,
+        "route_bootstrap_95_mm": [
+          -0.10148844614066183,
+          3.600225113413297
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.40346407890319824,
+        "route_bootstrap_95_mm": [
+          -0.9804415178559721,
+          1.7481025499789966
+        ]
+      }
+    },
+    "Method2_six_strain_mlp_5layer_128_64_128_32_16_seed42": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/mlp_5layer_128_64_128_32_16/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 16.25462532043457,
+          "p90_mm": 32.76734924316406,
+          "coordinate_rmse_mm": 12.107626914978027
+        },
+        "middle_nine": {
+          "mean_mm": 14.551213264465332,
+          "p90_mm": 30.963481903076172,
+          "coordinate_rmse_mm": 10.725090026855469
+        },
+        "tip": {
+          "mean_mm": 31.585350036621094,
+          "p90_mm": 56.70609664916992,
+          "coordinate_rmse_mm": 20.753271102905273
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 16.282764434814453,
+          "p90_mm": 34.077877044677734,
+          "coordinate_rmse_mm": 12.234357833862305
+        },
+        "middle_nine": {
+          "mean_mm": 14.598357200622559,
+          "p90_mm": 31.08162498474121,
+          "coordinate_rmse_mm": 10.925826072692871
+        },
+        "tip": {
+          "mean_mm": 31.442432403564453,
+          "p90_mm": 59.49699020385742,
+          "coordinate_rmse_mm": 20.553150177001953
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 6.7761383056640625,
+        "route_bootstrap_95_mm": [
+          4.3004630180038514,
+          9.204538390427826
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.4720523953437805,
+        "route_bootstrap_95_mm": [
+          -0.9759241016637534,
+          1.9820191281540314
+        ]
+      }
+    },
+    "Method2_six_strain_mlp_5layer_128_64_128_32_16_seed43": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/mlp_5layer_128_64_128_32_16/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 16.698484420776367,
+          "p90_mm": 34.8948974609375,
+          "coordinate_rmse_mm": 12.48572826385498
+        },
+        "middle_nine": {
+          "mean_mm": 14.59023666381836,
+          "p90_mm": 30.27370834350586,
+          "coordinate_rmse_mm": 10.664518356323242
+        },
+        "tip": {
+          "mean_mm": 35.6727180480957,
+          "p90_mm": 58.989742279052734,
+          "coordinate_rmse_mm": 23.137554168701172
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 16.51403045654297,
+          "p90_mm": 36.32623291015625,
+          "coordinate_rmse_mm": 12.528702735900879
+        },
+        "middle_nine": {
+          "mean_mm": 14.394368171691895,
+          "p90_mm": 31.326690673828125,
+          "coordinate_rmse_mm": 10.726157188415527
+        },
+        "tip": {
+          "mean_mm": 35.59099578857422,
+          "p90_mm": 57.278629302978516,
+          "coordinate_rmse_mm": 23.11341094970703
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 7.007406711578369,
+        "route_bootstrap_95_mm": [
+          4.334208051390015,
+          9.745294003305956
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.9260194897651672,
+        "route_bootstrap_95_mm": [
+          -0.779918178100139,
+          2.730822304567322
+        ]
+      }
+    },
+    "Method2_six_strain_mlp_5layer_128_64_128_32_16_seed44": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/mlp_5layer_128_64_128_32_16/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 16.494260787963867,
+          "p90_mm": 35.04234313964844,
+          "coordinate_rmse_mm": 12.244100570678711
+        },
+        "middle_nine": {
+          "mean_mm": 14.385538101196289,
+          "p90_mm": 30.797542572021484,
+          "coordinate_rmse_mm": 10.556123733520508
+        },
+        "tip": {
+          "mean_mm": 35.472774505615234,
+          "p90_mm": 57.08797836303711,
+          "coordinate_rmse_mm": 22.277667999267578
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 16.876953125,
+          "p90_mm": 34.40021896362305,
+          "coordinate_rmse_mm": 12.552315711975098
+        },
+        "middle_nine": {
+          "mean_mm": 14.788951873779297,
+          "p90_mm": 31.043405532836914,
+          "coordinate_rmse_mm": 10.880424499511719
+        },
+        "tip": {
+          "mean_mm": 35.66896057128906,
+          "p90_mm": 56.64122772216797,
+          "coordinate_rmse_mm": 22.58658218383789
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 7.370326042175293,
+        "route_bootstrap_95_mm": [
+          4.761331970334052,
+          10.151579844623804
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.5843262672424316,
+        "route_bootstrap_95_mm": [
+          -1.1701910152174533,
+          2.4037390309348696
+        ]
+      }
+    },
+    "Method2_six_strain_mlp_5layer_w32_seed42": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "mlp_5layer_w32",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/mlp_5layer_w32/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 16.471817016601562,
+          "p90_mm": 36.49958801269531,
+          "coordinate_rmse_mm": 13.131573677062988
+        },
+        "middle_nine": {
+          "mean_mm": 13.915008544921875,
+          "p90_mm": 30.001455307006836,
+          "coordinate_rmse_mm": 10.686594009399414
+        },
+        "tip": {
+          "mean_mm": 39.48308563232422,
+          "p90_mm": 66.18277740478516,
+          "coordinate_rmse_mm": 26.392282485961914
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 17.22185707092285,
+          "p90_mm": 37.86753845214844,
+          "coordinate_rmse_mm": 13.493998527526855
+        },
+        "middle_nine": {
+          "mean_mm": 14.578659057617188,
+          "p90_mm": 32.24953079223633,
+          "coordinate_rmse_mm": 11.113917350769043
+        },
+        "tip": {
+          "mean_mm": 41.01065444946289,
+          "p90_mm": 70.24254608154297,
+          "coordinate_rmse_mm": 26.630950927734375
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 7.715231418609619,
+        "route_bootstrap_95_mm": [
+          4.392256541708485,
+          11.230792209962383
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.280420184135437,
+        "route_bootstrap_95_mm": [
+          -1.5981653780983762,
+          1.146396278471686
+        ]
+      }
+    },
+    "Method2_six_strain_mlp_5layer_w32_seed43": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "mlp_5layer_w32",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/mlp_5layer_w32/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 20.205724716186523,
+          "p90_mm": 40.18565368652344,
+          "coordinate_rmse_mm": 15.421926498413086
+        },
+        "middle_nine": {
+          "mean_mm": 17.379981994628906,
+          "p90_mm": 34.67877197265625,
+          "coordinate_rmse_mm": 12.941845893859863
+        },
+        "tip": {
+          "mean_mm": 45.63737869262695,
+          "p90_mm": 76.61469268798828,
+          "coordinate_rmse_mm": 29.51162338256836
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 20.981552124023438,
+          "p90_mm": 43.095741271972656,
+          "coordinate_rmse_mm": 16.187654495239258
+        },
+        "middle_nine": {
+          "mean_mm": 18.073816299438477,
+          "p90_mm": 38.21598434448242,
+          "coordinate_rmse_mm": 13.650876998901367
+        },
+        "tip": {
+          "mean_mm": 47.151161193847656,
+          "p90_mm": 81.29513549804688,
+          "coordinate_rmse_mm": 30.712919235229492
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 11.474924087524414,
+        "route_bootstrap_95_mm": [
+          8.492248809525742,
+          14.50385204081796
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.7824860215187073,
+        "route_bootstrap_95_mm": [
+          -0.963009843618609,
+          2.6003463940955696
+        ]
+      }
+    },
+    "Method2_six_strain_mlp_5layer_w32_seed44": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "mlp_5layer_w32",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/mlp_5layer_w32/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 20.862770080566406,
+          "p90_mm": 41.77208709716797,
+          "coordinate_rmse_mm": 15.355257034301758
+        },
+        "middle_nine": {
+          "mean_mm": 18.1534481048584,
+          "p90_mm": 33.710426330566406,
+          "coordinate_rmse_mm": 12.988369941711426
+        },
+        "tip": {
+          "mean_mm": 45.24663543701172,
+          "p90_mm": 73.35049438476562,
+          "coordinate_rmse_mm": 28.97515106201172
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 20.220808029174805,
+          "p90_mm": 41.296871185302734,
+          "coordinate_rmse_mm": 15.151321411132812
+        },
+        "middle_nine": {
+          "mean_mm": 17.535709381103516,
+          "p90_mm": 33.77532196044922,
+          "coordinate_rmse_mm": 12.742262840270996
+        },
+        "tip": {
+          "mean_mm": 44.38669967651367,
+          "p90_mm": 76.79733276367188,
+          "coordinate_rmse_mm": 28.884906768798828
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 10.714180946350098,
+        "route_bootstrap_95_mm": [
+          7.768303571388126,
+          14.1824100715667
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 1.8443598747253418,
+        "route_bootstrap_95_mm": [
+          -0.15317513046413658,
+          3.713406814306974
+        ]
+      }
+    },
+    "Method2_six_strain_timer_seed42": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "timer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/timer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 10.888541221618652,
+          "p90_mm": 23.741409301757812,
+          "coordinate_rmse_mm": 8.521918296813965
+        },
+        "middle_nine": {
+          "mean_mm": 9.267489433288574,
+          "p90_mm": 19.350311279296875,
+          "coordinate_rmse_mm": 7.170818328857422
+        },
+        "tip": {
+          "mean_mm": 25.47800064086914,
+          "p90_mm": 41.989036560058594,
+          "coordinate_rmse_mm": 16.230989456176758
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 11.307394027709961,
+          "p90_mm": 25.90192413330078,
+          "coordinate_rmse_mm": 8.922834396362305
+        },
+        "middle_nine": {
+          "mean_mm": 9.792795181274414,
+          "p90_mm": 21.96030616760254,
+          "coordinate_rmse_mm": 7.640187740325928
+        },
+        "tip": {
+          "mean_mm": 24.938779830932617,
+          "p90_mm": 40.62836456298828,
+          "coordinate_rmse_mm": 16.456531524658203
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 1.8007676601409912,
+        "route_bootstrap_95_mm": [
+          -0.010193630233406996,
+          3.689947289682925
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.5108988285064697,
+        "route_bootstrap_95_mm": [
+          -0.40129991049785163,
+          1.4023805356603116
+        ]
+      }
+    },
+    "Method2_six_strain_timer_seed43": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "timer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/timer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 12.112920761108398,
+          "p90_mm": 26.23122787475586,
+          "coordinate_rmse_mm": 9.475995063781738
+        },
+        "middle_nine": {
+          "mean_mm": 10.429102897644043,
+          "p90_mm": 23.29560661315918,
+          "coordinate_rmse_mm": 8.027414321899414
+        },
+        "tip": {
+          "mean_mm": 27.26728057861328,
+          "p90_mm": 46.378013610839844,
+          "coordinate_rmse_mm": 17.832284927368164
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 12.302535057067871,
+          "p90_mm": 26.85741424560547,
+          "coordinate_rmse_mm": 9.507474899291992
+        },
+        "middle_nine": {
+          "mean_mm": 10.698155403137207,
+          "p90_mm": 23.786348342895508,
+          "coordinate_rmse_mm": 8.145661354064941
+        },
+        "tip": {
+          "mean_mm": 26.741962432861328,
+          "p90_mm": 46.21867370605469,
+          "coordinate_rmse_mm": 17.514413833618164
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 2.7959094047546387,
+        "route_bootstrap_95_mm": [
+          0.636610464528203,
+          4.991704367775469
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.3173580467700958,
+        "route_bootstrap_95_mm": [
+          -0.6480555872913683,
+          1.2816709280455247
+        ]
+      }
+    },
+    "Method2_six_strain_timer_seed44": {
+      "method": "Method2",
+      "source": "six_strain",
+      "model": "timer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method2/six_strain/timer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 11.417502403259277,
+          "p90_mm": 24.686208724975586,
+          "coordinate_rmse_mm": 8.978302955627441
+        },
+        "middle_nine": {
+          "mean_mm": 9.90166187286377,
+          "p90_mm": 20.700679779052734,
+          "coordinate_rmse_mm": 7.662322998046875
+        },
+        "tip": {
+          "mean_mm": 25.060060501098633,
+          "p90_mm": 44.611053466796875,
+          "coordinate_rmse_mm": 16.664287567138672
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 12.129093170166016,
+          "p90_mm": 26.637521743774414,
+          "coordinate_rmse_mm": 9.481301307678223
+        },
+        "middle_nine": {
+          "mean_mm": 10.6211519241333,
+          "p90_mm": 22.587446212768555,
+          "coordinate_rmse_mm": 8.204532623291016
+        },
+        "tip": {
+          "mean_mm": 25.70055389404297,
+          "p90_mm": 44.43159866333008,
+          "coordinate_rmse_mm": 17.12079620361328
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": 2.622467041015625,
+        "route_bootstrap_95_mm": [
+          0.784618408806622,
+          4.577859304629965
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.8686725497245789,
+        "route_bootstrap_95_mm": [
+          -0.16817641044995982,
+          1.9081561446801056
+        ]
+      }
+    },
+    "Method3_mujoco_itransformer_seed42": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "itransformer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/itransformer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.7787728309631348,
+          "p90_mm": 5.130162715911865,
+          "coordinate_rmse_mm": 2.1817421913146973
+        },
+        "middle_nine": {
+          "mean_mm": 2.3508083820343018,
+          "p90_mm": 4.3916449546813965,
+          "coordinate_rmse_mm": 1.6763172149658203
+        },
+        "tip": {
+          "mean_mm": 6.630454063415527,
+          "p90_mm": 11.963918685913086,
+          "coordinate_rmse_mm": 4.723308086395264
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.7787728309631348,
+          "p90_mm": 5.130162715911865,
+          "coordinate_rmse_mm": 2.1817421913146973
+        },
+        "middle_nine": {
+          "mean_mm": 2.3508083820343018,
+          "p90_mm": 4.3916449546813965,
+          "coordinate_rmse_mm": 1.6763172149658203
+        },
+        "tip": {
+          "mean_mm": 6.630454063415527,
+          "p90_mm": 11.963918685913086,
+          "coordinate_rmse_mm": 4.723308086395264
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.727852821350098,
+        "route_bootstrap_95_mm": [
+          -8.193807610616087,
+          -5.142908882245073
+        ]
+      }
+    },
+    "Method3_mujoco_itransformer_seed43": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "itransformer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/itransformer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.673614978790283,
+          "p90_mm": 4.863583564758301,
+          "coordinate_rmse_mm": 2.087756872177124
+        },
+        "middle_nine": {
+          "mean_mm": 2.2346675395965576,
+          "p90_mm": 4.114949703216553,
+          "coordinate_rmse_mm": 1.5792394876480103
+        },
+        "tip": {
+          "mean_mm": 6.624142646789551,
+          "p90_mm": 12.00841236114502,
+          "coordinate_rmse_mm": 4.597967624664307
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.673614978790283,
+          "p90_mm": 4.863583564758301,
+          "coordinate_rmse_mm": 2.087756872177124
+        },
+        "middle_nine": {
+          "mean_mm": 2.2346675395965576,
+          "p90_mm": 4.114949703216553,
+          "coordinate_rmse_mm": 1.5792394876480103
+        },
+        "tip": {
+          "mean_mm": 6.624142646789551,
+          "p90_mm": 12.00841236114502,
+          "coordinate_rmse_mm": 4.597967624664307
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.833011627197266,
+        "route_bootstrap_95_mm": [
+          -8.337846817851066,
+          -5.223121166169644
+        ]
+      }
+    },
+    "Method3_mujoco_itransformer_seed44": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "itransformer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/itransformer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.428009271621704,
+          "p90_mm": 4.634542465209961,
+          "coordinate_rmse_mm": 1.8763277530670166
+        },
+        "middle_nine": {
+          "mean_mm": 2.032165050506592,
+          "p90_mm": 3.724170446395874,
+          "coordinate_rmse_mm": 1.4384243488311768
+        },
+        "tip": {
+          "mean_mm": 5.990607261657715,
+          "p90_mm": 10.40158462524414,
+          "coordinate_rmse_mm": 4.072404861450195
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.428009271621704,
+          "p90_mm": 4.634542465209961,
+          "coordinate_rmse_mm": 1.8763277530670166
+        },
+        "middle_nine": {
+          "mean_mm": 2.032165050506592,
+          "p90_mm": 3.724170446395874,
+          "coordinate_rmse_mm": 1.4384243488311768
+        },
+        "tip": {
+          "mean_mm": 5.990607261657715,
+          "p90_mm": 10.40158462524414,
+          "coordinate_rmse_mm": 4.072404861450195
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -7.078617095947266,
+        "route_bootstrap_95_mm": [
+          -8.62353025200963,
+          -5.450830530898646
+        ]
+      }
+    },
+    "Method3_mujoco_mlp_5layer_128_64_128_32_16_seed42": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/mlp_5layer_128_64_128_32_16/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.547207832336426,
+          "p90_mm": 13.746686935424805,
+          "coordinate_rmse_mm": 5.347869873046875
+        },
+        "middle_nine": {
+          "mean_mm": 6.492244243621826,
+          "p90_mm": 11.51650619506836,
+          "coordinate_rmse_mm": 4.317705154418945
+        },
+        "tip": {
+          "mean_mm": 17.041879653930664,
+          "p90_mm": 28.521289825439453,
+          "coordinate_rmse_mm": 10.872623443603516
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.547207832336426,
+          "p90_mm": 13.746686935424805,
+          "coordinate_rmse_mm": 5.347869873046875
+        },
+        "middle_nine": {
+          "mean_mm": 6.492244243621826,
+          "p90_mm": 11.51650619506836,
+          "coordinate_rmse_mm": 4.317705154418945
+        },
+        "tip": {
+          "mean_mm": 17.041879653930664,
+          "p90_mm": 28.521289825439453,
+          "coordinate_rmse_mm": 10.872623443603516
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.9594182968139648,
+        "route_bootstrap_95_mm": [
+          -3.8262375473389403,
+          0.02908281593862915
+        ]
+      }
+    },
+    "Method3_mujoco_mlp_5layer_128_64_128_32_16_seed43": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/mlp_5layer_128_64_128_32_16/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.071627616882324,
+          "p90_mm": 14.86263656616211,
+          "coordinate_rmse_mm": 5.639988422393799
+        },
+        "middle_nine": {
+          "mean_mm": 7.13110876083374,
+          "p90_mm": 12.894115447998047,
+          "coordinate_rmse_mm": 4.797751426696777
+        },
+        "tip": {
+          "mean_mm": 16.536298751831055,
+          "p90_mm": 27.291940689086914,
+          "coordinate_rmse_mm": 10.532281875610352
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.071627616882324,
+          "p90_mm": 14.86263656616211,
+          "coordinate_rmse_mm": 5.639988422393799
+        },
+        "middle_nine": {
+          "mean_mm": 7.13110876083374,
+          "p90_mm": 12.894115447998047,
+          "coordinate_rmse_mm": 4.797751426696777
+        },
+        "tip": {
+          "mean_mm": 16.536298751831055,
+          "p90_mm": 27.291940689086914,
+          "coordinate_rmse_mm": 10.532281875610352
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.4349979162216187,
+        "route_bootstrap_95_mm": [
+          -3.3499982663150876,
+          0.5466190066784612
+        ]
+      }
+    },
+    "Method3_mujoco_mlp_5layer_128_64_128_32_16_seed44": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/mlp_5layer_128_64_128_32_16/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.307551860809326,
+          "p90_mm": 13.468963623046875,
+          "coordinate_rmse_mm": 5.150904178619385
+        },
+        "middle_nine": {
+          "mean_mm": 6.320167064666748,
+          "p90_mm": 11.220495223999023,
+          "coordinate_rmse_mm": 4.206339359283447
+        },
+        "tip": {
+          "mean_mm": 16.19401741027832,
+          "p90_mm": 25.385387420654297,
+          "coordinate_rmse_mm": 10.299442291259766
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.307551860809326,
+          "p90_mm": 13.468963623046875,
+          "coordinate_rmse_mm": 5.150904178619385
+        },
+        "middle_nine": {
+          "mean_mm": 6.320167064666748,
+          "p90_mm": 11.220495223999023,
+          "coordinate_rmse_mm": 4.206339359283447
+        },
+        "tip": {
+          "mean_mm": 16.19401741027832,
+          "p90_mm": 25.385387420654297,
+          "coordinate_rmse_mm": 10.299442291259766
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -2.1990740299224854,
+        "route_bootstrap_95_mm": [
+          -3.9064995284192263,
+          -0.33641096086241346
+        ]
+      }
+    },
+    "Method3_mujoco_mlp_5layer_w32_seed42": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "mlp_5layer_w32",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/mlp_5layer_w32/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.269499778747559,
+          "p90_mm": 15.006091117858887,
+          "coordinate_rmse_mm": 5.891451358795166
+        },
+        "middle_nine": {
+          "mean_mm": 7.0935492515563965,
+          "p90_mm": 12.30661392211914,
+          "coordinate_rmse_mm": 4.717072010040283
+        },
+        "tip": {
+          "mean_mm": 18.853069305419922,
+          "p90_mm": 32.04314422607422,
+          "coordinate_rmse_mm": 12.1175537109375
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.269499778747559,
+          "p90_mm": 15.006091117858887,
+          "coordinate_rmse_mm": 5.891451358795166
+        },
+        "middle_nine": {
+          "mean_mm": 7.0935492515563965,
+          "p90_mm": 12.30661392211914,
+          "coordinate_rmse_mm": 4.717072010040283
+        },
+        "tip": {
+          "mean_mm": 18.853069305419922,
+          "p90_mm": 32.04314422607422,
+          "coordinate_rmse_mm": 12.1175537109375
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.2371253967285156,
+        "route_bootstrap_95_mm": [
+          -3.2263156571760776,
+          0.8162187411040054
+        ]
+      }
+    },
+    "Method3_mujoco_mlp_5layer_w32_seed43": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "mlp_5layer_w32",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/mlp_5layer_w32/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.255911827087402,
+          "p90_mm": 15.061113357543945,
+          "coordinate_rmse_mm": 5.776462078094482
+        },
+        "middle_nine": {
+          "mean_mm": 7.327739238739014,
+          "p90_mm": 12.895376205444336,
+          "coordinate_rmse_mm": 4.889357566833496
+        },
+        "tip": {
+          "mean_mm": 16.609474182128906,
+          "p90_mm": 28.058557510375977,
+          "coordinate_rmse_mm": 10.886817932128906
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.255911827087402,
+          "p90_mm": 15.061113357543945,
+          "coordinate_rmse_mm": 5.776462078094482
+        },
+        "middle_nine": {
+          "mean_mm": 7.327739238739014,
+          "p90_mm": 12.895376205444336,
+          "coordinate_rmse_mm": 4.889357566833496
+        },
+        "tip": {
+          "mean_mm": 16.609474182128906,
+          "p90_mm": 28.058557510375977,
+          "coordinate_rmse_mm": 10.886817932128906
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.2507132291793823,
+        "route_bootstrap_95_mm": [
+          -3.1200765579640866,
+          0.7553068356686266
+        ]
+      }
+    },
+    "Method3_mujoco_mlp_5layer_w32_seed44": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "mlp_5layer_w32",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/mlp_5layer_w32/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.944763660430908,
+          "p90_mm": 14.8287935256958,
+          "coordinate_rmse_mm": 5.596210956573486
+        },
+        "middle_nine": {
+          "mean_mm": 6.854692459106445,
+          "p90_mm": 12.179515838623047,
+          "coordinate_rmse_mm": 4.579299449920654
+        },
+        "tip": {
+          "mean_mm": 17.75540542602539,
+          "p90_mm": 28.959014892578125,
+          "coordinate_rmse_mm": 11.155532836914062
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.944763660430908,
+          "p90_mm": 14.8287935256958,
+          "coordinate_rmse_mm": 5.596210956573486
+        },
+        "middle_nine": {
+          "mean_mm": 6.854692459106445,
+          "p90_mm": 12.179515838623047,
+          "coordinate_rmse_mm": 4.579299449920654
+        },
+        "tip": {
+          "mean_mm": 17.75540542602539,
+          "p90_mm": 28.959014892578125,
+          "coordinate_rmse_mm": 11.155532836914062
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.5618629455566406,
+        "route_bootstrap_95_mm": [
+          -3.325381588970311,
+          0.3466085814684627
+        ]
+      }
+    },
+    "Method3_mujoco_timer_seed42": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "timer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/timer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.612612724304199,
+          "p90_mm": 5.383971214294434,
+          "coordinate_rmse_mm": 1.9877156019210815
+        },
+        "middle_nine": {
+          "mean_mm": 2.25541353225708,
+          "p90_mm": 4.560426712036133,
+          "coordinate_rmse_mm": 1.646384596824646
+        },
+        "tip": {
+          "mean_mm": 5.827404975891113,
+          "p90_mm": 9.350390434265137,
+          "coordinate_rmse_mm": 3.887787342071533
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.612612724304199,
+          "p90_mm": 5.383971214294434,
+          "coordinate_rmse_mm": 1.9877156019210815
+        },
+        "middle_nine": {
+          "mean_mm": 2.25541353225708,
+          "p90_mm": 4.560426712036133,
+          "coordinate_rmse_mm": 1.646384596824646
+        },
+        "tip": {
+          "mean_mm": 5.827404975891113,
+          "p90_mm": 9.350390434265137,
+          "coordinate_rmse_mm": 3.887787342071533
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.894012928009033,
+        "route_bootstrap_95_mm": [
+          -8.512722357437015,
+          -5.1721340448521085
+        ]
+      }
+    },
+    "Method3_mujoco_timer_seed43": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "timer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/timer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.8239026069641113,
+          "p90_mm": 6.07351541519165,
+          "coordinate_rmse_mm": 2.1532576084136963
+        },
+        "middle_nine": {
+          "mean_mm": 2.40267276763916,
+          "p90_mm": 4.8577561378479,
+          "coordinate_rmse_mm": 1.7763841152191162
+        },
+        "tip": {
+          "mean_mm": 6.6149702072143555,
+          "p90_mm": 10.452507019042969,
+          "coordinate_rmse_mm": 4.238550662994385
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.8239026069641113,
+          "p90_mm": 6.07351541519165,
+          "coordinate_rmse_mm": 2.1532576084136963
+        },
+        "middle_nine": {
+          "mean_mm": 2.40267276763916,
+          "p90_mm": 4.8577561378479,
+          "coordinate_rmse_mm": 1.7763841152191162
+        },
+        "tip": {
+          "mean_mm": 6.6149702072143555,
+          "p90_mm": 10.452507019042969,
+          "coordinate_rmse_mm": 4.238550662994385
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.682723522186279,
+        "route_bootstrap_95_mm": [
+          -8.246768861360849,
+          -5.025482525933533
+        ]
+      }
+    },
+    "Method3_mujoco_timer_seed44": {
+      "method": "Method3",
+      "source": "mujoco",
+      "model": "timer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/mujoco/timer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/mujoco/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.7464325428009033,
+          "p90_mm": 5.757268905639648,
+          "coordinate_rmse_mm": 2.064620018005371
+        },
+        "middle_nine": {
+          "mean_mm": 2.376171588897705,
+          "p90_mm": 4.978057384490967,
+          "coordinate_rmse_mm": 1.7503784894943237
+        },
+        "tip": {
+          "mean_mm": 6.078783988952637,
+          "p90_mm": 9.960770606994629,
+          "coordinate_rmse_mm": 3.8797080516815186
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.7464325428009033,
+          "p90_mm": 5.757268905639648,
+          "coordinate_rmse_mm": 2.064620018005371
+        },
+        "middle_nine": {
+          "mean_mm": 2.376171588897705,
+          "p90_mm": 4.978057384490967,
+          "coordinate_rmse_mm": 1.7503784894943237
+        },
+        "tip": {
+          "mean_mm": 6.078783988952637,
+          "p90_mm": 9.960770606994629,
+          "coordinate_rmse_mm": 3.8797080516815186
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.76019287109375,
+        "route_bootstrap_95_mm": [
+          -8.29156688478589,
+          -5.1300067814737575
+        ]
+      }
+    },
+    "Method3_pcs_itransformer_seed42": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "itransformer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/itransformer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 3.092379331588745,
+          "p90_mm": 6.28563117980957,
+          "coordinate_rmse_mm": 2.478773355484009
+        },
+        "middle_nine": {
+          "mean_mm": 2.583895206451416,
+          "p90_mm": 5.163305282592773,
+          "coordinate_rmse_mm": 1.9033681154251099
+        },
+        "tip": {
+          "mean_mm": 7.668736457824707,
+          "p90_mm": 13.778922080993652,
+          "coordinate_rmse_mm": 5.370090961456299
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.5702030658721924,
+          "p90_mm": 4.948199272155762,
+          "coordinate_rmse_mm": 1.9293644428253174
+        },
+        "middle_nine": {
+          "mean_mm": 2.221616268157959,
+          "p90_mm": 4.167400360107422,
+          "coordinate_rmse_mm": 1.5663636922836304
+        },
+        "tip": {
+          "mean_mm": 5.707485198974609,
+          "p90_mm": 10.173404693603516,
+          "coordinate_rmse_mm": 3.8914029598236084
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.936422824859619,
+        "route_bootstrap_95_mm": [
+          -8.524762213387527,
+          -5.242523808204569
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.2085697501897812,
+        "route_bootstrap_95_mm": [
+          -0.4485002442179247,
+          0.023796932332566925
+        ]
+      }
+    },
+    "Method3_pcs_itransformer_seed43": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "itransformer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/itransformer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 3.0031919479370117,
+          "p90_mm": 5.857463359832764,
+          "coordinate_rmse_mm": 2.2972614765167236
+        },
+        "middle_nine": {
+          "mean_mm": 2.536638021469116,
+          "p90_mm": 4.8410186767578125,
+          "coordinate_rmse_mm": 1.8000022172927856
+        },
+        "tip": {
+          "mean_mm": 7.202177047729492,
+          "p90_mm": 12.91130256652832,
+          "coordinate_rmse_mm": 4.859426021575928
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.634834051132202,
+          "p90_mm": 4.803350925445557,
+          "coordinate_rmse_mm": 1.8658337593078613
+        },
+        "middle_nine": {
+          "mean_mm": 2.322256326675415,
+          "p90_mm": 4.158272743225098,
+          "coordinate_rmse_mm": 1.5707318782806396
+        },
+        "tip": {
+          "mean_mm": 5.448033332824707,
+          "p90_mm": 9.715278625488281,
+          "coordinate_rmse_mm": 3.550853967666626
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.871791839599609,
+        "route_bootstrap_95_mm": [
+          -8.446203945845365,
+          -5.185031757511199
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.03878091648221016,
+        "route_bootstrap_95_mm": [
+          -0.2076645184766967,
+          0.13254390950407824
+        ]
+      }
+    },
+    "Method3_pcs_itransformer_seed44": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "itransformer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/itransformer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.933513879776001,
+          "p90_mm": 5.9243693351745605,
+          "coordinate_rmse_mm": 2.316542148590088
+        },
+        "middle_nine": {
+          "mean_mm": 2.42788028717041,
+          "p90_mm": 4.669539928436279,
+          "coordinate_rmse_mm": 1.7638235092163086
+        },
+        "tip": {
+          "mean_mm": 7.484218597412109,
+          "p90_mm": 13.939948081970215,
+          "coordinate_rmse_mm": 5.065965175628662
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.552546501159668,
+          "p90_mm": 4.726444721221924,
+          "coordinate_rmse_mm": 1.8770945072174072
+        },
+        "middle_nine": {
+          "mean_mm": 2.19399356842041,
+          "p90_mm": 3.8490383625030518,
+          "coordinate_rmse_mm": 1.5128613710403442
+        },
+        "tip": {
+          "mean_mm": 5.779522895812988,
+          "p90_mm": 10.053507804870605,
+          "coordinate_rmse_mm": 3.8257148265838623
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.9540791511535645,
+        "route_bootstrap_95_mm": [
+          -8.494028871759772,
+          -5.331035979710521
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.12453712522983551,
+        "route_bootstrap_95_mm": [
+          -0.002531894544255917,
+          0.26463017133472017
+        ]
+      }
+    },
+    "Method3_pcs_mlp_5layer_128_64_128_32_16_seed42": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/mlp_5layer_128_64_128_32_16/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.537485122680664,
+          "p90_mm": 13.596148490905762,
+          "coordinate_rmse_mm": 5.31004524230957
+        },
+        "middle_nine": {
+          "mean_mm": 6.689130783081055,
+          "p90_mm": 12.243396759033203,
+          "coordinate_rmse_mm": 4.472927093505859
+        },
+        "tip": {
+          "mean_mm": 15.172669410705566,
+          "p90_mm": 25.315467834472656,
+          "coordinate_rmse_mm": 10.094657897949219
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.000673294067383,
+          "p90_mm": 12.334260940551758,
+          "coordinate_rmse_mm": 4.752481937408447
+        },
+        "middle_nine": {
+          "mean_mm": 6.3540239334106445,
+          "p90_mm": 10.9808349609375,
+          "coordinate_rmse_mm": 4.130862236022949
+        },
+        "tip": {
+          "mean_mm": 12.820514678955078,
+          "p90_mm": 21.65765953063965,
+          "coordinate_rmse_mm": 8.50203800201416
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -2.505953073501587,
+        "route_bootstrap_95_mm": [
+          -4.286899555029347,
+          -0.582420252986253
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.5465344786643982,
+        "route_bootstrap_95_mm": [
+          -0.9803962800361915,
+          -0.123139146326692
+        ]
+      }
+    },
+    "Method3_pcs_mlp_5layer_128_64_128_32_16_seed43": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/mlp_5layer_128_64_128_32_16/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.67236042022705,
+          "p90_mm": 16.942678451538086,
+          "coordinate_rmse_mm": 6.179917335510254
+        },
+        "middle_nine": {
+          "mean_mm": 7.4765496253967285,
+          "p90_mm": 13.28433895111084,
+          "coordinate_rmse_mm": 5.089729309082031
+        },
+        "tip": {
+          "mean_mm": 19.434659957885742,
+          "p90_mm": 32.01626205444336,
+          "coordinate_rmse_mm": 12.196952819824219
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.064061164855957,
+          "p90_mm": 15.336687088012695,
+          "coordinate_rmse_mm": 5.596393585205078
+        },
+        "middle_nine": {
+          "mean_mm": 7.054299354553223,
+          "p90_mm": 12.45000171661377,
+          "coordinate_rmse_mm": 4.728931903839111
+        },
+        "tip": {
+          "mean_mm": 17.151918411254883,
+          "p90_mm": 26.67537498474121,
+          "coordinate_rmse_mm": 10.579748153686523
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.4425644874572754,
+        "route_bootstrap_95_mm": [
+          -3.165331323068123,
+          0.3725011333997825
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.007566526066511869,
+        "route_bootstrap_95_mm": [
+          -0.6930444324517739,
+          0.5943413141136987
+        ]
+      }
+    },
+    "Method3_pcs_mlp_5layer_128_64_128_32_16_seed44": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/mlp_5layer_128_64_128_32_16/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.826038360595703,
+          "p90_mm": 15.222434043884277,
+          "coordinate_rmse_mm": 5.641862869262695
+        },
+        "middle_nine": {
+          "mean_mm": 6.538278579711914,
+          "p90_mm": 11.803144454956055,
+          "coordinate_rmse_mm": 4.394460678100586
+        },
+        "tip": {
+          "mean_mm": 19.415878295898438,
+          "p90_mm": 28.691669464111328,
+          "coordinate_rmse_mm": 12.021004676818848
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.202732086181641,
+          "p90_mm": 13.3335599899292,
+          "coordinate_rmse_mm": 5.020462512969971
+        },
+        "middle_nine": {
+          "mean_mm": 6.1242828369140625,
+          "p90_mm": 10.615747451782227,
+          "coordinate_rmse_mm": 4.011641502380371
+        },
+        "tip": {
+          "mean_mm": 16.908771514892578,
+          "p90_mm": 24.494556427001953,
+          "coordinate_rmse_mm": 10.35427474975586
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -2.3038947582244873,
+        "route_bootstrap_95_mm": [
+          -4.0920927142687145,
+          -0.33253297428041717
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.10482040047645569,
+        "route_bootstrap_95_mm": [
+          -0.40838928819831927,
+          0.17109979083854693
+        ]
+      }
+    },
+    "Method3_pcs_mlp_5layer_w32_seed42": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "mlp_5layer_w32",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/mlp_5layer_w32/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.751652717590332,
+          "p90_mm": 15.940404891967773,
+          "coordinate_rmse_mm": 6.2442216873168945
+        },
+        "middle_nine": {
+          "mean_mm": 7.572649955749512,
+          "p90_mm": 13.202140808105469,
+          "coordinate_rmse_mm": 5.0829339027404785
+        },
+        "tip": {
+          "mean_mm": 19.362672805786133,
+          "p90_mm": 30.332468032836914,
+          "coordinate_rmse_mm": 12.545001029968262
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.026307106018066,
+          "p90_mm": 13.877230644226074,
+          "coordinate_rmse_mm": 5.538622856140137
+        },
+        "middle_nine": {
+          "mean_mm": 7.095759391784668,
+          "p90_mm": 11.928694725036621,
+          "coordinate_rmse_mm": 4.630180358886719
+        },
+        "tip": {
+          "mean_mm": 16.401227951049805,
+          "p90_mm": 27.12387466430664,
+          "coordinate_rmse_mm": 10.668472290039062
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.480319619178772,
+        "route_bootstrap_95_mm": [
+          -3.50407669728063,
+          0.7381593852769553
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.24319402873516083,
+        "route_bootstrap_95_mm": [
+          -0.7592204729638179,
+          0.32641657051380024
+        ]
+      }
+    },
+    "Method3_pcs_mlp_5layer_w32_seed43": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "mlp_5layer_w32",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/mlp_5layer_w32/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.891905784606934,
+          "p90_mm": 16.91399574279785,
+          "coordinate_rmse_mm": 6.19482946395874
+        },
+        "middle_nine": {
+          "mean_mm": 7.891634464263916,
+          "p90_mm": 13.936341285705566,
+          "coordinate_rmse_mm": 5.320937633514404
+        },
+        "tip": {
+          "mean_mm": 17.894344329833984,
+          "p90_mm": 27.775617599487305,
+          "coordinate_rmse_mm": 11.355512619018555
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.155163764953613,
+          "p90_mm": 14.904459953308105,
+          "coordinate_rmse_mm": 5.581197261810303
+        },
+        "middle_nine": {
+          "mean_mm": 7.363630294799805,
+          "p90_mm": 13.088132858276367,
+          "coordinate_rmse_mm": 4.893401622772217
+        },
+        "tip": {
+          "mean_mm": 15.27896499633789,
+          "p90_mm": 24.341808319091797,
+          "coordinate_rmse_mm": 9.797409057617188
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.3514623641967773,
+        "route_bootstrap_95_mm": [
+          -3.3350581122636793,
+          0.7631051174495367
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.10074914991855621,
+        "route_bootstrap_95_mm": [
+          -0.5449737273454666,
+          0.3231482900237895
+        ]
+      }
+    },
+    "Method3_pcs_mlp_5layer_w32_seed44": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "mlp_5layer_w32",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/mlp_5layer_w32/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.758269309997559,
+          "p90_mm": 16.37237548828125,
+          "coordinate_rmse_mm": 6.296633720397949
+        },
+        "middle_nine": {
+          "mean_mm": 7.404630184173584,
+          "p90_mm": 13.279714584350586,
+          "coordinate_rmse_mm": 4.989482879638672
+        },
+        "tip": {
+          "mean_mm": 20.941020965576172,
+          "p90_mm": 34.516204833984375,
+          "coordinate_rmse_mm": 13.130938529968262
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.039722442626953,
+          "p90_mm": 14.363811492919922,
+          "coordinate_rmse_mm": 5.598928451538086
+        },
+        "middle_nine": {
+          "mean_mm": 6.8970046043396,
+          "p90_mm": 11.71589469909668,
+          "coordinate_rmse_mm": 4.519350528717041
+        },
+        "tip": {
+          "mean_mm": 18.324180603027344,
+          "p90_mm": 28.9340877532959,
+          "coordinate_rmse_mm": 11.386800765991211
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.4669040441513062,
+        "route_bootstrap_95_mm": [
+          -3.136627118397504,
+          0.3564439308270808
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.09495890885591507,
+        "route_bootstrap_95_mm": [
+          -0.26107085416978226,
+          0.4615432630083523
+        ]
+      }
+    },
+    "Method3_pcs_timer_seed42": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "timer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/timer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.927239179611206,
+          "p90_mm": 6.260635852813721,
+          "coordinate_rmse_mm": 2.266505002975464
+        },
+        "middle_nine": {
+          "mean_mm": 2.512693166732788,
+          "p90_mm": 5.369032859802246,
+          "coordinate_rmse_mm": 1.874563455581665
+        },
+        "tip": {
+          "mean_mm": 6.6581525802612305,
+          "p90_mm": 10.433725357055664,
+          "coordinate_rmse_mm": 4.443485260009766
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.682732582092285,
+          "p90_mm": 5.162294387817383,
+          "coordinate_rmse_mm": 1.8922613859176636
+        },
+        "middle_nine": {
+          "mean_mm": 2.422194719314575,
+          "p90_mm": 4.584763050079346,
+          "coordinate_rmse_mm": 1.6858984231948853
+        },
+        "tip": {
+          "mean_mm": 5.027573585510254,
+          "p90_mm": 7.952914237976074,
+          "coordinate_rmse_mm": 3.197849750518799
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.8238935470581055,
+        "route_bootstrap_95_mm": [
+          -8.422480598066002,
+          -5.100724178098143
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.07012026011943817,
+        "route_bootstrap_95_mm": [
+          -0.0814176487372024,
+          0.22716966739529731
+        ]
+      }
+    },
+    "Method3_pcs_timer_seed43": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "timer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/timer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 3.2333717346191406,
+          "p90_mm": 6.733609676361084,
+          "coordinate_rmse_mm": 2.497497320175171
+        },
+        "middle_nine": {
+          "mean_mm": 2.7359938621520996,
+          "p90_mm": 5.654726982116699,
+          "coordinate_rmse_mm": 2.0316884517669678
+        },
+        "tip": {
+          "mean_mm": 7.709770679473877,
+          "p90_mm": 12.530576705932617,
+          "coordinate_rmse_mm": 5.022459983825684
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 3.056828260421753,
+          "p90_mm": 6.235757827758789,
+          "coordinate_rmse_mm": 2.2083592414855957
+        },
+        "middle_nine": {
+          "mean_mm": 2.7081515789031982,
+          "p90_mm": 5.302215576171875,
+          "coordinate_rmse_mm": 1.9153250455856323
+        },
+        "tip": {
+          "mean_mm": 6.194919586181641,
+          "p90_mm": 10.062180519104004,
+          "coordinate_rmse_mm": 3.9689135551452637
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.4497971534729,
+        "route_bootstrap_95_mm": [
+          -8.035051587671042,
+          -4.771928572207689
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.23292583227157593,
+        "route_bootstrap_95_mm": [
+          0.019200384907017004,
+          0.453797854691511
+        ]
+      }
+    },
+    "Method3_pcs_timer_seed44": {
+      "method": "Method3",
+      "source": "pcs",
+      "model": "timer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/pcs/timer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/energy_elastic_pcs/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 3.1509151458740234,
+          "p90_mm": 6.577188968658447,
+          "coordinate_rmse_mm": 2.4302496910095215
+        },
+        "middle_nine": {
+          "mean_mm": 2.6818277835845947,
+          "p90_mm": 5.683902740478516,
+          "coordinate_rmse_mm": 2.006882667541504
+        },
+        "tip": {
+          "mean_mm": 7.3726983070373535,
+          "p90_mm": 11.701933860778809,
+          "coordinate_rmse_mm": 4.77628755569458
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.8821732997894287,
+          "p90_mm": 5.954476356506348,
+          "coordinate_rmse_mm": 2.108450412750244
+        },
+        "middle_nine": {
+          "mean_mm": 2.5528876781463623,
+          "p90_mm": 4.900236129760742,
+          "coordinate_rmse_mm": 1.8497780561447144
+        },
+        "tip": {
+          "mean_mm": 5.845742225646973,
+          "p90_mm": 9.394827842712402,
+          "coordinate_rmse_mm": 3.6960136890411377
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.624453544616699,
+        "route_bootstrap_95_mm": [
+          -8.21126175845042,
+          -4.925024870973081
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.13574033975601196,
+        "route_bootstrap_95_mm": [
+          -0.09801680079754442,
+          0.3761281434630509
+        ]
+      }
+    },
+    "Method3_six_strain_itransformer_seed42": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "itransformer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/itransformer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.729114294052124,
+          "p90_mm": 5.281834125518799,
+          "coordinate_rmse_mm": 2.174116373062134
+        },
+        "middle_nine": {
+          "mean_mm": 2.290898323059082,
+          "p90_mm": 4.343812942504883,
+          "coordinate_rmse_mm": 1.656417727470398
+        },
+        "tip": {
+          "mean_mm": 6.673056602478027,
+          "p90_mm": 11.621749877929688,
+          "coordinate_rmse_mm": 4.751246452331543
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.7636606693267822,
+          "p90_mm": 5.158210754394531,
+          "coordinate_rmse_mm": 2.154951572418213
+        },
+        "middle_nine": {
+          "mean_mm": 2.350532293319702,
+          "p90_mm": 4.327412128448486,
+          "coordinate_rmse_mm": 1.6690510511398315
+        },
+        "tip": {
+          "mean_mm": 6.481818199157715,
+          "p90_mm": 12.252694129943848,
+          "coordinate_rmse_mm": 4.622399806976318
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.7429656982421875,
+        "route_bootstrap_95_mm": [
+          -8.234021010849625,
+          -5.137939567168244
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.015112053602933884,
+        "route_bootstrap_95_mm": [
+          -0.15399904421169774,
+          0.12393776478333166
+        ]
+      }
+    },
+    "Method3_six_strain_itransformer_seed43": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "itransformer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/itransformer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.592878818511963,
+          "p90_mm": 4.847779750823975,
+          "coordinate_rmse_mm": 1.9818421602249146
+        },
+        "middle_nine": {
+          "mean_mm": 2.191570997238159,
+          "p90_mm": 4.094902992248535,
+          "coordinate_rmse_mm": 1.5380337238311768
+        },
+        "tip": {
+          "mean_mm": 6.204652309417725,
+          "p90_mm": 10.393856048583984,
+          "coordinate_rmse_mm": 4.241114616394043
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.594248056411743,
+          "p90_mm": 4.727145195007324,
+          "coordinate_rmse_mm": 1.938506841659546
+        },
+        "middle_nine": {
+          "mean_mm": 2.222012996673584,
+          "p90_mm": 3.9561259746551514,
+          "coordinate_rmse_mm": 1.5358524322509766
+        },
+        "tip": {
+          "mean_mm": 5.944364547729492,
+          "p90_mm": 10.410901069641113,
+          "coordinate_rmse_mm": 4.043328285217285
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.912377834320068,
+        "route_bootstrap_95_mm": [
+          -8.488526289649307,
+          -5.214577598288655
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.0793667808175087,
+        "route_bootstrap_95_mm": [
+          -0.21166064024041406,
+          0.05264205003483214
+        ]
+      }
+    },
+    "Method3_six_strain_itransformer_seed44": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "itransformer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/itransformer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.5440142154693604,
+          "p90_mm": 4.836109161376953,
+          "coordinate_rmse_mm": 1.961054801940918
+        },
+        "middle_nine": {
+          "mean_mm": 2.1357390880584717,
+          "p90_mm": 3.9327473640441895,
+          "coordinate_rmse_mm": 1.5131325721740723
+        },
+        "tip": {
+          "mean_mm": 6.2184906005859375,
+          "p90_mm": 11.078556060791016,
+          "coordinate_rmse_mm": 4.225071430206299
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.513404369354248,
+          "p90_mm": 4.726056098937988,
+          "coordinate_rmse_mm": 1.917142391204834
+        },
+        "middle_nine": {
+          "mean_mm": 2.126156806945801,
+          "p90_mm": 3.843634843826294,
+          "coordinate_rmse_mm": 1.4958419799804688
+        },
+        "tip": {
+          "mean_mm": 5.998632907867432,
+          "p90_mm": 11.022709846496582,
+          "coordinate_rmse_mm": 4.076328754425049
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.993220806121826,
+        "route_bootstrap_95_mm": [
+          -8.524602115117013,
+          -5.368530102163555
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.08539509028196335,
+        "route_bootstrap_95_mm": [
+          0.008100548585061916,
+          0.15432259478024207
+        ]
+      }
+    },
+    "Method3_six_strain_mlp_5layer_128_64_128_32_16_seed42": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/mlp_5layer_128_64_128_32_16/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.630619049072266,
+          "p90_mm": 14.29887580871582,
+          "coordinate_rmse_mm": 5.471837043762207
+        },
+        "middle_nine": {
+          "mean_mm": 6.540648460388184,
+          "p90_mm": 11.778756141662598,
+          "coordinate_rmse_mm": 4.413869857788086
+        },
+        "tip": {
+          "mean_mm": 17.440359115600586,
+          "p90_mm": 27.604393005371094,
+          "coordinate_rmse_mm": 11.138662338256836
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.6020002365112305,
+          "p90_mm": 13.961983680725098,
+          "coordinate_rmse_mm": 5.408849716186523
+        },
+        "middle_nine": {
+          "mean_mm": 6.554309368133545,
+          "p90_mm": 11.678475379943848,
+          "coordinate_rmse_mm": 4.388880252838135
+        },
+        "tip": {
+          "mean_mm": 17.03121566772461,
+          "p90_mm": 26.73506736755371,
+          "coordinate_rmse_mm": 10.917695999145508
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.9046260118484497,
+        "route_bootstrap_95_mm": [
+          -3.8051188163494225,
+          0.21425912961270635
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.054792340844869614,
+        "route_bootstrap_95_mm": [
+          -0.37543865761754563,
+          0.4858886199159309
+        ]
+      }
+    },
+    "Method3_six_strain_mlp_5layer_128_64_128_32_16_seed43": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/mlp_5layer_128_64_128_32_16/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.42346477508545,
+          "p90_mm": 15.711265563964844,
+          "coordinate_rmse_mm": 5.888642311096191
+        },
+        "middle_nine": {
+          "mean_mm": 7.383334636688232,
+          "p90_mm": 12.903182983398438,
+          "coordinate_rmse_mm": 4.948581218719482
+        },
+        "tip": {
+          "mean_mm": 17.784639358520508,
+          "p90_mm": 28.438720703125,
+          "coordinate_rmse_mm": 11.241218566894531
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.475786209106445,
+          "p90_mm": 15.63447380065918,
+          "coordinate_rmse_mm": 5.865092754364014
+        },
+        "middle_nine": {
+          "mean_mm": 7.467430591583252,
+          "p90_mm": 12.862659454345703,
+          "coordinate_rmse_mm": 4.956221580505371
+        },
+        "tip": {
+          "mean_mm": 17.550996780395508,
+          "p90_mm": 28.395977020263672,
+          "coordinate_rmse_mm": 11.086746215820312
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.030839443206787,
+        "route_bootstrap_95_mm": [
+          -2.936360166711267,
+          0.9098576363315806
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.4041585922241211,
+        "route_bootstrap_95_mm": [
+          -0.045052390205673844,
+          0.8052604749452438
+        ]
+      }
+    },
+    "Method3_six_strain_mlp_5layer_128_64_128_32_16_seed44": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "mlp_5layer_128_64_128_32_16",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/mlp_5layer_128_64_128_32_16/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.419872760772705,
+          "p90_mm": 13.851749420166016,
+          "coordinate_rmse_mm": 5.230367183685303
+        },
+        "middle_nine": {
+          "mean_mm": 6.305478572845459,
+          "p90_mm": 11.06298828125,
+          "coordinate_rmse_mm": 4.153053283691406
+        },
+        "tip": {
+          "mean_mm": 17.449417114257812,
+          "p90_mm": 27.139358520507812,
+          "coordinate_rmse_mm": 10.87826919555664
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.376095771789551,
+          "p90_mm": 13.311461448669434,
+          "coordinate_rmse_mm": 5.177104949951172
+        },
+        "middle_nine": {
+          "mean_mm": 6.297941207885742,
+          "p90_mm": 11.214927673339844,
+          "coordinate_rmse_mm": 4.148228645324707
+        },
+        "tip": {
+          "mean_mm": 17.079483032226562,
+          "p90_mm": 26.039506912231445,
+          "coordinate_rmse_mm": 10.637383460998535
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -2.130530834197998,
+        "route_bootstrap_95_mm": [
+          -3.892123522529378,
+          -0.196209251023829
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.06854335963726044,
+        "route_bootstrap_95_mm": [
+          -0.2230545377132948,
+          0.3316708584104198
+        ]
+      }
+    },
+    "Method3_six_strain_mlp_5layer_w32_seed42": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "mlp_5layer_w32",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/mlp_5layer_w32/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.002347946166992,
+          "p90_mm": 15.590972900390625,
+          "coordinate_rmse_mm": 5.7150187492370605
+        },
+        "middle_nine": {
+          "mean_mm": 6.938177108764648,
+          "p90_mm": 12.823843955993652,
+          "coordinate_rmse_mm": 4.7187981605529785
+        },
+        "tip": {
+          "mean_mm": 17.579875946044922,
+          "p90_mm": 27.534591674804688,
+          "coordinate_rmse_mm": 11.234360694885254
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.935219764709473,
+          "p90_mm": 15.007108688354492,
+          "coordinate_rmse_mm": 5.611201763153076
+        },
+        "middle_nine": {
+          "mean_mm": 6.910046100616455,
+          "p90_mm": 12.697599411010742,
+          "coordinate_rmse_mm": 4.640824794769287
+        },
+        "tip": {
+          "mean_mm": 17.16178321838379,
+          "p90_mm": 26.937973022460938,
+          "coordinate_rmse_mm": 11.000932693481445
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.571406364440918,
+        "route_bootstrap_95_mm": [
+          -3.516601384310983,
+          0.5428079100493326
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.33428096771240234,
+        "route_bootstrap_95_mm": [
+          -0.7477403259803541,
+          0.08772661682195013
+        ]
+      }
+    },
+    "Method3_six_strain_mlp_5layer_w32_seed43": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "mlp_5layer_w32",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/mlp_5layer_w32/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 8.36577033996582,
+          "p90_mm": 15.241487503051758,
+          "coordinate_rmse_mm": 5.771811008453369
+        },
+        "middle_nine": {
+          "mean_mm": 7.442768573760986,
+          "p90_mm": 13.33106517791748,
+          "coordinate_rmse_mm": 4.97074031829834
+        },
+        "tip": {
+          "mean_mm": 16.67278480529785,
+          "p90_mm": 25.72542953491211,
+          "coordinate_rmse_mm": 10.524433135986328
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 8.540741920471191,
+          "p90_mm": 14.986336708068848,
+          "coordinate_rmse_mm": 5.804953098297119
+        },
+        "middle_nine": {
+          "mean_mm": 7.67500638961792,
+          "p90_mm": 13.359403610229492,
+          "coordinate_rmse_mm": 5.064144134521484
+        },
+        "tip": {
+          "mean_mm": 16.332368850708008,
+          "p90_mm": 25.71409034729004,
+          "coordinate_rmse_mm": 10.303632736206055
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -0.965883731842041,
+        "route_bootstrap_95_mm": [
+          -2.833626900730189,
+          1.0551739517010272
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.2848295569419861,
+        "route_bootstrap_95_mm": [
+          -0.10220675862883218,
+          0.6510796823282726
+        ]
+      }
+    },
+    "Method3_six_strain_mlp_5layer_w32_seed44": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "mlp_5layer_w32",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/mlp_5layer_w32/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 7.763120651245117,
+          "p90_mm": 14.251274108886719,
+          "coordinate_rmse_mm": 5.50669002532959
+        },
+        "middle_nine": {
+          "mean_mm": 6.6160688400268555,
+          "p90_mm": 11.601724624633789,
+          "coordinate_rmse_mm": 4.4120612144470215
+        },
+        "tip": {
+          "mean_mm": 18.086591720581055,
+          "p90_mm": 29.74005889892578,
+          "coordinate_rmse_mm": 11.31546401977539
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 7.6269121170043945,
+          "p90_mm": 13.755908966064453,
+          "coordinate_rmse_mm": 5.396143436431885
+        },
+        "middle_nine": {
+          "mean_mm": 6.507107257843018,
+          "p90_mm": 11.504480361938477,
+          "coordinate_rmse_mm": 4.324986457824707
+        },
+        "tip": {
+          "mean_mm": 17.705156326293945,
+          "p90_mm": 28.5244140625,
+          "coordinate_rmse_mm": 11.083052635192871
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -1.8797142505645752,
+        "route_bootstrap_95_mm": [
+          -3.6074610348627902,
+          0.01804302168497714
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.3178514540195465,
+        "route_bootstrap_95_mm": [
+          -0.550719697436507,
+          -0.096634053227801
+        ]
+      }
+    },
+    "Method3_six_strain_timer_seed42": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "timer",
+      "seed": 42,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/timer/42/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.6306207180023193,
+          "p90_mm": 5.407416343688965,
+          "coordinate_rmse_mm": 2.0010673999786377
+        },
+        "middle_nine": {
+          "mean_mm": 2.2580952644348145,
+          "p90_mm": 4.610494613647461,
+          "coordinate_rmse_mm": 1.6339067220687866
+        },
+        "tip": {
+          "mean_mm": 5.9833478927612305,
+          "p90_mm": 9.55643367767334,
+          "coordinate_rmse_mm": 4.001980304718018
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.6267635822296143,
+          "p90_mm": 5.172464370727539,
+          "coordinate_rmse_mm": 1.9512717723846436
+        },
+        "middle_nine": {
+          "mean_mm": 2.2927238941192627,
+          "p90_mm": 4.488400936126709,
+          "coordinate_rmse_mm": 1.6278133392333984
+        },
+        "tip": {
+          "mean_mm": 5.633122444152832,
+          "p90_mm": 9.495474815368652,
+          "coordinate_rmse_mm": 3.771820068359375
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.8798627853393555,
+        "route_bootstrap_95_mm": [
+          -8.490668808750808,
+          -5.1429781418554485
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.014151079580187798,
+        "route_bootstrap_95_mm": [
+          -0.09465472451515962,
+          0.12684239000029993
+        ]
+      }
+    },
+    "Method3_six_strain_timer_seed43": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "timer",
+      "seed": 43,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/timer/43/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.8331665992736816,
+          "p90_mm": 5.689488887786865,
+          "coordinate_rmse_mm": 2.16729474067688
+        },
+        "middle_nine": {
+          "mean_mm": 2.41831374168396,
+          "p90_mm": 4.733957290649414,
+          "coordinate_rmse_mm": 1.7807806730270386
+        },
+        "tip": {
+          "mean_mm": 6.566840171813965,
+          "p90_mm": 10.46466064453125,
+          "coordinate_rmse_mm": 4.293139934539795
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.836564540863037,
+          "p90_mm": 5.640310287475586,
+          "coordinate_rmse_mm": 2.128847360610962
+        },
+        "middle_nine": {
+          "mean_mm": 2.46162486076355,
+          "p90_mm": 4.6949381828308105,
+          "coordinate_rmse_mm": 1.7858763933181763
+        },
+        "tip": {
+          "mean_mm": 6.211020469665527,
+          "p90_mm": 9.8318452835083,
+          "coordinate_rmse_mm": 4.076238632202148
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.6700615882873535,
+        "route_bootstrap_95_mm": [
+          -8.24673762845993,
+          -4.986577192518861
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": 0.012661883607506752,
+        "route_bootstrap_95_mm": [
+          -0.10085827559861354,
+          0.1324517789459787
+        ]
+      }
+    },
+    "Method3_six_strain_timer_seed44": {
+      "method": "Method3",
+      "source": "six_strain",
+      "model": "timer",
+      "seed": 44,
+      "checkpoint": "results/cross_mujoco/checkpoints/Method3/six_strain/timer/44/model.pt",
+      "training_data": "simulation_datasets/cross_mujoco/six_strain_cosserat/scans.npz",
+      "training_test": {
+        "all_ten": {
+          "mean_mm": 2.7045493125915527,
+          "p90_mm": 5.5621538162231445,
+          "coordinate_rmse_mm": 2.061594247817993
+        },
+        "middle_nine": {
+          "mean_mm": 2.3229336738586426,
+          "p90_mm": 4.857352256774902,
+          "coordinate_rmse_mm": 1.7169411182403564
+        },
+        "tip": {
+          "mean_mm": 6.139088153839111,
+          "p90_mm": 10.065613746643066,
+          "coordinate_rmse_mm": 3.9963388442993164
+        }
+      },
+      "mujoco_test": {
+        "all_ten": {
+          "mean_mm": 2.691765546798706,
+          "p90_mm": 5.500332832336426,
+          "coordinate_rmse_mm": 2.0025742053985596
+        },
+        "middle_nine": {
+          "mean_mm": 2.3542444705963135,
+          "p90_mm": 4.709200859069824,
+          "coordinate_rmse_mm": 1.7048583030700684
+        },
+        "tip": {
+          "mean_mm": 5.729456901550293,
+          "p90_mm": 9.257986068725586,
+          "coordinate_rmse_mm": 3.734187602996826
+        }
+      },
+      "delta_vs_copy_previous": {
+        "mean_mm": -6.814860820770264,
+        "route_bootstrap_95_mm": [
+          -8.353029498167336,
+          -5.169371779603418
+        ]
+      },
+      "delta_vs_mujoco_trained": {
+        "mean_mm": -0.054667189717292786,
+        "route_bootstrap_95_mm": [
+          -0.1273327702313545,
+          0.02153006312053184
+        ]
+      }
+    }
+  }
+}

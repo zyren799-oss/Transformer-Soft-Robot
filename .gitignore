@@ -11,6 +11,7 @@ Method2/**/*.npz
 Method3/**/*.pt
 Method3/**/*.npz
 results/**/*.npz
+!results/cross_mujoco/predictions.npz
 simulation_datasets/**/*.npz
 !simulation_datasets/cross_mujoco/*/scans.npz
 energy_elastic_pcs/data/
