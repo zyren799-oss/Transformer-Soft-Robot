@@ -19,3 +19,5 @@
 **共同测试集取自 `mujoco/scans.npz`。** 用 `split[h1_scan_idx] == "test"` 筛出 100 对，再通过 `h1_target_idx` 取目标档十个可动盘的 XYZ。Method1 和 Method3 从同一份 MuJoCo 文件读取 `h1_history_idx` 对应的上一档形状。Method2 读取该目标档的拉量和走线角。
 
 训练时用 `--data` 指定对应来源的 NPZ。评估时把这份 MuJoCo NPZ 传给 [共同评估脚本](../../Method3/evaluate_mujoco.py) 的 `--data`。三个文件的校验值见 [SHA256SUMS.txt](SHA256SUMS.txt)。在本目录运行 `shasum -a 256 -c SHA256SUMS.txt` 可核对文件。
+
+最新的十盘与末端结果、逐种子数据和英文 Results 段落见[共同 MuJoCo 迁移验证结果](../../docs/cross_mujoco/README.md)。

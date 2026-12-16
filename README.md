@@ -10,11 +10,30 @@
 | [Method2：从控制指令预测](Method2/README.md) | 目标档拉量、十个可动盘的设定旋转角，共 11 个数 | 目标档十盘 XYZ |
 | [Method3：控制指令 + 上一档形状](Method3/README.md) | Method2 的 11 个输入 + 上一档十盘 XYZ，共 41 个数 | 目标档十盘 XYZ |
 
-各自仿真留出集主表比较三种方法；Method3 与 Method2 的完整对照（含 0429）见 [Method3 结果](Method3/README.md)。
+## 最新结果：共同 MuJoCo 迁移验证
 
-三种仿真各自训练，两种方法使用相同的 **800 / 100 / 100** 个训练、验证和测试目标。0429 的 **6 组、29 个目标**只用于评估。下表每格均为 **Mean / 坐标 RMSE（mm）**：Mean 是平均三维距离，RMSE 按 XYZ 分量计算。MLP-A 的五层宽度为 `128/64/128/32/16`，MLP-B 的五层宽度均为 32。
+Method1、Method2 和 Method3 在 [cross_mujoco 配对数据](simulation_datasets/cross_mujoco/README.md)上按三个仿真来源分别训练，各来源采用相同的 **800 / 100 / 100** 训练、验证和测试划分。训练后冻结权重，统一在 MuJoCo 的 **20 条留出走线、100 个目标**上评分。每个配置使用 3 个种子，共 108 次训练。
 
-四张主表中的 Timer 和 iTransformer 均使用新版权重：三种来源、两种方法独立训练，学习率 `0.002`、80 轮。MLP 未重训，旧版与新版对照另列在各自主表下方。
+下表是三种子平均的十盘欧氏误差，单位 mm。复制上一档形状的基线为十盘 **9.507 mm**、末端 **20.566 mm**。
+
+| 网络 | 方法 | Energy Elastic PCS → MuJoCo | 六应变 Cosserat → MuJoCo | MuJoCo 同域 |
+| --- | --- | ---: | ---: | ---: |
+| iTransformer | Method1 | **2.411** | **2.479** | **2.521** |
+| iTransformer | Method2 | 14.538 | 12.307 | 11.203 |
+| iTransformer | Method3 | 2.586 | 2.624 | 2.627 |
+| Timer | Method1 | **2.599** | **2.712** | **2.706** |
+| Timer | Method2 | 16.649 | 11.913 | 11.347 |
+| Timer | Method3 | 2.874 | 2.718 | 2.728 |
+
+Method1 和 Method3 的注意力模型从 PCS 或六应变迁移后，十盘误差分别为 **2.411–2.712 mm** 和 **2.586–2.874 mm**，接近各自的 MuJoCo 同域成绩。两种方法读取上一档真实 MuJoCo 形状，结论适用于增加 5 mm 拉量的准静态单步预测。
+
+完整十盘和末端表格、两种 MLP、迁移差值区间及英文 Results 段落见 [结果文档](docs/cross_mujoco/README.md)和 [Word 版](docs/cross_mujoco/MuJoCo_Transfer_Results.docx)。数值可下载为 [36 组汇总 CSV](docs/cross_mujoco/summary.csv)和 [108 次逐种子 CSV](docs/cross_mujoco/per_seed.csv)。
+
+## 历史实验说明
+
+下方各自仿真留出集、0429 实测和历史共同 MuJoCo 测试引自原实验记录。各自仿真留出集主表比较三种方法，Method3 与 Method2 的 0429 对照见 [Method3 结果](Method3/README.md)。
+
+历史仿真划分为 **800 / 100 / 100** 个训练、验证和测试目标。0429 的 **6 组、29 个目标**只用于评估。下方历史表格以 **Mean / 坐标 RMSE（mm）** 表示平均三维距离和 XYZ 分量 RMSE。MLP-A 的五层宽度为 `128/64/128/32/16`，MLP-B 的五层宽度均为 32。历史 Method1 和 Method2 表中的 Timer 和 iTransformer 权重按学习率 `0.002` 复训 80 轮，MLP 沿用原权重。
 
 ## 0429 实测：直接预测
 
@@ -147,7 +166,7 @@
 | MuJoCo | Timer | 5.336 / 4.033 → 3.441 / 2.246 | 5.572 / 4.291 → 3.007 / 1.942 | 31.536 / 22.265 → 15.382 / 10.345 | 30.821 / 21.746 → 15.367 / 10.580 |
 | MuJoCo | iTransformer | 5.739 / 4.349 → 3.110 / 2.017 | 5.721 / 4.388 → 3.033 / 1.955 | 32.544 / 23.216 → 14.582 / 9.633 | 30.273 / 21.974 → 13.491 / 8.745 |
 
-## 共同 MuJoCo 测试：直接预测
+## 历史共同 MuJoCo 测试
 
 不管用哪种仿真训练，两种方法都用 **MuJoCo 留出的同一批 100 个目标**评分。Method1 读 MuJoCo 的上一档形状和两档拉量，Method2 读目标档指令；两者都用同一套 MuJoCo 目标形状算误差。不混合训练数据，不用目标末端做修正。
 
